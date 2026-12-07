@@ -286,6 +286,7 @@ function viewerEnded(key, vars) {
   clearTimeout(vTimer);
   awayOff();
   dropMedia();
+  ytReset();
   $("viewOverlay").hidden = false;
   setT($("viewOverlay"), key, vars);
 }
@@ -440,6 +441,7 @@ function connectToRoom(code) {
     const wireConn = (conn, g) => {
       conn.on("data", (d) => {
         if (peer !== p || vConn !== conn || !d || typeof d !== "object") return;
+        if (ytViewerMsg(d)) return;
         if (typeof d.hostNick === "string") {
           setT($("hostName"), "hostLabel", { name: cleanNick(d.hostNick) });
           $("hostName").hidden = false;
@@ -774,6 +776,7 @@ function leaveRoom() {
   dupTab = false;
   awayOff();
   dropMedia();
+  ytReset();
   if (peer) {
     const old = peer;
     peer = null;
