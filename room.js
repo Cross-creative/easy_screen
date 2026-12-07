@@ -16,6 +16,7 @@ function relayout() {
   g.style.setProperty("--cols", tiles.size <= 1 ? 1 : 2);
   g.classList.toggle("has-big", !!g.querySelector(".tile.big"));
   g.classList.toggle("single", tiles.size <= 1);
+  ytLayout();
 }
 
 function prefFor(id) {
