@@ -921,3 +921,52 @@ html[data-anim="off"] .switch::after { transition: none !important; }
   flex-wrap: wrap;
   gap: 8px;
 }
+.ytpane { position: absolute; inset: 0; z-index: 2; background: #000; }
+.stage.withyt:not(.notiles) { aspect-ratio: 16 / 7; }
+.stage.withyt:not(.notiles) .tiles { right: 50%; }
+.stage.withyt:not(.notiles) .ytpane { left: 50%; }
+.stage.withyt .overlay { display: none; }
+.stage.withyt:fullscreen { aspect-ratio: auto; }
+.ytframe, .ytframe iframe { display: block; width: 100%; height: 100%; border: 0; }
+.ytsync {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 0.85rem;
+}
+.ytnote {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  right: 8px;
+  z-index: 4;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.ytcard { margin-top: 12px; padding: 14px; }
+.ythead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.ytnow { font-weight: 600; overflow-wrap: anywhere; margin-bottom: 4px; }
+.ytadd input[type="text"] { flex: 1 1 220px; min-width: 0; }
+.ytsec h3 { margin: 12px 0 6px; font-size: 0.9rem; color: var(--muted); }
+.ytitem { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.ytitem img { flex: none; width: 64px; height: 36px; object-fit: cover; border-radius: 6px; background: #000; }
+.yttext { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.yttext .hint { margin: 0; }
+.ytname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 700px) {
+  .stage.withyt:not(.notiles) { aspect-ratio: 16 / 18; }
+  .stage.withyt:not(.notiles) .tiles { right: 0; bottom: 50%; }
+  .stage.withyt:not(.notiles) .ytpane { left: 0; top: 50%; }
+}
