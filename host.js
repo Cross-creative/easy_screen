@@ -133,6 +133,7 @@ function backToRoom() {
 function closeRoom() {
   clearRoomUrl();
   leavePip();
+  ytReset();
   stopAway();
   bans.clear();
   mutedVids.clear();
@@ -439,6 +440,7 @@ function hostCount() {
   drawPeople();
   drawReqs();
   refreshWatch();
+  ytSyncPerms();
   syncSucc();
   capNow();
   saveHS(false);
@@ -448,6 +450,8 @@ function dropView(id) {
   const v = viewers.get(id);
   if (!v) return;
   viewers.delete(id);
+  ytDropViewer(id);
+  
   if (v.call) v.call.close();
   if (v.camCall) v.camCall.close();
   const was = v.sharing || v.camSharing;
@@ -697,6 +701,7 @@ function admitNow(conn, ctx) {
     gifs: gifsOn,
     away: away ? Math.max(0, away.deadline - Date.now()) : null
   });
+  ytSendTo(conn);
   if (v.muted) conn.send({ muted: true });
   if (chatBuf.length) conn.send({ history: chatBuf });
   if (stream) sendScr(conn.peer, v);
@@ -768,6 +773,7 @@ peer.on("connection", (conn) => {
     }
     const v = viewers.get(conn.peer);
     if (!v || !d || typeof d !== "object") return;
+    if (ytHostMsg(conn.peer, v, d)) return;
     if (d.reqShare === true) return onShareRequest(v);
     if (d.shareStart === true) return onShareStart(conn.peer, v);
     if (d.shareStop === true) return onShareStop(conn.peer, v);
@@ -887,6 +893,7 @@ function takeHost(code, priv, allowedList, grantList, noteKey, gen, extra, camGr
   setT($("hostNote"), noteKey);
   $("hostNote").hidden = false;
   peerHost(0, code, gen);
+  ytBecameHost();
 }
 
 function stopRes(clear) {
