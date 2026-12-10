@@ -399,6 +399,7 @@ function dropMsg(id) {
 function toggleMute(id) {
   const v = viewers.get(id);
   if (!v) return;
+  if (punHas(v, "mute")) return;
   v.muted = !v.muted;
   if (v.vid) {
     if (v.muted) mutedVids.add(v.vid);
@@ -542,6 +543,10 @@ function pullCam(id) {
 }
 
 function onShareRequest(v) {
+  if (punHas(v, "noShare")) {
+  if (v.conn.open) v.conn.send({ shareDenied: "denied" });
+  return;
+}
   if (!isMulti || v.canShare || v.wantsShare) return;
   v.wantsShare = true;
   drawReqs();
@@ -549,6 +554,10 @@ function onShareRequest(v) {
 }
 
 function onCamRequest(v) {
+  if (punHas(v, "noCam")) {
+  if (v.conn.open) v.conn.send({ camDenied: "denied" });
+  return;
+}
   if (!isMulti || v.canCam || v.wantsCam) return;
   v.wantsCam = true;
   drawReqs();
