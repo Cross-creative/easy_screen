@@ -379,6 +379,7 @@ function updateMuteBtn() {
 }
 
 function joinRoom(code) {
+  if (punSelfBlocked()) return;
   if (String(code).trim().length === 6 && cleanNick($("nick").value) && !seenIp()) {
     needIp().then((ok) => {
       if (ok) joinRoomNow(code);
@@ -441,7 +442,7 @@ function connectToRoom(code) {
     const wireConn = (conn, g) => {
       conn.on("data", (d) => {
         if (peer !== p || vConn !== conn || !d || typeof d !== "object") return;
-        if (ytViewerMsg(d)) return;
+        if (ytViewerMsg(d) || punViewerMsg(d)) return;
         if (typeof d.hostNick === "string") {
           setT($("hostName"), "hostLabel", { name: cleanNick(d.hostNick) });
           $("hostName").hidden = false;
