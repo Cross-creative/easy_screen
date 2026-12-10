@@ -9,6 +9,7 @@ const YT_DRIFT = 2.5;
 const YT_JUMP = 2;
 const YT_PERMS = ["host", "grants", "all"];
 const YT_NOTES = {
+  punished: "ytNotePun",
   bad: "ytNoteBad",
   dup: "ytNoteDup",
   full: "ytNoteFull",
@@ -98,7 +99,7 @@ async function ytMeta(v) {
 }
 
 function ytIsCtl(v) {
-  if (!v) return false;
+  if (!v || punHas(v, "noYt")) return false;
   return ytState.perm === "all" || (ytState.perm === "grants" && v.canShare === true);
 }
 
@@ -287,6 +288,10 @@ function ytHostCtl(c) {
 
 function ytHostMsg(id, v, d) {
   if (d.ytAdd && typeof d.ytAdd === "object") {
+    if (punHas(v, "noYt")) {
+  ytNoteTo(id, "punished");
+  return true;
+}
     const now = Date.now();
     if (now - (v.lastYt || 0) < 800) return true;
     v.lastYt = now;
