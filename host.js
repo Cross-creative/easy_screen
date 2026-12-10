@@ -1,4 +1,5 @@
 async function hostStart(share, withCam) {
+  if (punSelfBlocked()) return;
   if (!requireNick()) return;
   if (!(await needIp())) return;
   askNotif();
@@ -702,6 +703,7 @@ function admitNow(conn, ctx) {
     away: away ? Math.max(0, away.deadline - Date.now()) : null
   });
   ytSendTo(conn);
+  punApplyNew(conn.peer, v, ctx.pun);
   if (v.muted) conn.send({ muted: true });
   if (chatBuf.length) conn.send({ history: chatBuf });
   if (stream) sendScr(conn.peer, v);
@@ -740,6 +742,9 @@ peer.on("connection", (conn) => {
     if (ban) {
       return bounce(conn, { kicked: true, wait: Math.ceil((ban - Date.now()) / 1000) });
     }
+    const pun = await punLookup(vid);
+if (!conn.open) return;
+if (pun && pun.ban) return bounce(conn, { banned: punInfo(pun) });
     for (const [oid, other] of [...viewers]) {
       if (vid && other.vid === vid) {
         if (tab && other.tab === tab) {
@@ -757,7 +762,7 @@ peer.on("connection", (conn) => {
       }
     }
     if (viewers.size >= MAX_VIEW) return bounce(conn, { full: true });
-    const ctx = { vid, tab, ip, nick, deadline: 0 };
+    const ctx = { vid, tab, ip, nick, deadline: 0, pun };
     if (!nick || nickUsed(nick)) return askNick(conn, ctx, 0);
     admit(conn, ctx);
   });
