@@ -253,6 +253,7 @@ function card(r, perTarget) {
     if (confirm("Excluir esta denúncia?")) window.__remove(r.id);
   });
   actions.append(sel, del);
+  if (window.__punBtn) actions.appendChild(window.__punBtn(r));
   c.appendChild(actions);
   return c;
 }
@@ -283,5 +284,6 @@ $("group").addEventListener("click", () => {
   render();
 });
 </script>
+<script src="admin-punicoes.js"></script>
 </body>
 </html>
