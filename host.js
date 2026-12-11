@@ -742,7 +742,10 @@ peer.on("connection", (conn) => {
     if (ban) {
       return bounce(conn, { kicked: true, wait: Math.ceil((ban - Date.now()) / 1000) });
     }
-    const pun = await punLookup(vid);
+    let pun = null;
+try {
+  pun = await punLookup(vid);
+} catch (e) {}
 if (!conn.open) return;
 if (pun && pun.ban) return bounce(conn, { banned: punInfo(pun) });
     for (const [oid, other] of [...viewers]) {
