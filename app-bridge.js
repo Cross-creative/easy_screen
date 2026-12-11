@@ -9,7 +9,7 @@
   var TURN_SERVERS = [
   { urls: "turn:global.relay.metered.ca:80", username: "f44d99d0d393261e2ecde3bb", credential: "HtG9eyNudaXk/2Fk" },
   { urls: "turn:global.relay.metered.ca:80?transport=tcp", username: "f44d99d0d393261e2ecde3bb", credential: "HtG9eyNudaXk/2Fk" },
-  { urls: "turn:global.relay.metered.ca:443", username: "f44d99d0d393261e2ecde3bb", credential: "SUA_SENHA_AQUI" },
+  { urls: "turn:global.relay.metered.ca:443", username: "f44d99d0d393261e2ecde3bb", credential: "HtG9eyNudaXk/2Fk" },
   { urls: "turns:global.relay.metered.ca:443?transport=tcp", username: "f44d99d0d393261e2ecde3bb", credential: "HtG9eyNudaXk/2Fk" }
 ];
 
