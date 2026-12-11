@@ -51,7 +51,7 @@ function punInfo(p) {
 
 async function punFetch(doc) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 5000);
+  const timer = setTimeout(() => ctl.abort(), 2500);
   try {
     const res = await fetch(punUrl(doc), { signal: ctl.signal, cache: "no-store" });
     if (res.status === 404) return null;
