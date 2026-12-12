@@ -43,7 +43,7 @@ const DOWN_WAIT = 8000;
 const UP_WAIT = 60000;
 const CFG_KEY = "settings";
 const UPD_MS = 5 * 60 * 1000;
-const VER = "2026-12-11-1";
+const VER = "2026-12-11-2";
 let updReady = false;
 let updHide = false;
 let updLast = 0;
@@ -101,9 +101,9 @@ function watchUpd() {
 
 const PERF_LIST = ["normal", "light", "min"];
 const PERFS = {
-  normal: { maxRes: "r2160", maxFps: 60, glow: true, anim: true, gifAuto: true, preview: true, statMs: 3000, kbpsMul: 1 },
-  light: { maxRes: "r1080", maxFps: 30, glow: false, anim: false, gifAuto: false, preview: true, statMs: 6000, kbpsMul: 1 },
-  min: { maxRes: "r720", maxFps: 24, glow: false, anim: false, gifAuto: false, preview: false, statMs: 10000, kbpsMul: 0.7 }
+  normal: { maxRes: "r2160", maxFps: 60, glow: true, anim: true, gifAuto: true, preview: true, statMs: 3000, kbpsMul: 1, hist: { on: true, ms: 2000 } },
+  light: { maxRes: "r1080", maxFps: 30, glow: false, anim: false, gifAuto: false, preview: true, statMs: 6000, kbpsMul: 1, hist: { on: true, ms: 3000 } },
+  min: { maxRes: "r720", maxFps: 24, glow: false, anim: false, gifAuto: false, preview: false, statMs: 10000, kbpsMul: 0.7, hist: { on: false, ms: 4000 } }
 };
 
 function perfP() {
@@ -232,6 +232,7 @@ function drawCfg() {
   $("setAmbient").disabled = !pp.glow;
   $("setPerf").value = cfg.perf;
   setT($("setPerfHint"), "perfHint_" + cfg.perf);
+  $("setPerfNote").hidden = cfg.perf !== "min";
   $("setNotify").checked = cfg.notify;
   $("setNotify").disabled = !("Notification" in window) || Notification.permission === "denied";
   const hint = $("setNotifyHint");
@@ -466,6 +467,7 @@ function perfApply() {
     setQ(qKey, fpsValue, true);
   }
   if (monTimer) monStart();
+  histPurge();
   tiles.forEach(pvSync);
   document.querySelectorAll(".gifwrap").forEach((w) => {
     w.classList.remove("play");

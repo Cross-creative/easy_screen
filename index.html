@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
@@ -319,6 +319,11 @@ try {
     <input type="text" id="reportNick" maxlength="40" autocomplete="off" data-i18n-ph="reportNickPh" placeholder="Apelido de quem você está denunciando">
     <textarea id="reportText" rows="4" maxlength="1000" data-i18n-ph="reportTextPh" placeholder="O que aconteceu?"></textarea>
     <label class="check" id="reportChatWrap"><input type="checkbox" id="reportChat"> <span data-i18n="reportChatOpt">Incluir as últimas mensagens do chat da sala</span></label>
+    <div class="rwho" id="reportHistBox" hidden>
+      <div class="hint" data-i18n="reportHistLbl">Anexar os últimos 30 s da tela (GIF) de:</div>
+      <select id="reportHist"><option value="" data-i18n="reportHistNone">Não anexar nada</option></select>
+      <div class="hint" id="reportHistNote" aria-live="polite"></div>
+    </div>
     <div class="status" id="reportStatus" aria-live="polite" hidden></div>
     <div id="reportDoneMsg" hidden></div>
     <p class="hint" id="reportAddr"></p>
@@ -441,7 +446,7 @@ try {
   <section class="setgroup">
     <h3 data-i18n="setGrpPerf">Desempenho</h3>
     <div class="setrow">
-      <span class="settext"><span class="setname" data-i18n="setPerf">Modo de desempenho</span><span class="hint" id="setPerfHint" data-i18n="perfHint_normal">Qualidade total, efeitos visuais e GIFs animados ligados.</span></span>
+      <span class="settext"><span class="setname" data-i18n="setPerf">Modo de desempenho</span><span class="hint" id="setPerfHint" data-i18n="perfHint_normal">Qualidade total, efeitos visuais e GIFs animados ligados.</span><span class="hint warn" id="setPerfNote" data-i18n="perfNoteMin" hidden>Aviso: neste modo o histórico de tela para denúncias fica desligado, então nenhum trecho poderá ser anexado.</span></span>
       <select id="setPerf">
         <option value="normal" data-i18n="perfNormal">Normal</option>
         <option value="light" data-i18n="perfLight">Leve</option>
@@ -484,17 +489,18 @@ try {
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
 <script src="app-bridge.js"></script>
-<script src="i18n.js?v=4"></script>
-<script src="core.js?v=3"></script>
+<script src="i18n.js?v=5"></script>
+<script src="core.js?v=4"></script>
 <script src="state.js?v=2"></script>
 <script src="room.js?v=4"></script>
 <script src="chat.js?v=3"></script>
 <script src="ui.js?v=2"></script>
+<script src="hist.js?v=1"></script>
 <script src="capture.js?v=2"></script>
 <script src="host.js?v=4"></script>
 <script src="viewer.js?v=3"></script>
 <script src="youtube.js?v=3"></script>
-<script src="events.js?v=3"></script>
+<script src="events.js?v=4"></script>
 <script src="punish.js?v=1"></script>
 <script src="boot.js?v=2"></script>
 </body>

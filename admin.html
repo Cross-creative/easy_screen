@@ -62,6 +62,8 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--accent-tex
 .who { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
 .meta { color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
 .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.media { margin: 6px 0; }
+.media img { display: block; max-width: 100%; border-radius: 8px; margin-top: 6px; border: 1px solid var(--border); }
 .chat { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.85rem; max-height: 180px; overflow: auto; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .actions select { flex: 1 1 140px; }
@@ -173,9 +175,15 @@ if (!FIREBASE_CONFIG.projectId || !ADMIN_EMAIL) {
   }
 
   function remove(id) {
+    db.collection("reportMedia").doc(id).delete().catch(() => {});
     return db.collection("reports").doc(id).delete();
   }
 
+  function media(id) {
+    return db.collection("reportMedia").doc(id).get();
+  }
+
+  window.__media = media;
   window.__update = update;
   window.__remove = remove;
 }
@@ -217,6 +225,59 @@ function renderChips() {
   });
 }
 
+const MEDIA_OK = /^data:image\/(gif|jpeg);base64,[A-Za-z0-9+\/=]+$/;
+
+function mediaBox(r) {
+  const box = el("div", "media");
+  const btn = el("button", "", "Ver anexo (GIF ou prints)");
+  btn.type = "button";
+  const out = el("div", "mediaout");
+  out.hidden = true;
+  let loaded = false;
+  btn.addEventListener("click", async () => {
+    if (loaded) {
+      out.hidden = !out.hidden;
+      btn.textContent = out.hidden ? "Ver anexo (GIF ou prints)" : "Ocultar anexo";
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Carregando...";
+    try {
+      const snap = await window.__media(r.id);
+      if (!snap.exists) {
+        btn.textContent = "Sem anexo";
+        return;
+      }
+      const d = snap.data() || {};
+      const list = d.kind === "prints" && Array.isArray(d.prints) ? d.prints : d.kind === "gif" && typeof d.gif === "string" ? [d.gif] : [];
+      let shown = 0;
+      out.innerHTML = "";
+      if (d.info) out.appendChild(el("div", "meta", String(d.info).slice(0, 200)));
+      list.slice(0, 6).forEach((u) => {
+        if (typeof u !== "string" || u.length > 950100 || !MEDIA_OK.test(u)) return;
+        const img = document.createElement("img");
+        img.src = u;
+        img.alt = "anexo da denúncia";
+        img.loading = "lazy";
+        out.appendChild(img);
+        shown++;
+      });
+      if (!shown) {
+        btn.textContent = "Anexo inválido";
+        return;
+      }
+      loaded = true;
+      out.hidden = false;
+      btn.textContent = "Ocultar anexo";
+    } catch (e) {
+      btn.textContent = "Erro ao ler o anexo";
+    }
+    btn.disabled = false;
+  });
+  box.append(btn, out);
+  return box;
+}
+
 function card(r, perTarget) {
   const c = el("div", "card");
   const top = el("div", "top");
@@ -231,6 +292,7 @@ function card(r, perTarget) {
   c.appendChild(el("div", "meta", "Denunciante: " + (r.by || "-")));
   c.appendChild(el("div", "text", r.text || ""));
   if (r.chat) c.appendChild(el("div", "chat", r.chat));
+  c.appendChild(mediaBox(r));
   const notes = el("textarea");
   notes.placeholder = "Suas notas";
   notes.value = r.notes || "";

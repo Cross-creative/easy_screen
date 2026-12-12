@@ -346,6 +346,47 @@ function reportFields() {
     createdAt: new Date().toISOString()
   };
 }
+function fsVal(v) {
+  if (Array.isArray(v)) return { arrayValue: { values: v.map((x) => ({ stringValue: String(x) })) } };
+  return { stringValue: String(v) };
+}
+
+function fillReportHist() {
+  const box = $("reportHistBox");
+  const sel = $("reportHist");
+  const note = $("reportHistNote");
+  box.hidden = !(REPORT_API.projectId && REPORT_API.apiKey);
+  Array.from(sel.options).slice(1).forEach((o) => o.remove());
+  sel.value = "";
+  if (!histCfg().on) {
+    sel.disabled = true;
+    setT(note, "reportHistOff");
+    note.classList.add("warn");
+    return;
+  }
+  note.classList.remove("warn");
+  const list = histList();
+  list.forEach((x) => {
+    const o = document.createElement("option");
+    o.value = x.key;
+    o.dataset.nick = x.nick;
+    o.textContent = t("reportHistOpt", { name: x.nick, s: x.secs }) + (x.gone ? t("reportHistGone") : "");
+    sel.appendChild(o);
+  });
+  sel.disabled = list.length === 0;
+  setT(note, list.length ? "reportHistHint" : "reportHistEmpty");
+  histMatch();
+}
+
+function histMatch() {
+  const sel = $("reportHist");
+  if (sel.disabled) return;
+  const tg = reportTarget();
+  const names = (tg ? [tg.n].concat(tg.p) : [$("reportNick").value.trim()]).filter(Boolean).map((x) => x.toLowerCase());
+  if (!names.length) return;
+  const hit = Array.from(sel.options).find((o) => o.dataset.nick && names.indexOf(o.dataset.nick.toLowerCase()) >= 0);
+  if (hit) sel.value = hit.value;
+}
 async function sendReport() {
   const st = $("reportStatus");
   const show = (key, err) => {
@@ -358,19 +399,51 @@ async function sendReport() {
   if (Date.now() - reportLastSent < 30000) return show("reportWait", true);
   $("reportSend").disabled = true;
   try {
-    const fields = {};
-    Object.keys(f).forEach((k) => {
-      fields[k] = { stringValue: f[k] };
-    });
-    const r = await fetch("https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(REPORT_API.projectId) + "/databases/(default)/documents/reports?key=" + encodeURIComponent(REPORT_API.apiKey), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fields: fields })
-    });
+    const base = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(REPORT_API.projectId) + "/databases/(default)/documents/";
+    const keyQ = "key=" + encodeURIComponent(REPORT_API.apiKey);
+    const post = (path, obj) => {
+      const fields = {};
+      Object.keys(obj).forEach((k) => {
+        fields[k] = fsVal(obj[k]);
+      });
+      return fetch(base + path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: fields })
+      });
+    };
+    let att = null;
+    const histKey = $("reportHist").disabled ? "" : $("reportHist").value;
+    if (histKey) {
+      show("reportHistBusy");
+      st.className = "status";
+      try {
+        att = await histBuild(histKey);
+      } catch (e) {
+        att = null;
+      }
+    }
+    const r = await post("reports?" + keyQ, f);
     if (!r.ok) throw new Error("http " + r.status);
+    let mediaOk = true;
+    if (histKey) {
+      mediaOk = false;
+      try {
+        const doc = await r.json();
+        const id = String(doc.name || "").split("/").pop();
+        if (att && /^[A-Za-z0-9]{10,40}$/.test(id)) {
+          const body = { kind: att.kind, info: att.info };
+          body[att.kind] = att.data;
+          const m = await post("reportMedia?documentId=" + encodeURIComponent(id) + "&" + keyQ, body);
+          mediaOk = m.ok;
+        }
+      } catch (e) {
+        mediaOk = false;
+      }
+    }
     reportLastSent = Date.now();
     $("reportStatus").hidden = true;
-    setT($("reportDoneMsg"), "reportSent");
+    setT($("reportDoneMsg"), histKey && !mediaOk ? "reportSentNoMedia" : "reportSent");
     $("reportDoneMsg").hidden = false;
     $("reportDialog").classList.add("done");
     clearTimeout(reportDoneTimer);
@@ -411,6 +484,7 @@ function fillReportWho() {
         $("reportCode").value = r.code;
         $("reportNick").value = "";
         refreshReport();
+        histMatch();
       });
       det.appendChild(b);
     });
@@ -434,6 +508,7 @@ function openReport() {
   $("reportDialog").classList.remove("done");
   $("reportSend").hidden = !(REPORT_API.projectId && REPORT_API.apiKey);
   fillReportWho();
+  fillReportHist();
   $("reportAddr").textContent = t("reportAddr", { mail: REPORT_MAIL });
   refreshReport();
   $("reportBackdrop").hidden = false;
@@ -452,6 +527,7 @@ $("reportNick").addEventListener("input", () => {
   if ($("reportNick").value) {
     reportPick = null;
     $("reportGroups").querySelectorAll(".rp").forEach((o) => o.setAttribute("aria-pressed", "false"));
+    histMatch();
   }
 });
 $("reportChat").addEventListener("change", refreshReport);
