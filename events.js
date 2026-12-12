@@ -532,6 +532,12 @@ $("setCap").addEventListener("change", (e) => {
   saveCfg();
   capNow();
 });
+$("setPerf").addEventListener("change", (e) => {
+  cfg.perf = PERF_LIST.indexOf(e.target.value) >= 0 ? e.target.value : "normal";
+  saveCfg();
+  drawCfg();
+  perfApply();
+});
 $("setAmbient").addEventListener("change", (e) => {
   cfg.glow = e.target.checked;
   saveCfg();
@@ -567,7 +573,7 @@ function glowOff() {
 }
 
 function glowTick() {
-  if (!cfg.glow || document.hidden) {
+  if (!perfGlow() || document.hidden) {
     if (GLOW.cur) glowOff();
     return;
   }
@@ -731,6 +737,7 @@ applyAnim();
 buildTh();
 drawCfg();
 applyLang();
+perfApply();
 watchUpd();
   let savedNick = "";
   try { savedNick = localStorage.getItem("nick") || ""; } catch (e) {}

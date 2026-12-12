@@ -43,7 +43,7 @@ const DOWN_WAIT = 8000;
 const UP_WAIT = 60000;
 const CFG_KEY = "settings";
 const UPD_MS = 5 * 60 * 1000;
-const VER = "2026-12-10-1";
+const VER = "2026-12-11-1";
 let updReady = false;
 let updHide = false;
 let updLast = 0;
@@ -99,6 +99,32 @@ function watchUpd() {
   });
 }
 
+const PERF_LIST = ["normal", "light", "min"];
+const PERFS = {
+  normal: { maxRes: "r2160", maxFps: 60, glow: true, anim: true, gifAuto: true, preview: true, statMs: 3000, kbpsMul: 1 },
+  light: { maxRes: "r1080", maxFps: 30, glow: false, anim: false, gifAuto: false, preview: true, statMs: 6000, kbpsMul: 1 },
+  min: { maxRes: "r720", maxFps: 24, glow: false, anim: false, gifAuto: false, preview: false, statMs: 10000, kbpsMul: 0.7 }
+};
+
+function perfP() {
+  return PERFS[cfg.perf] || PERFS.normal;
+}
+
+function perfGlow() {
+  return cfg.glow && perfP().glow;
+}
+
+function perfClamp(r, f) {
+  const p = perfP();
+  const i = Math.max(0, Math.min(RES_LIST.indexOf(r), RES_LIST.indexOf(p.maxRes)));
+  return { res: RES_LIST[i], fps: Math.min(f, p.maxFps) };
+}
+
+function perfFits(r, f) {
+  const p = perfP();
+  return RES_LIST.indexOf(r) <= RES_LIST.indexOf(p.maxRes) && f <= p.maxFps;
+}
+
 function loadCfg() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(CFG_KEY) || "{}") || {}; } catch (e) {}
@@ -111,6 +137,7 @@ function loadCfg() {
     capByViewers: s.capByViewers !== false,
     animations: s.animations !== false,
     glow: s.ambient !== false,
+    perf: PERF_LIST.indexOf(s.perf) >= 0 ? s.perf : "normal",
     notify: s.notifyV2 === true && "Notification" in window && Notification.permission === "granted"
   };
 }
@@ -151,11 +178,11 @@ function inkFor(hex) {
 let cfg = loadCfg();
 
 function saveCfg() {
-  try { localStorage.setItem(CFG_KEY, JSON.stringify({ theme: cfg.theme, accent: cfg.accent, colors: cfg.colors, autoReduce: cfg.autoReduce, autoRecover: cfg.autoRecover, capByViewers: cfg.capByViewers, animations: cfg.animations, ambient: cfg.glow, notifyV2: cfg.notify })); } catch (e) {}
+  try { localStorage.setItem(CFG_KEY, JSON.stringify({ theme: cfg.theme, accent: cfg.accent, colors: cfg.colors, autoReduce: cfg.autoReduce, autoRecover: cfg.autoRecover, capByViewers: cfg.capByViewers, animations: cfg.animations, ambient: cfg.glow, perf: cfg.perf, notifyV2: cfg.notify })); } catch (e) {}
 }
 
 function applyAnim() {
-  if (cfg.animations) {
+  if (cfg.animations && perfP().anim) {
     document.documentElement.removeAttribute("data-anim");
   } else {
     document.documentElement.dataset.anim = "off";
@@ -198,8 +225,13 @@ function drawCfg() {
   $("setAutoReduce").checked = cfg.autoReduce;
   $("setAutoRecover").checked = cfg.autoRecover;
   $("setCap").checked = cfg.capByViewers;
-  $("setAnim").checked = cfg.animations;
-  $("setAmbient").checked = cfg.glow;
+  const pp = perfP();
+  $("setAnim").checked = cfg.animations && pp.anim;
+  $("setAnim").disabled = !pp.anim;
+  $("setAmbient").checked = cfg.glow && pp.glow;
+  $("setAmbient").disabled = !pp.glow;
+  $("setPerf").value = cfg.perf;
+  setT($("setPerfHint"), "perfHint_" + cfg.perf);
   $("setNotify").checked = cfg.notify;
   $("setNotify").disabled = !("Notification" in window) || Notification.permission === "denied";
   const hint = $("setNotifyHint");
@@ -294,7 +326,7 @@ function mkQ(resKey, fps) {
   const r = RES[resKey];
   const px = r.width * r.height;
   const bpp = px <= 921600 ? 0.07 : px <= 2073600 ? 0.05 : 0.04;
-  const kbps = Math.min(KB_MAX, Math.max(KB_MIN, Math.round(px * fps * bpp / 1000)));
+  const kbps = Math.min(KB_MAX, Math.max(KB_MIN, Math.round(px * fps * bpp * perfP().kbpsMul / 1000)));
   return { width: r.width, height: r.height, fps: fps, kbps: kbps };
 }
 
@@ -305,7 +337,7 @@ function qTxt(resKey, fps) {
 function getFps(el) {
   let n = Math.round(Number(el.value));
   if (!Number.isFinite(n) || n <= 0) n = fpsValue;
-  n = Math.min(FPS_MAX, Math.max(FPS_MIN, n));
+  n = Math.min(perfP().maxFps, FPS_MAX, Math.max(FPS_MIN, n));
   el.value = n;
   return n;
 }
@@ -325,6 +357,7 @@ function stepUp(r, f) {
 }
 
 function fits(resKey, fps) {
+  if (!perfFits(resKey, fps)) return false;
   if (!cfg.capByViewers) return true;
   const n = roomN();
   if (n <= 0) return true;
@@ -345,9 +378,10 @@ function camMax() {
 }
 
 function refreshLocks() {
-  [$("liveQuality"), $("viewQuality")].forEach((sel) => {
+  const lockFps = Math.min(fpsValue, perfP().maxFps);
+  [$("quality"), $("liveQuality"), $("viewQuality")].forEach((sel) => {
     Array.from(sel.options).forEach((o) => {
-      const over = !fits(o.value, fpsValue);
+      const over = !fits(o.value, lockFps);
       o.disabled = over;
       o.textContent = RES[o.value].label + (over ? " 🔒" : "");
     });
@@ -380,8 +414,10 @@ function showAutoMsg() {
 function capNow() {
   refreshLocks();
   if (stream) {
-    let r = qKey;
-    let f = fpsValue;
+    const pc = perfClamp(qKey, fpsValue);
+    const byPerf = pc.res !== qKey || pc.fps !== fpsValue;
+    let r = pc.res;
+    let f = pc.fps;
     let guard = 0;
     while (!fits(r, f) && guard++ < 10) {
       const d = stepDown(r, f);
@@ -392,7 +428,7 @@ function capNow() {
     if (r !== qKey || f !== fpsValue) {
       lastAuto = Date.now();
       setQ(r, f, true);
-      autoMsg("capLowered", qTxt(r, f));
+      autoMsg(byPerf ? "perfLowered" : "capLowered", qTxt(r, f));
     }
   }
   if (camStream) {
@@ -412,4 +448,27 @@ function rndCode() {
   crypto.getRandomValues(buf);
   for (let i = 0; i < 6; i++) c += CHARS[buf[i] % CHARS.length];
   return c;
+}
+
+function perfApply() {
+  const p = perfP();
+  applyAnim();
+  if (!perfGlow()) glowOff();
+  [$("fps"), $("liveFps"), $("viewFps")].forEach((el) => {
+    el.max = p.maxFps;
+    if (Number(el.value) > p.maxFps) el.value = p.maxFps;
+  });
+  const home = perfClamp($("quality").value, Number($("fps").value) || fpsValue);
+  $("quality").value = home.res;
+  refreshLocks();
+  if (stream) {
+    capNow();
+    setQ(qKey, fpsValue, true);
+  }
+  if (monTimer) monStart();
+  tiles.forEach(pvSync);
+  document.querySelectorAll(".gifwrap").forEach((w) => {
+    w.classList.remove("play");
+    gifSync(w);
+  });
 }

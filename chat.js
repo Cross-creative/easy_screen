@@ -86,21 +86,81 @@ function addChat(m, mod) {
     row.appendChild(del);
   }
   const gifUrl = validGif(m.gif);
-  if (gifUrl) {
-    const img = document.createElement("img");
-    img.className = "gifmsg";
-    img.src = gifUrl;
-    img.alt = "GIF";
-    img.loading = "lazy";
-    img.referrerPolicy = "no-referrer";
-    row.appendChild(img);
-  }
+  if (gifUrl) row.appendChild(gifNode(gifUrl));
   list.appendChild(row);
   while (list.children.length > 200) list.removeChild(list.firstChild);
   if (nearBottom) list.scrollTop = list.scrollHeight;
   if (!$("chatPanel").classList.contains("open")) {
     unreadN++;
     updateUnread();
+  }
+}
+
+function gifNode(url) {
+  const wrap = document.createElement("span");
+  wrap.className = "gifwrap";
+  wrap.dataset.url = url;
+  const img = document.createElement("img");
+  img.className = "gifmsg";
+  img.alt = "GIF";
+  img.loading = "lazy";
+  img.referrerPolicy = "no-referrer";
+  wrap.appendChild(img);
+  wrap.addEventListener("click", () => {
+    if (perfP().gifAuto) return;
+    wrap.classList.toggle("play");
+    gifSync(wrap);
+  });
+  gifSync(wrap);
+  return wrap;
+}
+
+function gifPoster(wrap) {
+  if (wrap._poster || wrap._probing) return;
+  wrap._probing = true;
+  const probe = new Image();
+  probe.referrerPolicy = "no-referrer";
+  probe.onload = () => {
+    wrap._probing = false;
+    const w = probe.naturalWidth || 1;
+    const h = probe.naturalHeight || 1;
+    const k = Math.min(1, 360 / w);
+    const cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(w * k));
+    cv.height = Math.max(1, Math.round(h * k));
+    cv.className = "gifmsg gifposter";
+    cv.setAttribute("role", "img");
+    cv.setAttribute("aria-label", "GIF");
+    try {
+      cv.getContext("2d").drawImage(probe, 0, 0, cv.width, cv.height);
+    } catch (e) {}
+    wrap._poster = cv;
+    wrap.insertBefore(cv, wrap.firstChild);
+    gifSync(wrap);
+  };
+  probe.onerror = () => {
+    wrap._probing = false;
+  };
+  probe.src = wrap.dataset.url;
+}
+
+function gifSync(wrap) {
+  const img = wrap.querySelector("img");
+  if (!img) return;
+  const playing = perfP().gifAuto || wrap.classList.contains("play");
+  wrap.classList.toggle("paused", !playing);
+  if (playing) {
+    if (wrap._poster) wrap._poster.hidden = true;
+    img.hidden = false;
+    if (img.getAttribute("src") !== wrap.dataset.url) img.src = wrap.dataset.url;
+    return;
+  }
+  img.hidden = true;
+  img.removeAttribute("src");
+  if (wrap._poster) {
+    wrap._poster.hidden = false;
+  } else {
+    gifPoster(wrap);
   }
 }
 

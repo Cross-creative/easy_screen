@@ -3,8 +3,9 @@ async function hostStart(share, withCam) {
   if (!requireNick()) return;
   if (!(await needIp())) return;
   askNotif();
-  qKey = $("quality").value;
-  fpsValue = getFps($("fps"));
+  const start = perfClamp($("quality").value, getFps($("fps")));
+  qKey = start.res;
+  fpsValue = start.fps;
   quality = mkQ(qKey, fpsValue);
   pickQ = qKey;
   pickFps = fpsValue;
@@ -387,7 +388,7 @@ async function chkLoad() {
 
 function monStart() {
   monStop();
-  monTimer = setInterval(chkLoad, 3000);
+  monTimer = setInterval(chkLoad, perfP().statMs);
 }
 
 function monStop() {
@@ -931,12 +932,13 @@ function resumeNow() {
   myNick = cleanNick(sess.nick);
   $("nick").value = myNick;
   if (RES[sess.q]) {
-    const f = Math.min(FPS_MAX, Math.max(FPS_MIN, Math.round(Number(sess.fps)) || 30));
-    qKey = sess.q;
-    fpsValue = f;
-    quality = mkQ(sess.q, f);
-    pickQ = sess.q;
-    pickFps = f;
+    const f0 = Math.min(FPS_MAX, Math.max(FPS_MIN, Math.round(Number(sess.fps)) || 30));
+    const rc = perfClamp(sess.q, f0);
+    qKey = rc.res;
+    fpsValue = rc.fps;
+    quality = mkQ(qKey, fpsValue);
+    pickQ = qKey;
+    pickFps = fpsValue;
   }
   const g = Number(sess.gen);
   isMulti = sess.multi === true;

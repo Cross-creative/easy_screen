@@ -163,6 +163,23 @@ function newTile(owner, local) {
   return t;
 }
 
+function pvSync(tl) {
+  if (!tl || !tl.local) return;
+  const hide = !perfP().preview && !!tl.screen;
+  tl.el.classList.toggle("nopv", hide);
+  if (hide) {
+    tl.el.dataset.nopv = t("perfNoPreview");
+    if (tl.video.srcObject) tl.video.srcObject = null;
+    return;
+  }
+  delete tl.el.dataset.nopv;
+  if (tl.screen && tl.video.srcObject !== tl.screen) {
+    tl.video.srcObject = tl.screen;
+    const p = tl.video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+}
+
 function fixTile(t) {
   t.el.classList.toggle("has-cam", !!t.cam);
   t.el.classList.toggle("has-screen", !!t.screen);
@@ -197,10 +214,12 @@ function putSrc(owner, cam, nick, mediaStream, local) {
     t.tag.textContent = nick;
   }
   t.el.setAttribute("aria-label", t.tag.textContent);
-  if (vid.srcObject !== mediaStream) vid.srcObject = mediaStream;
+  const noPv = local && !cam && !perfP().preview;
+  if (!noPv && vid.srcObject !== mediaStream) vid.srcObject = mediaStream;
   fixTile(t);
+  pvSync(t);
   applyVol();
-  const started = vid.play();
+  const started = noPv ? null : vid.play();
   if (started && started.catch) {
     started.catch((err) => {
       if (!err || err.name !== "NotAllowedError") return;
@@ -232,6 +251,7 @@ function delSrc(owner, cam) {
     tiles.delete(owner);
   } else {
     fixTile(t);
+    pvSync(t);
   }
   relayout();
   refreshOv();
