@@ -763,7 +763,7 @@ html[data-anim="off"] details[open] > :not(summary) {
 .gifwrap { position: relative; display: block; width: fit-content; max-width: 100%; }
 .gifwrap.paused { cursor: pointer; }
 .gifwrap.paused::after {
-  content: "\\25B6  GIF";
+  content: "▶ GIF";
   position: absolute;
   left: 8px;
   bottom: 8px;
