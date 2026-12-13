@@ -1003,3 +1003,9 @@ html[data-anim="off"] .switch::after { transition: none !important; }
   pointer-events: none;
 }
 .tile.nopv .tag, .tile.nopv .back-grid { z-index: 1; }
+
+.toprow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.toprow h1 { margin: 0; }
+.toprow .lang button { padding: 4px 10px; font-size: 0.8rem; }
+.blackwarn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.blackwarn[hidden] { display: none; }

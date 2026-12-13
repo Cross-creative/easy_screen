@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main>
@@ -63,7 +63,13 @@ try {
   <span data-i18n="unofficial">Atenção: este não é o site oficial. Use apenas o endereço oficial:</span>
   <a id="officialLink" rel="noopener noreferrer"></a>
 </div>
-  <h1 data-i18n="heading">Tela Fácil</h1>
+  <div class="toprow">
+    <h1 data-i18n="heading">Tela Fácil</h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="langPt" type="button" lang="pt" aria-label="Português">PT</button>
+      <button id="langEn" type="button" lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
   <p class="sub" data-i18n="sub">Transmissão direta entre navegadores, sem cadastro.</p>
 
   <section id="home">
@@ -190,6 +196,11 @@ try {
   <button id="openViewOptions" data-i18n="options">Opções</button>
 </div>
 <div class="warn" id="awayBanner" hidden><span id="awayText"></span></div>
+<div class="warn blackwarn" id="blackBanner" role="status" aria-live="polite" hidden>
+  <span id="blackText"></span>
+  <button id="blackReconnect" type="button" class="primary" data-i18n="blackReconnect">Reconectar</button>
+  <button id="blackIgnore" type="button" data-i18n="blackIgnore">Ignorar</button>
+</div>
     <div class="stage" id="viewStage">
       <div class="tiles" id="viewGrid"></div>
       <div class="overlay" id="viewOverlay" data-i18n="connecting" aria-live="polite">Conectando...</div>
@@ -397,13 +408,6 @@ try {
   <section class="setgroup">
     <h3 data-i18n="setGrpLook">Aparência</h3>
     <div class="setrow">
-      <span class="settext"><span class="setname" data-i18n="language">Idioma</span></span>
-      <div class="lang" role="group" aria-label="Language">
-        <button id="langPt" type="button">PT</button>
-        <button id="langEn" type="button">EN</button>
-      </div>
-    </div>
-    <div class="setrow">
       <span class="settext"><span class="setname" data-i18n="theme">Tema</span></span>
       <select id="setTheme">
         <option value="auto" data-i18n="themeAuto">Automático (do sistema)</option>
@@ -496,6 +500,7 @@ try {
 <script src="chat.js?v=3"></script>
 <script src="ui.js?v=2"></script>
 <script src="hist.js?v=1"></script>
+<script src="watch.js?v=1"></script>
 <script src="capture.js?v=2"></script>
 <script src="host.js?v=4"></script>
 <script src="viewer.js?v=3"></script>

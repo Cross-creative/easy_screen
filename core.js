@@ -43,7 +43,7 @@ const DOWN_WAIT = 8000;
 const UP_WAIT = 60000;
 const CFG_KEY = "settings";
 const UPD_MS = 5 * 60 * 1000;
-const VER = "2026-12-12-1";
+const VER = "2026-12-13-1";
 let updReady = false;
 let updHide = false;
 let updLast = 0;
@@ -125,6 +125,15 @@ function perfFits(r, f) {
   return RES_LIST.indexOf(r) <= RES_LIST.indexOf(p.maxRes) && f <= p.maxFps;
 }
 
+function loadPerf(s) {
+  let v = null;
+  try {
+    v = localStorage.getItem("perfMode");
+  } catch (e) {}
+  if (PERF_LIST.indexOf(v) >= 0) return v;
+  return PERF_LIST.indexOf(s.perf) >= 0 ? s.perf : "normal";
+}
+
 function loadCfg() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(CFG_KEY) || "{}") || {}; } catch (e) {}
@@ -137,7 +146,7 @@ function loadCfg() {
     capByViewers: s.capByViewers !== false,
     animations: s.animations !== false,
     glow: s.ambient !== false,
-    perf: PERF_LIST.indexOf(s.perf) >= 0 ? s.perf : "normal",
+    perf: loadPerf(s),
     notify: s.notifyV2 === true && "Notification" in window && Notification.permission === "granted"
   };
 }
@@ -179,6 +188,7 @@ let cfg = loadCfg();
 
 function saveCfg() {
   try { localStorage.setItem(CFG_KEY, JSON.stringify({ theme: cfg.theme, accent: cfg.accent, colors: cfg.colors, autoReduce: cfg.autoReduce, autoRecover: cfg.autoRecover, capByViewers: cfg.capByViewers, animations: cfg.animations, ambient: cfg.glow, perf: cfg.perf, notifyV2: cfg.notify })); } catch (e) {}
+  try { localStorage.setItem("perfMode", cfg.perf); } catch (e) {}
 }
 
 function applyAnim() {
