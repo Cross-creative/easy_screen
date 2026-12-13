@@ -361,10 +361,10 @@ function fillReportHist() {
   if (!histCfg().on) {
     sel.disabled = true;
     setT(note, "reportHistOff");
-    note.classList.add("warn");
+    note.classList.add("noteoff");
     return;
   }
-  note.classList.remove("warn");
+  note.classList.remove("noteoff");
   const list = histList();
   list.forEach((x) => {
     const o = document.createElement("option");
@@ -464,13 +464,14 @@ function fillReportWho() {
   const cur = hosting ? roomCode : !viewerView.hidden ? joinCode : "";
   box.innerHTML = "";
   reportPick = null;
-  groups.forEach((r, gi) => {
-    const det = document.createElement("details");
-    if (gi === 0) det.open = true;
-    const sum = document.createElement("summary");
+  groups.forEach((r) => {
+    const cap = document.createElement("div");
+    cap.className = "rcap";
     const when = new Date(r.ts).toLocaleString(lang === "pt" ? "pt-BR" : "en", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-    sum.textContent = t("reportRoom", { code: r.code }) + (r.code === cur ? " (" + t("reportCurrent") + ")" : "") + " · " + when;
-    det.appendChild(sum);
+    cap.textContent = t("reportRoom", { code: r.code }) + (r.code === cur ? " (" + t("reportCurrent") + ")" : "") + " · " + when;
+    box.appendChild(cap);
+    const wrap = document.createElement("div");
+    wrap.className = "rchips";
     r.people.forEach((x) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -486,16 +487,18 @@ function fillReportWho() {
         refreshReport();
         histMatch();
       });
-      det.appendChild(b);
+      wrap.appendChild(b);
     });
-    box.appendChild(det);
+    box.appendChild(wrap);
   });
+  $("reportManual").open = groups.length === 0;
   $("reportWhoBox").hidden = groups.length === 0;
   const hasChat = !!$("chatList").querySelector(".msg");
   $("reportChat").disabled = !hasChat;
   $("reportChat").checked = false;
   $("reportChatWrap").classList.toggle("off", !hasChat);
 }
+
 function openReport() {
   const code = hosting ? roomCode : !viewerView.hidden ? joinCode : "";
   $("reportCode").value = code || "";
@@ -510,11 +513,13 @@ function openReport() {
   fillReportWho();
   fillReportHist();
   $("reportAddr").textContent = t("reportAddr", { mail: REPORT_MAIL });
+  $("reportAlt").open = $("reportSend").hidden;
   refreshReport();
   $("reportBackdrop").hidden = false;
   $("reportDialog").hidden = false;
   $("reportText").focus();
 }
+
 function closeReport() {
   $("reportBackdrop").hidden = true;
   $("reportDialog").hidden = true;

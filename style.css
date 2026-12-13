@@ -346,12 +346,20 @@ video { width: 100%; height: 100%; object-fit: contain; background: #000; displa
 .linkbtn.camlink:hover { color: var(--accent); filter: brightness(1.15); }
 #reportDialog input[type="text"], #reportDialog textarea { width: 100%; box-sizing: border-box; text-transform: none; letter-spacing: normal; margin-bottom: 8px; }
 #reportDialog textarea { padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
-#reportDialog .rwho { margin-bottom: 8px; }
-#reportDialog .rgroups { max-height: 190px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
-#reportDialog details { border: 1px solid var(--border); border-radius: 10px; }
-#reportDialog summary { padding: 8px 12px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-#reportDialog .rp { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; font-weight: 500; padding: 8px 12px; }
-#reportDialog .rp[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+#reportDialog .rwho { margin-bottom: 4px; }
+#reportDialog .rgroups { max-height: 170px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+#reportDialog .rcap { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+#reportDialog .rchips { display: flex; flex-wrap: wrap; gap: 6px; }
+#reportDialog .rp { border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-weight: 500; font-size: 0.88rem; padding: 5px 12px; }
+#reportDialog .rp[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+#reportDialog details { border: 0; }
+#reportDialog summary { padding: 4px 0; cursor: pointer; font-weight: 500; font-size: 0.85rem; color: var(--muted); }
+#reportDialog .rmanual { padding-top: 6px; }
+#reportDialog .rattach { border-top: 1px solid var(--border); padding-top: 8px; margin: 2px 0 10px; }
+#reportDialog .rlegend { font-weight: 600; margin: 0 0 6px; }
+#reportDialog .rattach select { width: 100%; margin-top: 2px; }
+#reportDialog .ralt { margin-top: 6px; }
+#reportDialog .ractions { margin: 4px 0 0; }
 #reportDialog.done > *:not(#reportDoneMsg) { display: none !important; }
 #reportDoneMsg { background: rgba(46, 160, 67, 0.16); color: #2e7d32; border: 1px solid #2e7d32; border-radius: 10px; padding: 18px; text-align: center; font-weight: 600; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #reportDoneMsg { color: #6fcf74; border-color: #6fcf74; } }
@@ -359,6 +367,7 @@ video { width: 100%; height: 100%; object-fit: contain; background: #000; displa
 #reportDialog .check { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; margin-bottom: 8px; }
 #reportDialog .check.off { opacity: 0.45; filter: grayscale(1); cursor: not-allowed; }
 #reportDialog .hint { margin: 0 0 10px; font-size: 0.8rem; color: var(--muted); }
+#reportDialog .hint.noteoff { color: var(--danger); font-size: 0.8rem; }
 #reportDialog .row { gap: 8px; }
 .btnlink { display: inline-block; padding: 9px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; }
 .btnlink.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
