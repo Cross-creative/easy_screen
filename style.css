@@ -703,7 +703,7 @@ details[open] > :not(summary) {
   pointer-events: none;
 }
 .selwrap:hover::after { animation: selarrow 0.6s ease infinite; }
-.selwrap:focus-within::after { transform: translateY(-30%) rotate(225deg); animation: none; }
+.selwrap.open::after { transform: translateY(-30%) rotate(225deg); animation: none; }
 @keyframes selarrow {
   0%, 100% { transform: translateY(-70%) rotate(45deg); }
   50% { transform: translateY(-40%) rotate(45deg); }
@@ -1018,3 +1018,6 @@ html[data-anim="off"] .switch::after { transition: none !important; }
 .toprow .lang button { padding: 4px 10px; font-size: 0.8rem; }
 .blackwarn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .blackwarn[hidden] { display: none; }
+
+.toprow .lang { position: fixed; right: 68px; bottom: 16px; height: 44px; z-index: 10; display: inline-flex; align-items: stretch; border-radius: 999px; overflow: hidden; }
+.toprow .lang button { padding: 0 14px; font-size: 0.85rem; }

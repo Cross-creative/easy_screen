@@ -140,12 +140,29 @@ document.querySelectorAll("select").forEach((s) => {
   s.parentNode.insertBefore(w, s);
   w.appendChild(s);
   let byPointer = false;
-  s.addEventListener("pointerdown", () => { byPointer = true; });
+  const setOpen = (v) => w.classList.toggle("open", v);
+  const sync = () => setOpen(false);
+  s.addEventListener("pointerdown", () => {
+    byPointer = true;
+    if (s.disabled) return;
+    setOpen(!w.classList.contains("open"));
+  });
+  s.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" || e.key === "Enter" || e.key === "Tab") sync();
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === " ") { if (e.altKey || e.key === " ") setOpen(true); }
+  });
   s.addEventListener("change", () => {
+    sync();
     if (byPointer) setTimeout(() => s.blur(), 0);
     byPointer = false;
   });
-  s.addEventListener("blur", () => { byPointer = false; });
+  s.addEventListener("blur", () => { byPointer = false; sync(); });
+  document.addEventListener("pointerdown", (e) => { if (!w.contains(e.target)) sync(); }, true);
+  document.addEventListener("mousemove", () => {
+    if (w.classList.contains("open") && Date.now() - openedAt() > 250) sync();
+  }, true);
+  const openedAt = () => w._t || 0;
+  new MutationObserver(() => { if (w.classList.contains("open")) w._t = Date.now(); }).observe(w, { attributes: true, attributeFilter: ["class"] });
 });
 
 function wiggle(el) {
