@@ -86,7 +86,9 @@ function addChat(m, mod) {
     row.appendChild(del);
   }
   const gifUrl = validGif(m.gif);
-  if (gifUrl) row.appendChild(gifNode(gifUrl));
+  if (gifUrl) {
+    row.appendChild(gifNode(gifUrl));
+  }
   list.appendChild(row);
   while (list.children.length > 200) list.removeChild(list.firstChild);
   if (nearBottom) list.scrollTop = list.scrollHeight;

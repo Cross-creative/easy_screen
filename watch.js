@@ -40,11 +40,6 @@ function bwShow(owner, st, name) {
   $("blackBanner").hidden = false;
 }
 
-function bwClearIgnored(owner) {
-  bwIgnored.delete(owner + "|dark");
-  bwIgnored.delete(owner + "|empty");
-}
-
 function bwTick() {
   if (hosting || viewerView.hidden) {
     bwState.clear();
@@ -57,7 +52,6 @@ function bwTick() {
   tiles.forEach((tl, owner) => {
     if (tl.local || !tl.screen) {
       bwState.delete(owner);
-      bwClearIgnored(owner);
       return;
     }
     let st = "ok";
@@ -75,13 +69,15 @@ function bwTick() {
     }
     e.name = tl.tag.textContent;
     bwState.set(owner, e);
-    if (st === "ok") bwClearIgnored(owner);
+    if (st === "ok") {
+      bwIgnored.delete(owner + "|dark");
+      bwIgnored.delete(owner + "|empty");
+    }
   });
   let bad = null;
   bwState.forEach((e, owner) => {
     if (!tiles.has(owner)) {
       bwState.delete(owner);
-      bwClearIgnored(owner);
       return;
     }
     if (!bad && e.st !== "ok" && e.n >= need && !bwIgnored.has(owner + "|" + e.st)) bad = { owner: owner, st: e.st, name: e.name };

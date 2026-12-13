@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-13-5",
+  "files": [
+    {
+      "path": "app-bridge.js",
+      "sha256": "0e2eb89aa8f4b6dc3cc41fc7f041124ebc4d54d698bfc20e414d1da2d3746e60"
+    },
+    {
+      "path": "boot.js",
+      "sha256": "8b3beb81a03a4b6d487982f93430f68d53ccc13dd3679081973264d38afa4cd4"
+    },
+    {
+      "path": "capture.js",
+      "sha256": "ac9d8d212e0a9d0da5ea46afc1133ff374c38c46cb23e89fec0fb274206ec04c"
+    },
+    {
+      "path": "chat.js",
+      "sha256": "4235d92740a7408c960823117853c6842f729cb9a5e667b7e577a6c6777df2fc"
+    },
+    {
+      "path": "core.js",
+      "sha256": "5bfdead5a4a4f8c3d2d64e01de0daafacc91b9a2e651fbdb0bcab048af4b7eb0"
+    },
+    {
+      "path": "events.js",
+      "sha256": "dff2bf45fd54c9989dbb2d956a6a1eb90edd623c9f9c9257b1083903058d6f90"
+    },
+    {
+      "path": "hist.js",
+      "sha256": "d95946fb2ef613e33bbf193b155945ce56669209574f2edaf2c0c964664ac7f1"
+    },
+    {
+      "path": "host.js",
+      "sha256": "b0f53005931d7cd752e7a438a5f44d783fac73c4634f5f2510896120e39c46ef"
+    },
+    {
+      "path": "i18n.js",
+      "sha256": "8999cc52b8fbff94db8ae9dabd3ed81aa28412275db9e68d0a510922a600e2e8"
+    },
+    {
+      "path": "icone.png",
+      "sha256": "62b72e7420a83876ee28ab2b50f84660ab37f1bf79186d9f07373eaefa8ed26f"
+    },
+    {
+      "path": "index.html",
+      "sha256": "13f29ce85fdc3ba4f168f1b3686b2d7cb4afe5e5ddf04a8aee339b0889d5bdd0"
+    },
+    {
+      "path": "punish.js",
+      "sha256": "35b972aa40efa89211565c8bfa069066f0a732ff90f2ca1700b737cc318b93cc"
+    },
+    {
+      "path": "room.js",
+      "sha256": "9345679d1692896480676bc3adb5bf18f2f6817b76e11c0301d24455f6c207dc"
+    },
+    {
+      "path": "state.js",
+      "sha256": "597ad88dc71d5c13751cb341623f47397c63074535293754f262cbb395b8ad2b"
+    },
+    {
+      "path": "style.css",
+      "sha256": "e63fce0020630d7292117083d839cdab2400dba13494850a5a9495210ca70f11"
+    },
+    {
+      "path": "ui.js",
+      "sha256": "4e2d76f1a48fd37f10e174c8f535f1eadd32258ea72bc2a89d2d0d31b3e8ce26"
+    },
+    {
+      "path": "viewer.js",
+      "sha256": "e0f38aa407e51735b31021b6b2def4d9a08edb3da964e2eb048336067487a0da"
+    },
+    {
+      "path": "watch.js",
+      "sha256": "8c64ac04b40c59a74edc205a52392dd99997b91972773c364402e848d69a7d76"
+    },
+    {
+      "path": "youtube.js",
+      "sha256": "0890a6d33a7d2c5460c0183c57faf0062def3efe8b8d3b0413d1c4b248765736"
+    }
+  ]
+}

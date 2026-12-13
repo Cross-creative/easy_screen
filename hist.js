@@ -48,7 +48,6 @@ function histTick() {
     histPurge();
     return;
   }
-  histPurge();
   const now = Date.now();
   tiles.forEach((tl, owner) => {
     if (tl.local || !tl.screen) return;
@@ -58,7 +57,6 @@ function histTick() {
     } catch (e) {}
     if (!shot) return;
     let e = hist.get(owner);
-    if (!e && hist.size >= H_MAX_ENT) return;
     if (!e) {
       e = { nick: "", frames: [], times: [], left: 0 };
       hist.set(owner, e);

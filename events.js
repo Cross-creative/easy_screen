@@ -156,7 +156,9 @@ document.addEventListener("click", (e) => {
 });
 $("copyCode").addEventListener("click", (e) => copyTxt(roomCode, e.currentTarget));
 $("copyLink").addEventListener("click", (e) => {
-  const url = location.origin + location.pathname + "?sala=" + roomCode;
+  const dd = window.easyScreenDesktop;
+  const base = dd && dd.isDesktop ? dd.siteUrl : location.origin + location.pathname;
+  const url = base.split("?")[0].split("#")[0] + "?sala=" + roomCode;
   copyTxt(url, e.currentTarget);
 });
 $("join").addEventListener("click", () => joinRoom($("codeInput").value));
@@ -350,7 +352,6 @@ function fsVal(v) {
   if (Array.isArray(v)) return { arrayValue: { values: v.map((x) => ({ stringValue: String(x) })) } };
   return { stringValue: String(v) };
 }
-
 function fillReportHist() {
   const box = $("reportHistBox");
   const sel = $("reportHist");
@@ -377,7 +378,6 @@ function fillReportHist() {
   setT(note, list.length ? "reportHistHint" : "reportHistEmpty");
   histMatch();
 }
-
 function histMatch() {
   const sel = $("reportHist");
   if (sel.disabled) return;
@@ -498,7 +498,6 @@ function fillReportWho() {
   $("reportChat").checked = false;
   $("reportChatWrap").classList.toggle("off", !hasChat);
 }
-
 function openReport() {
   const code = hosting ? roomCode : !viewerView.hidden ? joinCode : "";
   $("reportCode").value = code || "";
@@ -519,7 +518,6 @@ function openReport() {
   $("reportDialog").hidden = false;
   $("reportText").focus();
 }
-
 function closeReport() {
   $("reportBackdrop").hidden = true;
   $("reportDialog").hidden = true;

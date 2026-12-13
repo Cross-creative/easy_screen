@@ -251,7 +251,6 @@ function delSrc(owner, cam) {
     tiles.delete(owner);
   } else {
     fixTile(t);
-    pvSync(t);
   }
   relayout();
   refreshOv();

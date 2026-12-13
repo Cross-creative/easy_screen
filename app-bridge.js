@@ -366,3 +366,28 @@
 
   document.addEventListener("DOMContentLoaded", showPerfNotice);
 })();
+
+(function () {
+  "use strict";
+  var d = window.easyScreenDesktop;
+  if (!d || !d.isDesktop) return;
+  function $(id) { return document.getElementById(id); }
+  function visible(el) { return !!el && !el.hidden && !el.closest("[hidden]"); }
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  ready(function () {
+    var tip = document.querySelector('[data-i18n="audioTip"]');
+    if (tip) tip.hidden = true;
+    if (!d.siteUrl) { var cl = $("copyLink"); if (cl) cl.hidden = true; }
+    d.on("shortcut:mute", function () {
+      var b = $("hostMute");
+      if (b && !b.disabled) b.click();
+    });
+    d.on("shortcut:stop", function () {
+      var b = $("closeRoom");
+      if (visible(b)) b.click();
+    });
+  });
+})();
