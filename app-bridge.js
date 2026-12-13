@@ -381,6 +381,7 @@
     var tip = document.querySelector('[data-i18n="audioTip"]');
     if (tip) tip.hidden = true;
     if (!d.siteUrl) { var cl = $("copyLink"); if (cl) cl.hidden = true; }
+    installNativeAudio(d);
     d.on("shortcut:mute", function () {
       var b = $("hostMute");
       if (b && !b.disabled) b.click();
@@ -390,4 +391,67 @@
       if (visible(b)) b.click();
     });
   });
+
+  function installNativeAudio(d) {
+    if (!d.audioState || !navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) return;
+    var origGDM = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+    var pipe = null;
+
+    function cleanup() {
+      try { d.audioOff(); d.audioStop(); } catch (e) {}
+      if (pipe) {
+        try { pipe.ctx.close(); } catch (e) {}
+        pipe = null;
+      }
+    }
+
+    function makePipe() {
+      var ctx = new AudioContext({ sampleRate: 48000 });
+      var dest = ctx.createMediaStreamDestination();
+      var next = 0;
+      if (ctx.state === "suspended") ctx.resume().catch(function () {});
+      function push(u8) {
+        var frames = u8.length >> 2;
+        if (!frames) return;
+        var ab = ctx.createBuffer(2, frames, 48000);
+        var L = ab.getChannelData(0), R = ab.getChannelData(1);
+        var dv = new DataView(u8.buffer, u8.byteOffset, frames * 4);
+        for (var i = 0; i < frames; i++) {
+          L[i] = dv.getInt16(i * 4, true) / 32768;
+          R[i] = dv.getInt16(i * 4 + 2, true) / 32768;
+        }
+        var src = ctx.createBufferSource();
+        src.buffer = ab;
+        src.connect(dest);
+        var now = ctx.currentTime;
+        if (next < now + 0.02 || next > now + 0.6) next = now + 0.06;
+        src.start(next);
+        next += ab.duration;
+      }
+      return { ctx: ctx, dest: dest, push: push };
+    }
+
+    navigator.mediaDevices.getDisplayMedia = async function (constraints) {
+      cleanup();
+      var stream = await origGDM(constraints);
+      try {
+        if (!stream.getAudioTracks().length) {
+          var st = await d.audioState();
+          if (st && st.active) {
+            var p = makePipe();
+            pipe = p;
+            d.audioOn(function (u8) { p.push(u8); });
+            var track = p.dest.stream.getAudioTracks()[0];
+            var origStop = track.stop.bind(track);
+            track.stop = function () { origStop(); if (pipe === p) cleanup(); };
+            stream.addTrack(track);
+            stream.getVideoTracks().forEach(function (v) {
+              v.addEventListener("ended", function () { if (pipe === p) cleanup(); });
+            });
+          }
+        }
+      } catch (e) {}
+      return stream;
+    };
+  }
 })();
