@@ -522,7 +522,14 @@ function ytOnReady() {
   if (ytState.on) ytLoadCurrent();
 }
 
-function ytOnError() {
+function ytOnError(ev) {
+  const code = ev && ev.data;
+  if (code) {
+    setTimeout(() => {
+      const n = ytPaneEl && ytPaneEl.querySelector(".ytnote");
+      if (n && !n.hidden) n.textContent += " (" + code + ")";
+    }, 80);
+  }
   if (hosting) {
     ytNoteAll(ytState.q.length ? "skip" : "end");
     ytNext();

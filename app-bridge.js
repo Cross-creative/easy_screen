@@ -382,6 +382,8 @@
     if (tip) tip.hidden = true;
     if (!d.siteUrl) { var cl = $("copyLink"); if (cl) cl.hidden = true; }
     installNativeAudio(d);
+    desktopTexts();
+    wireKeys(d);
     d.on("shortcut:mute", function () {
       var b = $("hostMute");
       if (b && !b.disabled) b.click();
@@ -453,5 +455,52 @@
       } catch (e) {}
       return stream;
     };
+  }
+
+  function desktopTexts() {
+    if (typeof I18N === "undefined" || typeof applyLang !== "function") return;
+    var DT = {
+      pt: {
+        sub: "Transmissão direta entre computadores, sem cadastro.",
+        about: "Junte até 16 pessoas em uma sala para compartilhar sua tela de forma rápida e fácil. Quer mais interação? No modo “Criar sala (BETA)”, seus convidados podem pedir para compartilhar a tela ou ligar a câmera (tudo com a sua permissão). Não precisa criar conta: envie o link e quem receber assiste na hora, pelo navegador ou por este app, com chat integrado para todo mundo participar.",
+        switchSurface: "Trocar janela ou tela",
+        shareFailed: "Não foi possível compartilhar: a seleção foi cancelada ou o Windows bloqueou a captura.",
+        audioMissing: "O áudio não está sendo compartilhado. Clique em “Trocar janela ou tela” e escolha uma opção de áudio.",
+        soundBlocked: "O som automático foi bloqueado. Toque em “Ativar som” para ouvir.",
+        ytPlayErr: "Este vídeo não pôde ser reproduzido.",
+        duplicateTab: "Você já está nessa sala em outra janela. Feche a outra para assistir aqui.",
+        camFailed: "Não foi possível abrir a câmera. Verifique a permissão de câmera do Windows (Configurações > Privacidade e segurança > Câmera).",
+        tipBlockedCam: "Câmera indisponível ou bloqueada",
+        setNotifyHint: "Avisa no canto da tela do computador (pedidos para entrar ou compartilhar e problemas de upload) quando a janela da sala estiver em segundo plano.",
+        notifyDenied: "As notificações estão desativadas no Windows. Ative em Configurações > Sistema > Notificações.",
+        notifyUnsupported: "Este sistema não suporta notificações."
+      },
+      en: {
+        sub: "Direct computer-to-computer streaming, no sign-up.",
+        about: "Get up to 16 people in a room and share your screen fast and easy. Want more interaction? In “Create room (BETA)” mode, your guests can ask to share their screen or turn on their camera (always with your permission). No account needed: send the link and whoever gets it watches right away, in the browser or with this app, with built-in chat so everyone can join in.",
+        switchSurface: "Switch window or screen",
+        shareFailed: "Sharing didn’t start: the selection was cancelled or Windows blocked the capture.",
+        audioMissing: "Audio is not being shared. Click “Switch window or screen” and pick an audio option.",
+        soundBlocked: "Automatic sound was blocked. Tap “Turn on sound” to listen.",
+        ytPlayErr: "This video couldn't be played.",
+        duplicateTab: "You’re already in this room in another window. Close it to watch here.",
+        camFailed: "Couldn’t open the camera. Check the Windows camera permission (Settings > Privacy & security > Camera).",
+        tipBlockedCam: "Camera unavailable or blocked",
+        setNotifyHint: "Shows an alert in the corner of your computer screen (requests to join or share, and upload problems) when the room window is in the background.",
+        notifyDenied: "Notifications are turned off in Windows. Turn them on in Settings > System > Notifications.",
+        notifyUnsupported: "This system does not support notifications."
+      }
+    };
+    Object.keys(DT).forEach(function (l) { Object.assign(I18N[l], DT[l]); });
+    applyLang();
+  }
+
+  function wireKeys(d) {
+    var box = $("setGrpKeysBox"), sw = $("setKeys");
+    if (!box || !sw || !d.keysGet) return;
+    box.hidden = false;
+    d.keysGet().then(function (v) { sw.checked = !!v; }).catch(function () {});
+    sw.addEventListener("change", function () { d.keysSet(sw.checked); });
+    d.onKeys(function (v) { sw.checked = !!v; });
   }
 })();
