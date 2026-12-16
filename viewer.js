@@ -434,9 +434,22 @@ function connectToRoom(code) {
   peer = p;
   p.on("connection", (c) => c.close());
   let startRest = null;
+  let firstOpen = false;
+  let signalReady = false;
+  let signalTimer = null;
+
+  vTimer = setTimeout(() => {
+    if (peer !== p || firstOpen) return;
+    scheduleRetry();
+  }, 20000);
 
   p.on("open", () => {
     if (peer !== p) return;
+    signalReady = true;
+    clearTimeout(signalTimer);
+    if (firstOpen) return;
+    firstOpen = true;
+    clearTimeout(vTimer);
     vConn = null;
     const conns = [];
     const wireConn = (conn, g) => {
@@ -491,6 +504,7 @@ function connectToRoom(code) {
           return;
         }
         if (Number.isInteger(d.queued)) {
+          clearTimeout(vTimer);
           setT($("viewOverlay"), "queueWait", { n: d.queued });
           return;
         }
@@ -688,13 +702,21 @@ function connectToRoom(code) {
         armNoVideo(p);
       });
       conn.on("close", () => {
-        if (peer !== p || dupTab || vConn !== conn) return;
+        if (peer !== p || dupTab) return;
+        if (vConn !== conn) {
+          if (!vConn && startRest) startRest();
+          return;
+        }
         maybeStartTakeover();
         startLostView();
         scheduleRetry();
       });
       conn.on("error", () => {
-        if (peer !== p || dupTab || vConn !== conn) return;
+        if (peer !== p || dupTab) return;
+        if (vConn !== conn) {
+          if (!vConn && startRest) startRest();
+          return;
+        }
         maybeStartTakeover();
         startLostView();
         scheduleRetry();
@@ -714,18 +736,30 @@ function connectToRoom(code) {
       if (peer === p && !vConn) startRest();
     }, 3000);
     vTimer = setTimeout(() => {
-      if (peer !== p) return;
-      if (retry === 0) {
-        viewerEnded("cantConnect");
-      } else {
-        scheduleRetry();
-      }
+      if (peer !== p || vConn) return;
+      scheduleRetry();
     }, 20000);
   });
 
   p.on("call", (call) => {
     if (peer !== p) return;
     onCall(call);
+  });
+
+  p.on("disconnected", () => {
+    if (peer !== p || p.destroyed) return;
+    signalReady = false;
+    try {
+      p.reconnect();
+    } catch (e) {
+      if (!vConn || !vConn.open) scheduleRetry();
+      return;
+    }
+    clearTimeout(signalTimer);
+    signalTimer = setTimeout(() => {
+      if (peer !== p || signalReady) return;
+      if (!vConn || !vConn.open) scheduleRetry();
+    }, 10000);
   });
 
   let unavailable = 0;
@@ -741,9 +775,9 @@ function connectToRoom(code) {
       } else {
         scheduleRetry();
       }
-    } else if (retry === 0) {
+    } else if (["browser-incompatible", "invalid-id", "invalid-key", "ssl-unavailable"].includes(err.type)) {
       viewerEnded("connError", { e: err.type });
-    } else {
+    } else if (!vConn || !vConn.open) {
       scheduleRetry();
     }
   });
