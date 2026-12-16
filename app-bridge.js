@@ -6,16 +6,56 @@
     { urls: "stun:stun1.l.google.com:19302" }
   ];
 
-  var TURN_SERVERS = [];
+  function readInviteTurnServers() {
+    try {
+      var hash = window.location.hash || "";
+      if (!hash || hash.length > 4096) return [];
+      var params = new URLSearchParams(hash.slice(1));
+      var encoded = params.get("es-turn");
+      if (!encoded || encoded.length > 3000) return [];
+      var normalized = encoded.replace(/-/g, "+").replace(/_/g, "/");
+      while (normalized.length % 4) normalized += "=";
+      var parsed = JSON.parse(atob(normalized));
+      if (!Array.isArray(parsed) || parsed.length > 4) return [];
+      var valid = parsed.filter(function (item) {
+        if (!item || typeof item.urls !== "string" || typeof item.username !== "string" || !item.username.length || item.username.length > 128 ||
+          typeof item.credential !== "string" || !item.credential.length || item.credential.length > 256) return false;
+        var match = item.urls.match(/^turn:(\d{1,3}(?:\.\d{1,3}){3}):3478\?transport=(?:udp|tcp)$/);
+        if (!match) return false;
+        var octets = match[1].split(".").map(Number);
+        if (!octets.every(function (part) { return part >= 0 && part <= 255; })) return false;
+        return octets[0] > 0 && octets[0] < 224 && octets[0] !== 127 && !(octets[0] === 169 && octets[1] === 254);
+      });
+      if (valid.length) {
+        params.delete("es-turn");
+        var rest = params.toString();
+        history.replaceState(null, "", location.pathname + location.search + (rest ? "#" + rest : ""));
+      }
+      return valid;
+    } catch (e) { return []; }
+  }
+
+  var TURN_SERVERS = readInviteTurnServers();
 
   function installIce() {
     var Original = window.Peer;
     if (typeof Original !== "function" || Original.__tfWrapped) return;
-    var servers = ICE_SERVERS.concat(TURN_SERVERS);
     function Wrapped(a, b) {
       var id = typeof a === "string" ? a : undefined;
-      var opts = typeof a === "object" && a ? a : b || {};
-      opts = Object.assign({}, opts, { config: { iceServers: servers } });
+      var source = typeof a === "object" && a ? a : b || {};
+      var opts = Object.assign({}, source);
+      var previousConfig = source.config && typeof source.config === "object" ? source.config : {};
+      var previousServers = Array.isArray(previousConfig.iceServers) ? previousConfig.iceServers : [];
+      var servers = ICE_SERVERS.concat(previousServers, TURN_SERVERS);
+      var seen = Object.create(null);
+      servers = servers.filter(function (item) {
+        if (!item || !item.urls) return false;
+        var key = String(item.urls) + "|" + String(item.username || "");
+        if (seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+      opts.config = Object.assign({}, previousConfig, { iceServers: servers });
       return id !== undefined ? new Original(id, opts) : new Original(opts);
     }
     Wrapped.prototype = Original.prototype;
