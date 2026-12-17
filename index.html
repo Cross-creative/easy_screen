@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <main>
@@ -122,12 +122,13 @@ try {
   <section id="hostView" hidden>
     <div class="row codebar">
       <span class="codeline"><span data-i18n="codeLabel">Código:</span> <span class="code" id="hostCode">······</span></span>
+      <button id="copyLink" class="primary" data-i18n="copyLink">Copiar link</button>
       <button id="copyCode" data-i18n="copyCode">Copiar código</button>
-      <button id="copyLink" data-i18n="copyLink">Copiar link</button>
     </div>
-    <div class="row">
+    <div class="row hostbar">
       <span class="eyewrap" id="eyeHost"><span class="badge eye" id="count" role="button" tabindex="0" aria-haspopup="true" data-i18n="viewersMany" data-vars='{"n":0}'>0 👁</span><div class="eyepop" hidden></div></span>
       <span class="badge" id="roomType"></span>
+      <span class="badge livetimer" id="liveTimer" hidden>00:00</span>
       <button id="openOptions" data-i18n="options">Opções</button>
       <button class="chatBtn"><span data-i18n="chat">Chat</span> <span class="unread" hidden>0</span></button>
       <button id="closeRoom" class="ibtn stop slowtip" data-tipkey="closeRoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ff2347"/><path d="M12 6V11.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M8.5 9.5A5 5 0 1 0 15.5 9.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" fill="none"/></svg></button>
@@ -538,7 +539,7 @@ try {
 <script src="youtube.js?v=4"></script>
 <script src="events.js?v=6"></script>
 <script src="punish.js?v=1"></script>
-<script src="boot.js?v=2"></script>
+<script src="boot.js?v=3"></script>
 </body>
 </html>
 

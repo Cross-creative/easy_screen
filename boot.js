@@ -1,3 +1,31 @@
+const liveTimerEl = $("liveTimer");
+let liveTimerStart = 0;
+let liveTimerId = 0;
+
+function liveTimerTick() {
+  const total = Math.floor((Date.now() - liveTimerStart) / 1000);
+  const h = Math.floor(total / 3600);
+  const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+  const s = String(total % 60).padStart(2, "0");
+  liveTimerEl.textContent = h ? h + ":" + m + ":" + s : m + ":" + s;
+}
+
+function liveTimerSync() {
+  if (!hostView.hidden && !liveTimerId) {
+    liveTimerStart = Date.now();
+    liveTimerTick();
+    liveTimerEl.hidden = false;
+    liveTimerId = setInterval(liveTimerTick, 1000);
+  } else if (hostView.hidden && liveTimerId) {
+    clearInterval(liveTimerId);
+    liveTimerId = 0;
+    liveTimerEl.hidden = true;
+  }
+}
+
+new MutationObserver(liveTimerSync).observe(hostView, { attributes: true, attributeFilter: ["hidden"] });
+liveTimerSync();
+
 const params = new URLSearchParams(location.search);
 const roomParam = params.get("sala");
 const resumed = tryRes(roomParam ? roomParam.toUpperCase().slice(0, 6) : "");
