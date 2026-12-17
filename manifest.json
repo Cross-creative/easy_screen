@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-16-7",
+  "version": "2026-12-17-1",
   "files": [
     {
       "path": "app-bridge.js",
@@ -15,11 +15,11 @@
     },
     {
       "path": "chat.js",
-      "sha256": "c12742ec14185c0108b55bafdcb7004b5aab7e938f73e18563f89a69bfedffc4"
+      "sha256": "4235d92740a7408c960823117853c6842f729cb9a5e667b7e577a6c6777df2fc"
     },
     {
       "path": "core.js",
-      "sha256": "42aa18cc60f38b8d4dec1fb234442d85517eb137411f6d7bb90ab9bbd5d5eca1"
+      "sha256": "46b8deaf5b62e3038d52f744cb16f4d74b54084c29ba3a936c3f81e0430b7005"
     },
     {
       "path": "events.js",
@@ -43,7 +43,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "bce948bfc72b5b5ba72c2ce67673de30b6d42dbd363bf3a0d843a8e7962a2464"
+      "sha256": "028d3e09bdc22a2faa16630c8cefd5c6e9208cbe8a12724ce59b8cabf541d082"
     },
     {
       "path": "punish.js",
@@ -67,7 +67,7 @@
     },
     {
       "path": "ui.js",
-      "sha256": "4e2d76f1a48fd37f10e174c8f535f1eadd32258ea72bc2a89d2d0d31b3e8ce26"
+      "sha256": "f071dcda94056100207d30ddb99534ccee5109a959776b19d2560d3ca9eaa120"
     },
     {
       "path": "viewer.js",

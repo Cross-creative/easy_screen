@@ -179,7 +179,18 @@ function wiggleErr(key) {
   if (lastBtn && Date.now() - lastBtnAt < 2000) wiggle(lastBtn);
 }
 
+const ST_STICKY = new Set(["kicked", "connError"]);
+const ST_ERR_MS = 5000;
+
 function setSt(el, key, isError, vars) {
+  clearTimeout(el._et);
+  if (isError && key && !ST_STICKY.has(key)) {
+    el._et = setTimeout(() => {
+      if (el.dataset.i18n !== key) return;
+      setSt(el, "");
+      if (el.id === "hostStatus" && hosting) hostCount();
+    }, ST_ERR_MS);
+  }
   if (key) {
     setT(el, key, vars);
   } else {
