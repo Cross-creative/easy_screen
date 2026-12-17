@@ -1026,3 +1026,24 @@ html[data-anim="off"] .switch::after { transition: none !important; }
 .keylist kbd { font: inherit; font-size: 0.78rem; padding: 1px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); }
 .keylist span { margin-left: 6px; color: var(--muted); }
 .setgroup[hidden] { display: none; }
+
+.about { padding: 10px 16px; margin-bottom: 16px; }
+.nickfield { max-width: 320px; margin-bottom: 16px; }
+.nickfield input[type="text"] { width: 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.actions button { flex: 1 1 160px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.beta {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+button.primary .beta { background: rgba(0, 0, 0, 0.18); color: inherit; }
+.shareopt { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-top: 4px; }
+.shareopt summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+.shareopt[open] summary { margin-bottom: 12px; }
+.shareopt .row:last-child { margin-bottom: 0; }
+#watchCard .row input[type="text"] { flex: 1 1 140px; min-width: 0; }

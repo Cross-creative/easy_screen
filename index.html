@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <main>
@@ -78,28 +78,34 @@ try {
     <p class="away-text" id="awayHomeText"></p>
     <button id="backToRoom" class="primary" data-i18n="backToRoom">Voltar para a sala</button>
   </div>
-  <div class="row">
+  <label class="field nickfield">
+    <span data-i18n="nickLabel">Seu apelido</span>
     <input type="text" id="nick" maxlength="20" autocomplete="off" placeholder="Seu apelido">
-  </div>
+  </label>
   <div class="grid">
     <div class="card" id="shareCard">
       <h2 data-i18n="shareMyScreen">Compartilhar minha tela</h2>
-      <div class="row">
-        <select id="quality"></select>
-        <label class="check"><span data-i18n="fpsLabel">FPS</span> <input type="number" id="fps" min="5" max="60" step="1" value="30" inputmode="numeric"></label>
+      <div class="actions">
+        <button id="startHost" class="primary"><span data-i18n="homeShareBtn">Compartilhar tela</span></button>
+        <button id="createRoom"><span data-i18n="homeRoomBtn">Criar sala</span> <span class="beta" data-i18n="homeBeta">BETA</span></button>
       </div>
-      <div class="row">
-        <label class="check"><input type="checkbox" id="audio" checked> <span data-i18n="shareAudio">Compartilhar áudio</span></label>
-        <p class="hint" data-i18n="audioTip">Quer passar o som? Marque “Compartilhar áudio do sistema” na janela do navegador.</p>
-      </div>
-      <div class="row">
-        <button id="startHost" class="primary" data-i18n="pickSurface">Compartilhar tela</button>
-        <button id="createRoom" data-i18n="createRoomOnly">Criar sala (BETA)</button>
-      </div>
+      <p class="hint" data-i18n="homeRoomHint">Na sala, convidados podem pedir para compartilhar a tela ou ligar a câmera, sempre com a sua permissão. Tem chat para todo mundo.</p>
+      <details class="shareopt">
+        <summary data-i18n="shareOptions">Qualidade e áudio</summary>
+        <div class="row">
+          <select id="quality"></select>
+          <label class="check"><span data-i18n="fpsLabel">FPS</span> <input type="number" id="fps" min="5" max="60" step="1" value="30" inputmode="numeric"></label>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="audio" checked> <span data-i18n="shareAudio">Compartilhar áudio</span></label>
+          <p class="hint" data-i18n="audioTip">Quer passar o som? Marque “Compartilhar áudio do sistema” na janela do navegador.</p>
+        </div>
+      </details>
     </div>
 
     <div class="card" id="watchCard">
       <h2 data-i18n="watchWithCode">Assistir com um código</h2>
+      <p class="hint" data-i18n="watchHint">Digite o código de 6 caracteres que a pessoa que está transmitindo te enviou.</p>
       <div class="row">
         <input type="text" id="codeInput" maxlength="6" placeholder="CÓDIGO" autocomplete="off">
         <button id="join" class="primary" data-i18n="join">Entrar</button>
@@ -518,7 +524,7 @@ try {
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
 <script src="app-bridge.js?v=6"></script>
-<script src="i18n.js?v=8"></script>
+<script src="i18n.js?v=9"></script>
 <script src="core.js?v=7"></script>
 <script src="state.js?v=2"></script>
 <script src="room.js?v=4"></script>
