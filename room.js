@@ -665,11 +665,7 @@ function drawReqs() {
 }
 
 function drawPeople() {
-  fillPeople($("people"));
-  fillPeople($("sidePeople"));
-}
-
-function fillPeople(box) {
+  const box = $("people");
   if (box.hidden) return;
   box.innerHTML = "";
   if (!viewers.size) {

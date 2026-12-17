@@ -3,22 +3,27 @@ let liveTimerStart = 0;
 let liveTimerId = 0;
 
 function liveTimerTick() {
-  const total = Math.floor((Date.now() - liveTimerStart) / 1000);
+  const on = !!stream;
+  if (on && !liveTimerStart) liveTimerStart = Date.now();
+  if (!on) liveTimerStart = 0;
+  const total = liveTimerStart ? Math.floor((Date.now() - liveTimerStart) / 1000) : 0;
   const h = Math.floor(total / 3600);
   const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
   const s = String(total % 60).padStart(2, "0");
   liveTimerEl.textContent = h ? h + ":" + m + ":" + s : m + ":" + s;
+  liveTimerEl.classList.toggle("idle", !on);
 }
 
 function liveTimerSync() {
   if (!hostView.hidden && !liveTimerId) {
-    liveTimerStart = Date.now();
+    liveTimerStart = 0;
     liveTimerTick();
     liveTimerEl.hidden = false;
-    liveTimerId = setInterval(liveTimerTick, 1000);
+    liveTimerId = setInterval(liveTimerTick, 500);
   } else if (hostView.hidden && liveTimerId) {
     clearInterval(liveTimerId);
     liveTimerId = 0;
+    liveTimerStart = 0;
     liveTimerEl.hidden = true;
   }
 }
@@ -51,9 +56,34 @@ new MutationObserver(() => {
   if (hostView.hidden) closeQr();
 }).observe(hostView, { attributes: true, attributeFilter: ["hidden"] });
 
-$("copyDiscord").addEventListener("click", (e) => {
-  copyTxt(t("discordMsg", { url: roomUrl(), code: roomCode }), e.currentTarget);
+const qrCanCopy = !!(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+$("qrCopy").hidden = !qrCanCopy;
+
+function qrPngBlob() {
+  return new Promise((resolve) => {
+    const img = $("qrImg");
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    canvas.getContext("2d").drawImage(img, 0, 0);
+    canvas.toBlob(resolve, "image/png");
+  });
+}
+
+$("qrCopy").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  let key = "copied";
+  try {
+    const blob = await qrPngBlob();
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+  } catch (err) {
+    key = "qrCopyFail";
+  }
+  btn.textContent = t(key);
+  setTimeout(() => { btn.textContent = t("qrCopy"); }, 1500);
 });
+
+$("liveVis").addEventListener("change", (e) => setRoomPriv(e.target.value === "private"));
 
 const params = new URLSearchParams(location.search);
 const roomParam = params.get("sala");

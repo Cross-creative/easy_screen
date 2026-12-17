@@ -1,3 +1,17 @@
+function syncVisUI() {
+  setT($("roomType"), isPriv ? "roomPrivateBadge" : "roomPublicBadge");
+  setT($("roomMode"), isMulti ? "modeRoom" : "modeSingle");
+  $("liveVis").value = isPriv ? "private" : "public";
+}
+
+function setRoomPriv(p) {
+  if (!hosting || isPriv === p) return;
+  isPriv = p;
+  syncVisUI();
+  syncSucc();
+  saveHS(false);
+}
+
 async function hostStart(share, withCam) {
   if (punSelfBlocked()) return;
   if (!requireNick()) return;
@@ -36,7 +50,7 @@ async function hostStart(share, withCam) {
   isMulti = !share;
   gifsOn = true;
   $("gifsToggle").checked = true;
-  setT($("roomType"), isPriv ? "roomPrivateBadge" : "roomPublicBadge");
+  syncVisUI();
   setT($("hostSelfName"), "hostLabel", { name: myNick });
   hosting = true;
   gridEl = $("hostGrid");
@@ -877,7 +891,7 @@ function takeHost(code, priv, allowedList, grantList, noteKey, gen, extra, camGr
       if (m.id > msgSeq) msgSeq = m.id;
     });
   }
-  setT($("roomType"), priv ? "roomPrivateBadge" : "roomPublicBadge");
+  syncVisUI();
   setT($("hostSelfName"), "hostLabel", { name: myNick });
   hosting = true;
   gridEl = $("hostGrid");
