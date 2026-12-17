@@ -319,6 +319,12 @@ async function enterPip(video, statusEl) {
     }
   } catch (e) {
     setSt(statusEl, "pipFail", true);
+    clearTimeout(statusEl._pt);
+    statusEl._pt = setTimeout(() => {
+      if (statusEl.dataset.i18n !== "pipFail") return;
+      setSt(statusEl, "");
+      if (statusEl.id === "hostStatus" && hosting) hostCount();
+    }, 4000);
   }
 }
 

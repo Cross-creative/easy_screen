@@ -1049,6 +1049,8 @@ button.primary .beta { background: rgba(0, 0, 0, 0.18); color: inherit; }
 #watchCard .row input[type="text"] { flex: 1 1 140px; min-width: 0; }
 
 .row.codebar {
+  width: fit-content;
+  max-width: 100%;
   padding: 5px 8px 5px 12px;
   gap: 6px;
   margin-bottom: 8px;
@@ -1061,7 +1063,7 @@ button.primary .beta { background: rgba(0, 0, 0, 0.18); color: inherit; }
 .codebar .code { font-size: 1.1rem; letter-spacing: 0.18em; }
 .codebar button { padding: 4px 11px; font-size: 0.85rem; border-radius: 8px; }
 @media (max-width: 520px) {
-  .row.codebar { grid-template-columns: repeat(3, 1fr); }
+  .row.codebar { grid-template-columns: repeat(3, 1fr); width: 100%; }
   .codebar button { padding: 5px 6px; }
 }
 .hostbar #closeRoom { margin-left: auto; }
