@@ -459,6 +459,10 @@ function connectToRoom(code) {
         if (typeof d.hostNick === "string") {
           setT($("hostName"), "hostLabel", { name: cleanNick(d.hostNick) });
           $("hostName").hidden = false;
+          viewHostNick = cleanNick(d.hostNick);
+          if (viewHostNick && $("viewOverlay").dataset.i18n === "waiting") {
+            setT($("viewOverlay"), "waitingHost", { name: viewHostNick });
+          }
           if (typeof d.yourNick === "string") {
             const accepted = cleanNick(d.yourNick);
             if (accepted) {
@@ -821,6 +825,7 @@ function leaveRoom() {
   nWatch = 0;
   inMulti = false;
   closeViewPanel();
+  viewHostNick = "";
   $("hostName").hidden = true;
   delete $("hostName").dataset.i18n;
   delete $("hostName").dataset.vars;

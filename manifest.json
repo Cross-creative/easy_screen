@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-1",
+  "version": "2026-12-17-2",
   "files": [
     {
       "path": "app-bridge.js",
@@ -18,8 +18,12 @@
       "sha256": "4235d92740a7408c960823117853c6842f729cb9a5e667b7e577a6c6777df2fc"
     },
     {
+      "path": "conn.js",
+      "sha256": "fa59ab1b4f6de601685083e64f6da02540b3beb8d0705009e1788ff81c94cece"
+    },
+    {
       "path": "core.js",
-      "sha256": "46b8deaf5b62e3038d52f744cb16f4d74b54084c29ba3a936c3f81e0430b7005"
+      "sha256": "ebc02394cccd95dae352e82a8ccc36c9e191b4e9e5131f9f112f4772a6daf27f"
     },
     {
       "path": "events.js",
@@ -35,7 +39,7 @@
     },
     {
       "path": "i18n.js",
-      "sha256": "e9fa419553d54619889656c8b86aee167eb66b7500b8f79d035f82b3fe3a0bef"
+      "sha256": "2cc1ff91510e102b12294df193d49664a6718ce99fce537ffb0f423607f05c29"
     },
     {
       "path": "icone.png",
@@ -43,7 +47,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "028d3e09bdc22a2faa16630c8cefd5c6e9208cbe8a12724ce59b8cabf541d082"
+      "sha256": "3c4feba358fc42511399b4cc65c6622e23da3f72d5979a4f4c52c466882a3992"
     },
     {
       "path": "punish.js",
@@ -55,15 +59,15 @@
     },
     {
       "path": "room.js",
-      "sha256": "9345679d1692896480676bc3adb5bf18f2f6817b76e11c0301d24455f6c207dc"
+      "sha256": "f29102619998e62395153a2dce5360f7d22148a9d02c64c85366049dcad8f116"
     },
     {
       "path": "state.js",
-      "sha256": "597ad88dc71d5c13751cb341623f47397c63074535293754f262cbb395b8ad2b"
+      "sha256": "f38c21f15100b0a3f2ac83a2a061a3971f7590635a1849371cd9222dcba6fd58"
     },
     {
       "path": "style.css",
-      "sha256": "4102e49c00207528eddbfbec0e82825c5b358c019a50cd9b28e65bc8c021036a"
+      "sha256": "58ab8ebbf47b8e1879433ffda783e2563cbaa90f9a2a51c68386db388820200c"
     },
     {
       "path": "ui.js",
@@ -71,7 +75,7 @@
     },
     {
       "path": "viewer.js",
-      "sha256": "ed124d8ca483fef00d733c41fdefef3cb418d7d62d15e93bcde5c8164a461971"
+      "sha256": "a205edff7e352d3e1731793425bd088cf5aa12409db152aa3fbc69f34b767b8b"
     },
     {
       "path": "watch.js",

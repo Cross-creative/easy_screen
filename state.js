@@ -32,6 +32,7 @@ let lang = "pt";
 const MSG_MAX = 300;
 let myNick = "";
 let vConn = null;
+let viewHostNick = "";
 let unreadN = 0;
 const BAN = 5 * 60 * 1000;
 const BAN_IP = 2 * 60 * 1000;

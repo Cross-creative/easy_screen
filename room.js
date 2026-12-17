@@ -99,7 +99,8 @@ function refreshOv() {
     return;
   }
   $("viewOverlay").hidden = false;
-  setT($("viewOverlay"), shrIds.size ? "connecting" : "waiting");
+  const key = shrIds.size ? "connecting" : viewHostNick ? "waitingHost" : "waiting";
+  setT($("viewOverlay"), key, key === "waitingHost" ? { name: viewHostNick } : undefined);
 }
 
 function toggleBig(el) {

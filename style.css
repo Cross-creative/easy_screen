@@ -374,7 +374,58 @@ video { width: 100%; height: 100%; object-fit: contain; background: #000; displa
 .statuswrap { display: flex; align-items: flex-start; gap: 8px; }
 .statuswrap .status { flex: 1; min-width: 0; }
 .xclose { margin-top: 8px; padding: 0 8px; min-width: 28px; height: 28px; line-height: 1; border-radius: 8px; font-size: 0.9rem; color: var(--muted); }
-.back { margin-bottom: 16px; }
+.back { margin-bottom: 10px; }
+.row.back { gap: 6px; align-items: center; }
+.row.back > button { padding: 4px 11px; font-size: 0.85rem; border-radius: 8px; }
+.backbadges { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.connwrap { position: relative; display: inline-block; }
+.badge.conn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.badge.conn:hover, .badge.conn:focus-visible { color: var(--text); outline: none; }
+.cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.conn.good .cdot, .connhead.good .cdot { background: #22c55e; }
+.conn.warn .cdot, .connhead.warn .cdot { background: #f5b301; }
+.conn.bad .cdot, .connhead.bad .cdot { background: #ff4d4f; }
+.connpop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  min-width: 220px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.connpop[hidden] { display: none; }
+.connhead { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 2px; }
+.connrow { display: flex; justify-content: space-between; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+.connrow b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+#viewOverlay[data-i18n="waiting"],
+#viewOverlay[data-i18n="waitingHost"],
+#viewOverlay[data-i18n="connecting"],
+#viewOverlay[data-i18n="reconnecting"],
+#viewOverlay[data-i18n="queueWait"] { flex-direction: column; gap: 14px; }
+#viewOverlay[data-i18n="waiting"]::before,
+#viewOverlay[data-i18n="waitingHost"]::before,
+#viewOverlay[data-i18n="connecting"]::before,
+#viewOverlay[data-i18n="reconnecting"]::before,
+#viewOverlay[data-i18n="queueWait"]::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid rgba(154, 160, 168, 0.3);
+  border-top-color: var(--accent);
+  animation: ovspin 0.9s linear infinite;
+}
+@keyframes ovspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #viewOverlay::before { animation: none !important; }
+}
 .warn {
   display: flex;
   flex-wrap: wrap;
