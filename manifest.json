@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-13-8",
+  "version": "2026-12-16-1",
   "files": [
     {
       "path": "app-bridge.js",
-      "sha256": "2861e26bc7069ec82070e9ad33c5dfe41d4d1364ede936ae58a6b37ad5fc47e2"
+      "sha256": "37f53a6bbb2c4ca86e8caeb9d40b2e0bfaaf151d992d224dfbea1785256d9081"
     },
     {
       "path": "boot.js",
@@ -19,7 +19,7 @@
     },
     {
       "path": "core.js",
-      "sha256": "d97da1fd574f67528aa44f34995cc3f211327360f026caeaabbeff1e0c783468"
+      "sha256": "60cd87bbc19ad954121340a6173cd045d39b588356aa613f43f39dc57531047e"
     },
     {
       "path": "events.js",
@@ -35,7 +35,7 @@
     },
     {
       "path": "i18n.js",
-      "sha256": "e734aba804f96e4d92238216a5503fa87b13c4f355aa5ba4621573cececd7c03"
+      "sha256": "83c7aecf15de07163e37caf9359ef46d11d16b3692b53199433ec55e211d24cb"
     },
     {
       "path": "icone.png",
@@ -43,7 +43,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "b9092acb6b2d0ac7f264134faff82d8df10387174fd630ae0cbdcb9ab1d448f0"
+      "sha256": "4d12e0321f258adb46f125675744d2dc6c282bc92a6ad42d55f0bf7fa7b85a64"
     },
     {
       "path": "punish.js",
@@ -59,7 +59,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "f2f63fae1908dea69f0ef9395ca409709e10a6d57e56321e2783012c444b4f5e"
+      "sha256": "9fd3e50a848f9ad577fdd59a70b4ceed7b4332e63e875e54412482fa3973875f"
     },
     {
       "path": "ui.js",
@@ -67,7 +67,7 @@
     },
     {
       "path": "viewer.js",
-      "sha256": "e0f38aa407e51735b31021b6b2def4d9a08edb3da964e2eb048336067487a0da"
+      "sha256": "ed124d8ca483fef00d733c41fdefef3cb418d7d62d15e93bcde5c8164a461971"
     },
     {
       "path": "watch.js",
