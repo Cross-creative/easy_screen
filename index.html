@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <main>
@@ -124,6 +124,8 @@ try {
       <span class="codeline"><span data-i18n="codeLabel">Código:</span> <span class="code" id="hostCode">······</span></span>
       <button id="copyLink" class="primary" data-i18n="copyLink">Copiar link</button>
       <button id="copyCode" data-i18n="copyCode">Copiar código</button>
+      <button id="copyDiscord" data-i18n="discordBtn">Copiar para Discord</button>
+      <button id="showQr" data-i18n="qrBtn">QR code</button>
     </div>
     <div class="row hostbar">
       <span class="eyewrap" id="eyeHost"><span class="badge eye" id="count" role="button" tabindex="0" aria-haspopup="true" data-i18n="viewersMany" data-vars='{"n":0}'>0 👁</span><div class="eyepop" hidden></div></span>
@@ -133,9 +135,15 @@ try {
       <button class="chatBtn"><span data-i18n="chat">Chat</span> <span class="unread" hidden>0</span></button>
       <button id="closeRoom" class="ibtn stop slowtip" data-tipkey="closeRoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ff2347"/><path d="M12 6V11.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M8.5 9.5A5 5 0 1 0 15.5 9.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" fill="none"/></svg></button>
     </div>
-    <div class="stage" id="hostStage">
-      <div class="tiles" id="hostGrid"></div>
-      <div class="overlay" id="hostOverlay" data-i18n="nobodySharing">Ninguém está compartilhando.</div>
+    <div class="roomgrid">
+      <div class="stage" id="hostStage">
+        <div class="tiles" id="hostGrid"></div>
+        <div class="overlay" id="hostOverlay" data-i18n="nobodySharing">Ninguém está compartilhando.</div>
+      </div>
+      <aside class="sidepeople">
+        <h3 data-i18n="peopleTitle">Na sala</h3>
+        <div class="people" id="sidePeople"></div>
+      </aside>
     </div>
     <div class="bar">
       <span class="hostname" id="hostSelfName"></span>
@@ -366,6 +374,16 @@ try {
     </details>
   </div>
 
+  <div class="backdrop" id="qrBackdrop" hidden></div>
+  <div class="dialog qr" id="qrDialog" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
+    <h2 id="qrTitle" data-i18n="qrTitle">QR code da sala</h2>
+    <img id="qrImg" alt="" width="240" height="240">
+    <p data-i18n="qrHint">Aponte a câmera do celular para entrar na sala.</p>
+    <div class="row">
+      <button id="qrClose" class="primary" data-i18n="close">Fechar</button>
+    </div>
+  </div>
+
   <div class="backdrop" id="endBackdrop" hidden></div>
   <div class="dialog" id="endDialog" role="dialog" aria-modal="true" aria-labelledby="endTitle" hidden>
     <h2 id="endTitle" data-i18n="closeRoom">Encerrar sala</h2>
@@ -525,10 +543,10 @@ try {
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
 <script src="app-bridge.js?v=6"></script>
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 <script src="core.js?v=7"></script>
 <script src="state.js?v=2"></script>
-<script src="room.js?v=4"></script>
+<script src="room.js?v=5"></script>
 <script src="chat.js?v=3"></script>
 <script src="ui.js?v=3"></script>
 <script src="hist.js?v=1"></script>
@@ -537,9 +555,10 @@ try {
 <script src="host.js?v=4"></script>
 <script src="viewer.js?v=4"></script>
 <script src="youtube.js?v=4"></script>
-<script src="events.js?v=6"></script>
+<script src="events.js?v=7"></script>
 <script src="punish.js?v=1"></script>
-<script src="boot.js?v=3"></script>
+<script src="qrcode.js?v=1"></script>
+<script src="boot.js?v=4"></script>
 </body>
 </html>
 

@@ -26,6 +26,35 @@ function liveTimerSync() {
 new MutationObserver(liveTimerSync).observe(hostView, { attributes: true, attributeFilter: ["hidden"] });
 liveTimerSync();
 
+function closeQr() {
+  $("qrDialog").hidden = true;
+  $("qrBackdrop").hidden = true;
+}
+
+function openQr() {
+  const qr = qrcode(0, "M");
+  qr.addData(roomUrl());
+  qr.make();
+  $("qrImg").src = qr.createDataURL(8, 4);
+  $("qrBackdrop").hidden = false;
+  $("qrDialog").hidden = false;
+  $("qrClose").focus();
+}
+
+$("showQr").addEventListener("click", openQr);
+$("qrClose").addEventListener("click", closeQr);
+$("qrBackdrop").addEventListener("click", closeQr);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("qrDialog").hidden) closeQr();
+});
+new MutationObserver(() => {
+  if (hostView.hidden) closeQr();
+}).observe(hostView, { attributes: true, attributeFilter: ["hidden"] });
+
+$("copyDiscord").addEventListener("click", (e) => {
+  copyTxt(t("discordMsg", { url: roomUrl(), code: roomCode }), e.currentTarget);
+});
+
 const params = new URLSearchParams(location.search);
 const roomParam = params.get("sala");
 const resumed = tryRes(roomParam ? roomParam.toUpperCase().slice(0, 6) : "");

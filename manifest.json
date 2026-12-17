@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-16-2",
+  "version": "2026-12-16-3",
   "files": [
     {
       "path": "app-bridge.js",
@@ -7,7 +7,7 @@
     },
     {
       "path": "boot.js",
-      "sha256": "a4353912442fdfbe613fa9e1cc94f4d3d0d67e0edeb7aea61fb323fd659e4567"
+      "sha256": "00dda9180f80d117dad685f4ff568762389732618e18672cc1f612096b4b4996"
     },
     {
       "path": "capture.js",
@@ -23,7 +23,7 @@
     },
     {
       "path": "events.js",
-      "sha256": "dff2bf45fd54c9989dbb2d956a6a1eb90edd623c9f9c9257b1083903058d6f90"
+      "sha256": "12c23e03715f8f8e7cf403e883eec03e1bebba8ea5017729a0f9a0b16e6f35b6"
     },
     {
       "path": "hist.js",
@@ -35,7 +35,7 @@
     },
     {
       "path": "i18n.js",
-      "sha256": "83c7aecf15de07163e37caf9359ef46d11d16b3692b53199433ec55e211d24cb"
+      "sha256": "4d3fb7701b751c6f1a8badf6571c391b814177475534c8018c2c0d0828dab372"
     },
     {
       "path": "icone.png",
@@ -43,15 +43,19 @@
     },
     {
       "path": "index.html",
-      "sha256": "8514304fad9867a61ab94318502e46af3484998cc230aa1028994b5f8e19f0d9"
+      "sha256": "f25802fdb1a21798dcb69e91affcf12a54e2b3cf9578f471df572e2fd6b7ff12"
     },
     {
       "path": "punish.js",
       "sha256": "35b972aa40efa89211565c8bfa069066f0a732ff90f2ca1700b737cc318b93cc"
     },
     {
+      "path": "qrcode.js",
+      "sha256": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780"
+    },
+    {
       "path": "room.js",
-      "sha256": "9345679d1692896480676bc3adb5bf18f2f6817b76e11c0301d24455f6c207dc"
+      "sha256": "5559fe10ec9108119dbe6861e6ef3ebacc1cfd9e1d710dfe67b3fed0a2736efd"
     },
     {
       "path": "state.js",
@@ -59,7 +63,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "a9e577c4472602b015eec349aab7a2031ffb74be796f2ba548ca12ffbd113bf2"
+      "sha256": "dd6228344953e7f970edc56c9215eb8a700e6a7c7d8d4a2a7ae47541865b4e5b"
     },
     {
       "path": "ui.js",

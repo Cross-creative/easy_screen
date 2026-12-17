@@ -155,12 +155,12 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".apop")) closeAudioPops();
 });
 $("copyCode").addEventListener("click", (e) => copyTxt(roomCode, e.currentTarget));
-$("copyLink").addEventListener("click", (e) => {
+function roomUrl() {
   const dd = window.easyScreenDesktop;
   const base = dd && dd.isDesktop ? dd.siteUrl : location.origin + location.pathname;
-  const url = base.split("?")[0].split("#")[0] + "?sala=" + roomCode;
-  copyTxt(url, e.currentTarget);
-});
+  return base.split("?")[0].split("#")[0] + "?sala=" + roomCode;
+}
+$("copyLink").addEventListener("click", (e) => copyTxt(roomUrl(), e.currentTarget));
 $("join").addEventListener("click", () => joinRoom($("codeInput").value));
 $("codeInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter") joinRoom($("codeInput").value);
