@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <main>
@@ -341,27 +341,41 @@ try {
   <div class="backdrop" id="reportBackdrop" hidden></div>
   <div class="dialog info" id="reportDialog" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
     <h2 id="reportTitle" data-i18n="reportTitle">Denunciar uso indevido</h2>
-    <p data-i18n="reportIntro">Escolha a pessoa, conte o que aconteceu e envie.</p>
-    <div class="rwho" id="reportWhoBox" hidden>
-      <div class="hint" data-i18n="reportWho">Quem você está denunciando?</div>
-      <div class="rgroups" id="reportGroups"></div>
-    </div>
-    <details id="reportManual">
-      <summary data-i18n="reportManual">Não está na lista? Digite manualmente</summary>
-      <div class="rmanual">
-        <input type="text" id="reportCode" maxlength="6" autocomplete="off" data-i18n-ph="reportCodePh" placeholder="Código da sala">
-        <input type="text" id="reportNick" maxlength="40" autocomplete="off" data-i18n-ph="reportNickPh" placeholder="Apelido de quem você está denunciando">
+    <p class="rintro" data-i18n="reportIntro">A denúncia vai para o responsável pelo site.</p>
+    <section class="rstep">
+      <h3><span class="rnum">1</span><span data-i18n="reportStepWho">Quem você está denunciando?</span></h3>
+      <div class="rwho" id="reportWhoBox" hidden>
+        <div class="rgroups" id="reportGroups"></div>
       </div>
-    </details>
-    <textarea id="reportText" rows="3" maxlength="1000" data-i18n-ph="reportTextPh" placeholder="O que aconteceu?"></textarea>
-    <div class="rattach">
-      <div class="hint rlegend" data-i18n="reportAttach">Anexos (opcional)</div>
+      <details id="reportManual">
+        <summary data-i18n="reportManual">Não está na lista? Digite manualmente</summary>
+        <div class="rmanual">
+          <input type="text" id="reportCode" maxlength="6" autocomplete="off" data-i18n-ph="reportCodePh" placeholder="Código da sala">
+          <input type="text" id="reportNick" maxlength="40" autocomplete="off" data-i18n-ph="reportNickPh" placeholder="Apelido de quem você está denunciando">
+        </div>
+      </details>
+    </section>
+    <section class="rstep">
+      <h3><span class="rnum">2</span><span data-i18n="reportStepWhat">O que aconteceu?</span></h3>
+      <div class="rreasons" id="reportReasons" role="group" aria-label="Motivo">
+        <button type="button" class="rr" data-reason="reportR1" data-i18n="reportR1" aria-pressed="false">Conteúdo impróprio</button>
+        <button type="button" class="rr" data-reason="reportR2" data-i18n="reportR2" aria-pressed="false">Assédio ou ameaça</button>
+        <button type="button" class="rr" data-reason="reportR3" data-i18n="reportR3" aria-pressed="false">Spam ou golpe</button>
+        <button type="button" class="rr" data-reason="reportR4" data-i18n="reportR4" aria-pressed="false">Outro</button>
+      </div>
+      <div class="rtext">
+        <textarea id="reportText" rows="3" maxlength="1000" data-i18n-ph="reportTextPh" placeholder="Descreva o que aconteceu"></textarea>
+        <div class="rcount" id="reportCount">0/1000</div>
+      </div>
+    </section>
+    <section class="rstep rattach">
+      <h3><span class="rnum">3</span><span data-i18n="reportStepAttach">Anexos</span><small data-i18n="reportOptional">opcional</small></h3>
       <label class="check" id="reportChatWrap"><input type="checkbox" id="reportChat"> <span data-i18n="reportChatOpt">Incluir as últimas mensagens do chat da sala</span></label>
       <div id="reportHistBox" hidden>
         <select id="reportHist" aria-label="Anexar os últimos 30 s da tela (GIF)"><option value="" data-i18n="reportHistNone">Não anexar nada</option></select>
         <div class="hint" id="reportHistNote" aria-live="polite"></div>
       </div>
-    </div>
+    </section>
     <div class="status" id="reportStatus" aria-live="polite" hidden></div>
     <div id="reportDoneMsg" hidden></div>
     <div class="row ractions">
@@ -548,9 +562,9 @@ try {
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
-<script src="app-bridge.js?v=12"></script>
-<script src="i18n.js?v=13"></script>
-<script src="core.js?v=13"></script>
+<script src="app-bridge.js?v=13"></script>
+<script src="i18n.js?v=14"></script>
+<script src="core.js?v=14"></script>
 <script src="state.js?v=3"></script>
 <script src="room.js?v=7"></script>
 <script src="chat.js?v=5"></script>
@@ -559,10 +573,11 @@ try {
 <script src="watch.js?v=1"></script>
 <script src="capture.js?v=2"></script>
 <script src="host.js?v=6"></script>
-<script src="viewer.js?v=10"></script>
+<script src="viewer.js?v=11"></script>
 <script src="conn.js?v=1"></script>
+<script src="wake.js?v=1"></script>
 <script src="youtube.js?v=4"></script>
-<script src="events.js?v=7"></script>
+<script src="events.js?v=8"></script>
 <script src="punish.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
 <script src="boot.js?v=5"></script>

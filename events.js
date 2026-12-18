@@ -247,6 +247,7 @@ document.addEventListener("keydown", (e) => {
 $("termsLink").addEventListener("click", () => openInfo("termsTitle", "termsBody", false));
 $("ipLink").addEventListener("click", () => openInfo("ipTitle", "ipBody", false));
 let reportPick = null;
+let reportReason = "";
 const RECENT = "recentRooms";
 function loadRecent() {
   try {
@@ -309,6 +310,18 @@ const REPORT_MAIL = "supervxz99@gmail.com";
 function reportTarget() {
   return reportPick;
 }
+function reportBody() {
+  const raw = $("reportText").value.trim();
+  return reportReason ? "[" + t(reportReason) + "] " + raw : raw;
+}
+function setReportReason(key) {
+  reportReason = key;
+  $("reportReasons").querySelectorAll(".rr").forEach((o) => o.setAttribute("aria-pressed", o.dataset.reason === key ? "true" : "false"));
+}
+function updateReportCount() {
+  const n = $("reportText").value.length;
+  $("reportCount").textContent = n + "/" + $("reportText").maxLength;
+}
 function reportData() {
   const tg = reportTarget();
   const me = getViewerId().slice(0, 8);
@@ -323,7 +336,7 @@ function reportData() {
   }
   lines.push(t("reportLblBy") + ": " + me);
   lines.push(t("reportLblTime") + ": " + new Date().toISOString());
-  lines.push(t("reportLblText") + ": " + $("reportText").value.trim());
+  lines.push(t("reportLblText") + ": " + reportBody());
   if ($("reportChat").checked && !$("reportChat").disabled) {
     const rows = [...$("chatList").querySelectorAll(".msg")].slice(-15).map((r) => r.textContent.trim().slice(0, 120));
     if (rows.length) lines.push("", t("reportLblChat") + ":", ...rows);
@@ -341,7 +354,7 @@ function reportFields() {
     targetId: tg ? tg.g : "",
     prev: tg ? tg.p.join(", ").slice(0, 200) : "",
     by: getViewerId().slice(0, 8),
-    text: $("reportText").value.trim().slice(0, 1000),
+    text: reportBody().slice(0, 1000),
     chat: rows.join("\n").slice(0, 2500),
     lang: lang,
     status: "new",
@@ -395,7 +408,11 @@ async function sendReport() {
     setT(st, key);
   };
   const f = reportFields();
-  if (!f.text) return show("reportEmpty", true);
+  if (!$("reportText").value.trim()) {
+    $("reportText").classList.add("invalid");
+    $("reportText").focus();
+    return show("reportEmpty", true);
+  }
   if (Date.now() - reportLastSent < 30000) return show("reportWait", true);
   $("reportSend").disabled = true;
   try {
@@ -469,6 +486,7 @@ function fillReportWho() {
     cap.className = "rcap";
     const when = new Date(r.ts).toLocaleString(lang === "pt" ? "pt-BR" : "en", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     cap.textContent = t("reportRoom", { code: r.code }) + (r.code === cur ? " (" + t("reportCurrent") + ")" : "") + " · " + when;
+    if (r.code === cur) cap.classList.add("cur");
     box.appendChild(cap);
     const wrap = document.createElement("div");
     wrap.className = "rchips";
@@ -477,7 +495,16 @@ function fillReportWho() {
       b.type = "button";
       b.className = "rp";
       b.setAttribute("aria-pressed", "false");
-      b.textContent = x.n + (x.p.length ? " (" + x.p.join(", ") + ")" : "");
+      const nm = document.createElement("span");
+      nm.className = "rn";
+      nm.textContent = x.n;
+      b.appendChild(nm);
+      if (x.p.length) {
+        const pv = document.createElement("span");
+        pv.className = "ra";
+        pv.textContent = t("reportBefore") + " " + x.p.join(", ");
+        b.appendChild(pv);
+      }
       b.addEventListener("click", () => {
         box.querySelectorAll(".rp").forEach((o) => o.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
@@ -503,6 +530,9 @@ function openReport() {
   $("reportCode").value = code || "";
   $("reportNick").value = "";
   $("reportText").value = "";
+  $("reportText").classList.remove("invalid");
+  setReportReason("");
+  updateReportCount();
   $("reportChat").checked = false;
   $("reportStatus").hidden = true;
   clearTimeout(reportDoneTimer);
@@ -526,6 +556,16 @@ $("reportCode").addEventListener("input", () => {
   $("reportCode").value = $("reportCode").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
 });
 ["reportCode", "reportNick", "reportText"].forEach((id) => $(id).addEventListener("input", refreshReport));
+$("reportText").addEventListener("input", () => {
+  $("reportText").classList.remove("invalid");
+  updateReportCount();
+});
+$("reportReasons").querySelectorAll(".rr").forEach((b) => {
+  b.addEventListener("click", () => {
+    setReportReason(reportReason === b.dataset.reason ? "" : b.dataset.reason);
+    refreshReport();
+  });
+});
 $("reportNick").addEventListener("input", () => {
   if ($("reportNick").value) {
     reportPick = null;
