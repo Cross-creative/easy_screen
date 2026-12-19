@@ -805,12 +805,22 @@ function ytRender() {
     setT($("ytNow"), "ytIdle");
   }
   setT($("ytWho"), can ? "ytWhoYou" : "ytWho_" + ytState.perm);
-  setT($("ytAddBtn"), can ? "ytAddQueue" : "ytAsk");
+  setT($("ytAddBtnText"), can ? "ytAddQueue" : "ytAsk");
+  setT($("ytReqCount"), "ytPendingCount", { n: ytState.r.length });
+  setT($("ytQueueCount"), "ytQueueCount", { n: ytState.q.length });
   $("ytNowBtn").hidden = !can;
+  $("ytAddRow").classList.toggle("yt-can-now", can);
   $("ytCtl").hidden = !(can && ytState.on);
   $("ytSkipBtn").disabled = !ytState.q.length;
+
   const rb = $("ytReqList");
-  rb.innerHTML = "";
+  rb.replaceChildren();
+  if (!ytState.r.length) {
+    const empty = document.createElement("div");
+    empty.className = "yt-request-empty";
+    setT(empty, "ytReqEmpty");
+    rb.appendChild(empty);
+  }
   ytState.r.forEach((it) => {
     const row = ytItemRow(it);
     if (can) {
@@ -823,14 +833,31 @@ function ytRender() {
     }
     rb.appendChild(row);
   });
-  $("ytReqBox").hidden = !ytState.r.length;
+  $("ytReqBox").hidden = false;
+
   const qb = $("ytQueueList");
-  qb.innerHTML = "";
+  qb.replaceChildren();
   if (!ytState.q.length) {
-    const e = document.createElement("div");
-    e.className = "hint";
-    setT(e, "ytQueueEmpty");
-    qb.appendChild(e);
+    const empty = document.createElement("div");
+    empty.className = "yt-queue-empty";
+
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("class", "yt-queue-empty-icon");
+    icon.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M7 4v16l13-8-13-8");
+    icon.appendChild(path);
+
+    const copy = document.createElement("div");
+    copy.className = "yt-queue-empty-copy";
+    const title = document.createElement("strong");
+    setT(title, "ytQueueEmpty");
+    const hint = document.createElement("span");
+    setT(hint, "ytQueueEmptyHint");
+    copy.append(title, hint);
+    empty.append(icon, copy);
+    qb.appendChild(empty);
   }
   ytState.q.forEach((it) => {
     const row = ytItemRow(it);
@@ -840,7 +867,6 @@ function ytRender() {
     qb.appendChild(row);
   });
 }
-
 function ytAct(a, i) {
   if (hosting) return ytHostCtl({ a, i });
   if (vConn && vConn.open) vConn.send({ ytCtl: { a, i } });
