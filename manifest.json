@@ -23,7 +23,7 @@
     },
     {
       "path": "core.js",
-      "sha256": "15579f86842ba1032627f5113f2128de957ba057db05724bcb0f50e0b26f01f3"
+      "sha256": "25921310c9bd752644e20fe17b2afb6bb154110bbc0df41e5559e161fb563e91"
     },
     {
       "path": "events.js",
@@ -39,7 +39,7 @@
     },
     {
       "path": "i18n.js",
-      "sha256": "44dcad4483ab2a8d76e3e0556a5338ad154c7a042fb66269a6968d89fbe3a456"
+      "sha256": "4f6323d17afe3a5a077abe7fb70515a9203d494d259945dbdfff3cb34be03047"
     },
     {
       "path": "icone.png",
@@ -47,7 +47,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "63a00201caa083d392e11daf35457405514a61b8fe3db67224b9576a492d1bc0"
+      "sha256": "d38b226a23f054f9040e1c56fdab4d18bf0a1a4a53524de9b476d954c077415b"
     },
     {
       "path": "punish.js",
@@ -67,7 +67,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "5c607027ed4fe3d9e1954f068883ad075d9394b82443510e37954543a63942d7"
+      "sha256": "45914c1b5760e9e3882ee9eb8b267cb721efe4efd3b00499a31fd149199c2777"
     },
     {
       "path": "ui.js",
@@ -87,7 +87,7 @@
     },
     {
       "path": "youtube.js",
-      "sha256": "0645fc2ac9b685f946c88070a747bb4bb202d1b72f3c29ab11bd125457c5fc65"
+      "sha256": "7cc680f830b37c88bb9664eb202a503e017162e0a9cad6980c467a5064455976"
     }
   ]
 }
