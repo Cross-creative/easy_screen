@@ -926,9 +926,10 @@ function ytCloseCard() {
   const card = $("ytCard");
   if (card.hidden || card.classList.contains("yt-exiting")) return;
 
+  const hadFocus = card.contains(document.activeElement);
   card.inert = true;
   card.setAttribute("aria-hidden", "true");
-  if (card.contains(document.activeElement)) {
+  if (hadFocus) {
     const trigger = $(hosting ? "ytBtnHost" : "ytBtnView");
     if (trigger) trigger.focus();
   }
