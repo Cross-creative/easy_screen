@@ -1186,3 +1186,258 @@ button.primary .beta { background: rgba(0, 0, 0, 0.18); color: inherit; }
   border-radius: 50%;
   background: #ff2347;
 }
+
+
+/* YouTube juntos — painel modernizado */
+.ytcard {
+  --yt-soft: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  width: 100%;
+  margin-top: 16px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--border) 76%, var(--accent) 24%);
+  border-radius: 18px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 96%, var(--accent) 4%), var(--surface) 62%, color-mix(in srgb, var(--surface) 96%, var(--accent) 4%));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14), inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent);
+}
+.ytcard .ythead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.ytbrand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ytbrand-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #f03;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(255, 0, 51, 0.2);
+}
+.ytbrand-icon svg { width: 25px; height: 25px; }
+.ytbrand-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.ytbrand-copy strong { font-size: 1.08rem; line-height: 1.15; letter-spacing: -0.02em; }
+.ytroom-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.ytcard .yt-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--text) 12%);
+  color: var(--text);
+  font-size: 0.86rem;
+}
+.yt-close svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ytcurrent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  margin-bottom: 20px;
+  padding: 17px 18px 17px 22px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  border-radius: 14px;
+  background: linear-gradient(112deg, color-mix(in srgb, var(--accent) 13%, var(--surface)), color-mix(in srgb, var(--accent) 5%, var(--surface)));
+}
+.ytcurrent::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent); }
+.ytcurrent-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.ytcurrent-icon svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ytcurrent-body { min-width: 0; flex: 1; }
+.yt-eyebrow { display: block; margin-bottom: 3px; color: var(--accent); font-size: 0.88rem; font-weight: 700; }
+.ytcard .ytnow { margin: 0 0 4px; font-size: clamp(1.02rem, 2vw, 1.24rem); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.ytcurrent .hint { margin: 0; font-size: 0.88rem; line-height: 1.45; }
+.ytadd-heading h3 { margin: 0 0 3px; font-size: 1.05rem; }
+.ytadd-heading .hint { margin: 0 0 11px; font-size: 0.86rem; }
+.row.ytadd, .row.ytadd.yt-can-now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0;
+}
+.row.ytadd:not(.yt-can-now) { grid-template-columns: minmax(0, 1fr) auto; }
+.yt-link-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--muted);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.yt-link-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 17%, transparent); }
+.yt-link-field > svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.yt-link-field input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  box-shadow: none;
+}
+.yt-link-field input::placeholder { color: var(--muted); opacity: 0.85; }
+.ytcard .ytadd button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 9px 17px;
+  border-radius: 11px;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+.ytcard .ytadd button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ytcard .ytadd #ytNowBtn { background: color-mix(in srgb, var(--surface) 86%, var(--accent) 14%); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); color: var(--text); }
+.yt-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+#ytStatus:empty { display: none; }
+.ytcard #ytStatus { margin: 10px 0 0; }
+.ytcard .ytctl { margin: 12px 0 0; }
+.ytcard .ytctl button { min-height: 44px; }
+.ytlists {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.ytsec { min-width: 0; }
+.ytsec + .ytsec { padding-left: 18px; border-left: 1px solid var(--border); }
+.ytsec-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 1rem;
+}
+.ytsec-title { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.ytsec-title svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.yt-count {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 27px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.yt-request-empty {
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--surface) 82%, var(--bg));
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.yt-queue-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 132px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 82%, var(--bg));
+  text-align: center;
+}
+.yt-queue-empty-icon {
+  display: block;
+  width: 43px;
+  height: 43px;
+  padding: 9px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.yt-queue-empty-copy { display: flex; flex-direction: column; gap: 2px; }
+.yt-queue-empty-copy strong { font-size: 0.93rem; }
+.yt-queue-empty-copy span { color: var(--muted); font-size: 0.83rem; }
+.ytcard .ytitem { gap: 10px; min-height: 58px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ytcard .ytitem:last-child { border-bottom: 0; }
+.ytcard .ytitem img { width: 76px; height: 44px; border-radius: 8px; }
+.ytcard .ytitem .hint { margin: 2px 0 0; }
+.ytcard .ytitem button.mini { min-height: 44px; padding: 6px 10px; }
+.ytcard button:focus-visible, .ytcard input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .ytcard { padding: 15px; }
+  .ytcurrent { gap: 12px; padding: 14px 13px 14px 17px; }
+  .ytcurrent-icon { width: 48px; height: 48px; }
+  .ytcurrent-icon svg { width: 24px; height: 24px; }
+  .ytlists { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ytsec + .ytsec { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--border); }
+  .row.ytadd, .row.ytadd.yt-can-now, .row.ytadd:not(.yt-can-now) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yt-link-field { grid-column: 1 / -1; }
+  .row.ytadd:not(.yt-can-now) #ytAddBtn { grid-column: 1 / -1; }
+  .ytcard .ytadd button { min-height: 44px; width: 100%; padding-inline: 10px; }
+  .ytcard .ytitem button.mini { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .ytcard .ythead { align-items: flex-start; }
+  .ytbrand { gap: 9px; }
+  .ytbrand-icon { width: 38px; height: 38px; }
+  .ytcard .yt-close { min-height: 44px; padding: 6px 9px; }
+  .ytsec-heading { align-items: flex-start; }
+  .yt-count { font-size: 0.72rem; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yt-link-field { transition: none; }
+}

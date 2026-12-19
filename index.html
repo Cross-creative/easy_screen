@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <main>
@@ -291,31 +291,96 @@ try {
 </aside>
 
     <section class="card ytcard" id="ytCard" hidden>
-    <div class="ythead">
-      <strong data-i18n="ytTitle">YouTube juntos</strong>
-      <button type="button" class="mini" id="ytCardClose" data-i18n="close">Fechar</button>
-    </div>
-    <div class="ytnow" id="ytNow"></div>
-    <div class="hint" id="ytWho"></div>
-    <div class="row ytadd">
-      <input type="text" id="ytLink" maxlength="200" autocomplete="off" data-i18n-ph="ytLinkPh" placeholder="Cole o link do YouTube">
-      <button type="button" class="primary" id="ytAddBtn" data-i18n="ytAsk">Pedir</button>
-      <button type="button" id="ytNowBtn" data-i18n="ytPlayNow" hidden>Tocar agora</button>
-    </div>
-    <div class="status" id="ytStatus" aria-live="polite"></div>
-    <div class="row ytctl" id="ytCtl" hidden>
-      <button type="button" id="ytSkipBtn" data-i18n="ytSkip">Pular</button>
-      <button type="button" class="stop" id="ytStopBtn" data-i18n="ytStop">Encerrar YouTube</button>
-    </div>
-    <div class="ytsec" id="ytReqBox" hidden>
-      <h3 data-i18n="ytReqs">Pedidos</h3>
-      <div id="ytReqList"></div>
-    </div>
-    <div class="ytsec">
-      <h3 data-i18n="ytQueue">Fila</h3>
-      <div id="ytQueueList"></div>
-    </div>
-  </section>
+      <div class="ythead">
+        <div class="ytbrand">
+          <span class="ytbrand-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 3a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm-9 6v6a1 1 0 0 0 1.514.857l5-3a1 1 0 0 0 0-1.714l-5-3A1 1 0 0 0 9 9"/>
+            </svg>
+          </span>
+          <div class="ytbrand-copy">
+            <strong data-i18n="ytTitle">YouTube juntos</strong>
+            <span class="ytroom-tag" data-i18n="ytSharedRoom">Sala compartilhada</span>
+          </div>
+        </div>
+        <button type="button" class="mini yt-close" id="ytCardClose">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <span data-i18n="close">Fechar</span>
+        </button>
+      </div>
+
+      <div class="ytcurrent" aria-live="polite">
+        <span class="ytcurrent-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8-13-8"/></svg>
+        </span>
+        <div class="ytcurrent-body">
+          <span class="yt-eyebrow" data-i18n="ytCurrent">Reprodução atual</span>
+          <div class="ytnow" id="ytNow"></div>
+          <div class="hint" id="ytWho"></div>
+        </div>
+      </div>
+
+      <div class="ytadd-panel">
+        <div class="ytadd-heading">
+          <h3 data-i18n="ytAddVideo">Adicionar um vídeo</h3>
+          <p class="hint" data-i18n="ytLinkHelp">Cole o link de um vídeo do YouTube.</p>
+        </div>
+        <div class="row ytadd" id="ytAddRow">
+          <label class="yt-link-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <span class="yt-sr-only" data-i18n="ytLinkLabel">Link do YouTube</span>
+            <input type="text" id="ytLink" name="youtube-link" maxlength="200" autocomplete="off" inputmode="url" spellcheck="false" data-i18n-ph="ytLinkPh" placeholder="https://youtu.be/...">
+          </label>
+          <button type="button" class="primary" id="ytAddBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8-13-8"/></svg>
+            <span id="ytAddBtnText" data-i18n="ytAsk">Pedir</span>
+          </button>
+          <button type="button" id="ytNowBtn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8-13-8"/></svg>
+            <span data-i18n="ytPlayNow">Tocar agora</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status" id="ytStatus" aria-live="polite"></div>
+      <div class="row ytctl" id="ytCtl" hidden>
+        <button type="button" id="ytSkipBtn" data-i18n="ytSkip">Pular</button>
+        <button type="button" class="stop" id="ytStopBtn" data-i18n="ytStop">Encerrar YouTube</button>
+      </div>
+
+      <div class="ytlists">
+        <div class="ytsec yt-requests" id="ytReqBox">
+          <h3 class="ytsec-heading">
+            <span class="ytsec-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2"/>
+                <path d="M9 12h.01M13 12h2M9 16h.01M13 16h2"/>
+              </svg>
+              <span data-i18n="ytReqs">Pedidos</span>
+            </span>
+            <span class="yt-count" id="ytReqCount" aria-live="polite">0 pendentes</span>
+          </h3>
+          <div id="ytReqList"></div>
+        </div>
+
+        <div class="ytsec yt-queue">
+          <h3 class="ytsec-heading">
+            <span class="ytsec-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6h11M9 12h11M9 18h11M5 6h.01M5 12h.01M5 18h.01"/>
+              </svg>
+              <span data-i18n="ytQueue">Fila de reprodução</span>
+            </span>
+            <span class="yt-count" id="ytQueueCount" aria-live="polite">0 vídeos</span>
+          </h3>
+          <div id="ytQueueList"></div>
+        </div>
+      </div>
+    </section>
   <div class="backdrop" id="nickBackdrop" hidden></div>
   <div class="dialog" id="nickDialog" role="dialog" aria-modal="true" aria-labelledby="nickDialogTitle" hidden>
     <h2 id="nickDialogTitle" data-i18n="nickTakenTitle">Apelido já em uso</h2>
@@ -563,7 +628,7 @@ try {
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
 <script src="app-bridge.js?v=23"></script>
-<script src="i18n.js?v=15"></script>
+<script src="i18n.js?v=16"></script>
 <script src="core.js?v=24"></script>
 <script src="state.js?v=3"></script>
 <script src="room.js?v=7"></script>
@@ -576,7 +641,7 @@ try {
 <script src="viewer.js?v=21"></script>
 <script src="conn.js?v=2"></script>
 <script src="wake.js?v=1"></script>
-<script src="youtube.js?v=4"></script>
+<script src="youtube.js?v=5"></script>
 <script src="events.js?v=8"></script>
 <script src="punish.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
