@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19-13",
+  "version": "2026-12-19-14",
   "files": [
     {
       "path": "app-bridge.js",
@@ -23,7 +23,7 @@
     },
     {
       "path": "core.js",
-      "sha256": "ad0cd059da1326b5c7c8beda8b8dbe3745c38732724e57651db40eab7c8396a5"
+      "sha256": "e665cab93bc8fe5f4412f1a404f429856afa193d13dab45e1c2a2b4d6f4cbd9f"
     },
     {
       "path": "events.js",
@@ -47,7 +47,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "50842fad9328781277aa85717e1cfff87950d5e83b97967cbc92eea1c75d952c"
+      "sha256": "c2e4a7dbd0f66adb685ad3d0f73427c21811d96ec6e9f93d18d23c2528591299"
     },
     {
       "path": "punish.js",
@@ -67,7 +67,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "121d461aa5dcde8eb5f49ea9a67008ed797e08135c2b3ceed4614354b4335fb4"
+      "sha256": "0cc30cdf3056a646fd7f3802ea9131ef4bd0ff51f2d16bc112b5177b9f85fdf3"
     },
     {
       "path": "ui.js",
