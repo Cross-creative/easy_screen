@@ -15,7 +15,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 Os ícones inline do painel “YouTube juntos” foram selecionados no catálogo SVGicons.com, a partir do conjunto Tabler Icons, criado por Paweł Kuna e colaboradores.
 
-Ícones utilizados: Brand YouTube Filled, Clipboard List, Player Play e List.
+Ícones utilizados: Brand YouTube Filled, Clipboard List, Player Play, List e Link.
 
 Catálogo: https://svgicons.com/icon-set/tabler-svg-icons
 Páginas de referência:
