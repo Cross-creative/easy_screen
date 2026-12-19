@@ -10,11 +10,11 @@ function connLevel(m) {
   if (m.down) return "bad";
   if (m.rtt === null && m.loss === null) return "idle";
   if ((m.rtt !== null && m.rtt > 400) || (m.loss !== null && m.loss > 8)) return "bad";
-  if ((m.rtt !== null && m.rtt > 200) || (m.loss !== null && m.loss > 2) || (m.jitter !== null && m.jitter > 60)) return "warn";
+  if ((m.rtt !== null && m.rtt > 200) || (m.loss !== null && m.loss > 2) || (m.jitter !== null && m.jitter > 60)) return "mid";
   return "good";
 }
 
-const CONN_KEYS = { good: "connGood", warn: "connWarn", bad: "connBad", idle: "connIdle" };
+const CONN_KEYS = { good: "connGood", mid: "connWarn", bad: "connBad", idle: "connIdle" };
 
 async function connSample() {
   const pcs = [];
@@ -98,7 +98,6 @@ function connRender(m) {
   const badge = $("connBadge");
   badge.className = "badge conn " + level;
   badge.setAttribute("aria-label", t(CONN_KEYS[level]));
-  $("connLabel").textContent = m.down ? "…" : m.rtt !== null ? Math.round(m.rtt) + " ms" : "—";
   const pop = $("connPop");
   if (!pop.hidden) connFill(pop, level, m);
 }

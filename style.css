@@ -400,9 +400,13 @@ video { width: 100%; height: 100%; object-fit: contain; background: #000; displa
 .connwrap { position: relative; display: inline-block; }
 .badge.conn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .badge.conn:hover, .badge.conn:focus-visible { color: var(--text); outline: none; }
+.badge.conn svg { display: block; width: 20px; height: 16px; color: var(--muted); }
+.badge.conn.good svg { color: #22c55e; }
+.badge.conn.mid svg { color: #f5b301; }
+.badge.conn.bad svg { color: #ff4d4f; }
 .cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
 .conn.good .cdot, .connhead.good .cdot { background: #22c55e; }
-.conn.warn .cdot, .connhead.warn .cdot { background: #f5b301; }
+.conn.mid .cdot, .connhead.mid .cdot { background: #f5b301; }
 .conn.bad .cdot, .connhead.bad .cdot { background: #ff4d4f; }
 .connpop {
   position: absolute;
