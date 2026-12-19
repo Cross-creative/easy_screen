@@ -862,6 +862,7 @@ html[data-anim="off"] details[open] > :not(summary) {
   height: 40px;
   border-radius: 999px;
 }
+#closeRoom.ibtn { color: #ff2347; }
 #closeRoom.ibtn svg { width: 40px; height: 40px; }
 #closeRoom.ibtn:not(:disabled):hover {
   transform: scale(1.08);
