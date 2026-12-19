@@ -1416,7 +1416,8 @@ button.primary .beta { background: rgba(0, 0, 0, 0.18); color: inherit; }
 .ytcard .ytitem img { width: 76px; height: 44px; border-radius: 8px; }
 .ytcard .ytitem .hint { margin: 2px 0 0; }
 .ytcard .ytitem button.mini { min-height: 44px; padding: 6px 10px; }
-.ytcard button:focus-visible, .ytcard input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ytcard button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* O foco do input é sinalizado pelo contorno do label (.yt-link-field:focus-within). */
 @media (max-width: 700px) {
   .ytcard { padding: 15px; }
   .ytcurrent { gap: 12px; padding: 14px 13px 14px 17px; }
