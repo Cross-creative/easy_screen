@@ -889,19 +889,62 @@ function ytSubmit(now) {
   }
 }
 
+function ytCardAnimationsOff() {
+  const reduced = typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return document.documentElement.dataset.anim === "off" || reduced;
+}
+
+function ytCardMotionEnd(ev) {
+  const card = $("ytCard");
+  if (ev.target !== card) return;
+
+  if (ev.animationName === "yt-card-in" && card.classList.contains("yt-entering")) {
+    card.classList.remove("yt-entering");
+  } else if (ev.animationName === "yt-card-out" && card.classList.contains("yt-exiting")) {
+    card.classList.remove("yt-exiting");
+    card.hidden = true;
+  }
+}
+
 function ytOpenCard() {
+  const card = $("ytCard");
   ytPlaceCard();
-  $("ytCard").hidden = false;
+  card.hidden = false;
+  card.inert = false;
+  card.setAttribute("aria-hidden", "false");
+  card.classList.remove("yt-exiting", "yt-entering");
+  if (!ytCardAnimationsOff()) {
+    void card.offsetWidth;
+    card.classList.add("yt-entering");
+  }
   ytRender();
   $("ytLink").focus();
 }
 
 function ytCloseCard() {
-  $("ytCard").hidden = true;
+  const card = $("ytCard");
+  if (card.hidden || card.classList.contains("yt-exiting")) return;
+
+  card.inert = true;
+  card.setAttribute("aria-hidden", "true");
+  if (card.contains(document.activeElement)) {
+    const trigger = $(hosting ? "ytBtnHost" : "ytBtnView");
+    if (trigger) trigger.focus();
+  }
+
+  card.classList.remove("yt-entering", "yt-exiting");
+  if (ytCardAnimationsOff()) {
+    card.hidden = true;
+    return;
+  }
+  void card.offsetWidth;
+  card.classList.add("yt-exiting");
 }
 
 function ytToggleCard() {
-  if ($("ytCard").hidden) {
+  const card = $("ytCard");
+  if (card.hidden || card.classList.contains("yt-exiting")) {
     ytOpenCard();
   } else {
     ytCloseCard();
@@ -923,13 +966,19 @@ function ytReset() {
   ytDesync = false;
   ytGuardUntil = 0;
   ytSeq = 0;
-  $("ytCard").hidden = true;
+  const card = $("ytCard");
+  card.classList.remove("yt-entering", "yt-exiting");
+  card.hidden = true;
+  card.inert = true;
+  card.setAttribute("aria-hidden", "true");
   $("ytLink").value = "";
   $("ytPermSel").value = "host";
   ytStatus("");
   ytLayout();
 }
 
+$("ytCard").addEventListener("animationend", ytCardMotionEnd);
+$("ytCard").addEventListener("animationcancel", ytCardMotionEnd);
 $("ytBtnHost").addEventListener("click", ytToggleCard);
 $("ytBtnView").addEventListener("click", ytToggleCard);
 $("ytCardClose").addEventListener("click", ytCloseCard);
