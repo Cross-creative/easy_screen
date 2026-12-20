@@ -1644,3 +1644,24 @@ html[data-anim="off"] .ytcard.yt-exiting {
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+#setGrpTurn .turn-statusline,
+#setGrpTurn .turn-details {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  font-size: 0.9rem;
+}
+#setGrpTurn .turn-statusline { align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; font-weight: 600; }
+#setGrpTurn .turn-dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--muted); }
+#setGrpTurn .turn-dot.is-active { background: #22c55e; }
+#setGrpTurn .turn-dot.is-busy { background: #f5b301; }
+#setGrpTurn .turn-field { display: flex; flex-direction: column; gap: 6px; }
+#setGrpTurn .turn-field input { width: 100%; box-sizing: border-box; min-height: 42px; border-radius: 11px; text-transform: none; letter-spacing: normal; }
+#setGrpTurn .turn-actions { display: flex; gap: 8px; }
+#setGrpTurn .turn-actions button { flex: 1; min-height: 42px; }
+#setGrpTurn .turn-details { flex-direction: column; gap: 6px; padding: 10px 12px; }
+#setGrpTurn .turn-details code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.85rem; word-break: break-all; user-select: all; }
+#setGrpTurn #turnMessage { margin: 0; }
+#setGrpTurn #turnMessage:empty { display: none; }

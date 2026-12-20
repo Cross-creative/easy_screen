@@ -35,7 +35,7 @@
     } catch (e) { return []; }
   }
 
-  var TURN_SERVERS = readInviteTurnServers();
+  var INVITE_TURN_SERVERS = readInviteTurnServers();
 
   function installIce() {
     var Original = window.Peer;
@@ -46,7 +46,12 @@
       var opts = Object.assign({}, source);
       var previousConfig = source.config && typeof source.config === "object" ? source.config : {};
       var previousServers = Array.isArray(previousConfig.iceServers) ? previousConfig.iceServers : [];
-      var servers = ICE_SERVERS.concat(previousServers, TURN_SERVERS);
+      var extra = [];
+      var desktop = window.easyScreenDesktop;
+      if (desktop && desktop.isDesktop && typeof desktop.turnIceConfig === "function") {
+        try { extra = desktop.turnIceConfig() || []; } catch (e) { extra = []; }
+      }
+      var servers = ICE_SERVERS.concat(previousServers, INVITE_TURN_SERVERS, Array.isArray(extra) ? extra : []);
       var seen = Object.create(null);
       servers = servers.filter(function (item) {
         if (!item || !item.urls) return false;
@@ -424,6 +429,8 @@
     installNativeAudio(d);
     desktopTexts();
     wireKeys(d);
+    wireTurn(d);
+    wireTurnInvite(d);
     d.on("shortcut:mute", function () {
       var b = $("hostMute");
       if (b && !b.disabled) b.click();
@@ -533,6 +540,97 @@
     };
     Object.keys(DT).forEach(function (l) { Object.assign(I18N[l], DT[l]); });
     applyLang();
+  }
+
+  function wireTurn(d) {
+    if (!d.turnAvailable || d.platform !== "win32") return;
+    d.turnAvailable().then(function (available) {
+      if (!available) return;
+      var box = $("setGrpTurn");
+      var start = $("turnStartBtn");
+      var stop = $("turnStopBtn");
+      var status = $("turnStatus");
+      var dot = $("turnStatusDot");
+      var address = $("turnAddressValue");
+      var details = $("turnDetails");
+      var message = $("turnMessage");
+      var publicIP = $("turnPublicIPInput");
+      if (!box || !start || !stop || !status || !dot || !publicIP) return;
+      box.hidden = false;
+
+      function render(state) {
+        if (!state) return;
+        var active = state.status === "running";
+        var busy = state.status === "starting" || state.status === "stopping";
+        var key = active ? "turnStatusRunning" : state.status === "starting" ? "turnStatusStarting" : state.status === "stopping" ? "turnStatusStopping" : "turnStatusStopped";
+        status.dataset.i18n = key;
+        status.textContent = t(key);
+        dot.className = "turn-dot" + (active ? " is-active" : busy ? " is-busy" : "");
+        start.hidden = active;
+        stop.hidden = !active && !busy;
+        start.disabled = busy;
+        stop.disabled = busy;
+        details.hidden = !active;
+        if (active) address.textContent = "turn:" + state.relayIP + ":3478";
+        if (message) message.textContent = state.message || "";
+        if (state.localIP && !publicIP.dataset.initialized) {
+          publicIP.dataset.initialized = "1";
+          publicIP.placeholder = state.localIP;
+        }
+      }
+
+      start.addEventListener("click", async function () {
+        start.disabled = true;
+        if (message) message.textContent = "";
+        var failure = "";
+        try {
+          var result = await d.turnStart({ publicIP: publicIP.value.trim() });
+          if (!result || !result.ok) failure = result && result.message ? result.message : t("turnStartError");
+          render(result && result.state ? result.state : await d.turnState());
+        } catch (e) {
+          failure = t("turnStartError");
+          try { render(await d.turnState()); } catch (e2) {}
+        }
+        if (failure && message) message.textContent = failure;
+        start.disabled = false;
+      });
+
+      stop.addEventListener("click", async function () {
+        stop.disabled = true;
+        try { await d.turnStop(); } catch (e) {}
+        render(await d.turnState());
+      });
+
+      d.turnOnState(render);
+      d.turnState().then(render).catch(function () {});
+    }).catch(function () {});
+  }
+
+  function encodeBase64URL(value) {
+    var binary = btoa(unescape(encodeURIComponent(value)));
+    return binary.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function wireTurnInvite(d) {
+    var button = $("copyLink");
+    if (!button || !d.turnInviteConfig) return;
+    button.addEventListener("click", function (event) {
+      var servers;
+      try { servers = d.turnInviteConfig(); } catch (e) { servers = []; }
+      if (!Array.isArray(servers) || !servers.length) return;
+      var code = typeof roomCode === "string" ? roomCode : "";
+      if (!/^[A-Z0-9]{6}$/.test(code)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      var base = typeof roomUrl === "function" ? roomUrl() : (d.siteUrl || location.origin + location.pathname) + "?sala=" + code;
+      var invite = new URL(base, location.href);
+      invite.hash = "es-turn=" + encodeBase64URL(JSON.stringify(servers));
+      if (typeof copyTxt === "function") {
+        copyTxt(invite.toString(), button);
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(invite.toString()).catch(function () {});
+      }
+    }, true);
   }
 
   function wireKeys(d) {

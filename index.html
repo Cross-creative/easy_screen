@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <main>
@@ -621,6 +621,34 @@ try {
       <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> <span data-i18n="keyShow">Abrir a janela do Easy Screen</span></li>
     </ul>
   </section>
+
+  <section class="setgroup" id="setGrpTurn" hidden>
+    <h3 data-i18n="turnTitle">Servidor TURN local</h3>
+    <div class="setrow col turn-settings">
+      <span class="settext">
+        <span class="setname" data-i18n="turnName">Usar este computador como servidor de retransmissão</span>
+        <span class="hint" data-i18n="turnHint">Pode ajudar quando a conexão direta entre participantes falhar. O servidor só funciona enquanto o Easy Screen Desktop estiver aberto.</span>
+      </span>
+      <div class="turn-statusline">
+        <span id="turnStatus" data-i18n="turnStatusStopped">Desativado</span>
+        <span class="turn-dot" id="turnStatusDot"></span>
+      </div>
+      <label class="turn-field">
+        <span class="setname" data-i18n="turnPublicIP">IPv4 público (opcional)</span>
+        <input type="text" id="turnPublicIPInput" maxlength="15" inputmode="decimal" autocomplete="off" spellcheck="false">
+        <span class="hint" data-i18n="turnPublicIPHint">Deixe vazio para usar na rede local.</span>
+      </label>
+      <div class="turn-actions">
+        <button type="button" class="primary" id="turnStartBtn" data-i18n="turnStart">Iniciar servidor</button>
+        <button type="button" id="turnStopBtn" data-i18n="turnStop" hidden>Parar servidor</button>
+      </div>
+      <div class="turn-details" id="turnDetails" hidden>
+        <span data-i18n="turnAddress">Endereço TURN</span>
+        <code id="turnAddressValue"></code>
+      </div>
+      <p class="hint" id="turnMessage" role="status"></p>
+    </div>
+  </section>
 </div>
   </aside>
   <footer class="foot">
@@ -631,9 +659,9 @@ try {
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
-<script src="app-bridge.js?v=27"></script>
-<script src="i18n.js?v=19"></script>
-<script src="core.js?v=32"></script>
+<script src="app-bridge.js?v=28"></script>
+<script src="i18n.js?v=20"></script>
+<script src="core.js?v=33"></script>
 <script src="state.js?v=3"></script>
 <script src="room.js?v=7"></script>
 <script src="chat.js?v=5"></script>
@@ -642,7 +670,7 @@ try {
 <script src="watch.js?v=1"></script>
 <script src="capture.js?v=2"></script>
 <script src="host.js?v=6"></script>
-<script src="viewer.js?v=25"></script>
+<script src="viewer.js?v=26"></script>
 <script src="conn.js?v=2"></script>
 <script src="wake.js?v=1"></script>
 <script src="youtube.js?v=7"></script>
