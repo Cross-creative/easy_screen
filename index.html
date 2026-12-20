@@ -44,7 +44,7 @@ the copyright holder, subject to applicable law.
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.klipy.com https://i.ytimg.com; media-src blob: mediastream:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://firestore.googleapis.com https://api.klipy.com https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.klipy.com https://i.ytimg.com; media-src blob: mediastream:; connect-src 'self' https://api.github.com https://0.peerjs.com wss://0.peerjs.com https://firestore.googleapis.com https://api.klipy.com https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tela Fácil</title>
@@ -55,7 +55,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 <main>
@@ -65,9 +65,13 @@ try {
 </div>
   <div class="toprow">
     <h1 data-i18n="heading">Tela Fácil</h1>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="langPt" type="button" lang="pt" aria-label="Português">PT</button>
-      <button id="langEn" type="button" lang="en" aria-label="English">EN</button>
+    <div class="dock">
+      <a class="dockbtn" id="ghLink" href="https://github.com/Cross-creative/easy_screen" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974c0 4.406 2.857 8.145 6.821 9.465c.499.09.679-.217.679-.481c0-.237-.008-.865-.011-1.696c-2.775.602-3.361-1.338-3.361-1.338c-.452-1.152-1.107-1.459-1.107-1.459c-.905-.619.069-.605.069-.605c1.002.07 1.527 1.028 1.527 1.028c.89 1.524 2.336 1.084 2.902.829c.091-.645.351-1.085.635-1.334c-2.214-.251-4.542-1.107-4.542-4.93c0-1.087.389-1.979 1.024-2.675c-.101-.253-.446-1.268.099-2.64c0 0 .837-.269 2.742 1.021a9.582 9.582 0 0 1 2.496-.336a9.554 9.554 0 0 1 2.496.336c1.906-1.291 2.742-1.021 2.742-1.021c.545 1.372.203 2.387.099 2.64c.64.696 1.024 1.587 1.024 2.675c0 3.833-2.33 4.675-4.552 4.922c.355.308.675.916.675 1.846c0 1.334-.012 2.41-.012 2.737c0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974C22 6.465 17.535 2 12.026 2z" fill="currentColor"/></svg></a>
+      <a class="dockbtn" id="winLink" href="https://github.com/Cross-creative/easy_screen/releases" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.557l7.357-1.002l.004 7.097l-7.354.042L3 5.557zm7.354 6.913l.006 7.103l-7.354-1.011v-6.14l7.348.048zm.892-8.046L21.001 3v8.562l-9.755.077V4.424zm9.758 8.113l-.003 8.523l-9.755-1.378l-.014-7.161l9.772.016z" fill="currentColor"/></svg></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="langPt" type="button" lang="pt" aria-label="Português">PT</button>
+        <button id="langEn" type="button" lang="en" aria-label="English">EN</button>
+      </div>
     </div>
   </div>
   <p class="sub" data-i18n="sub">Transmissão direta entre navegadores, sem cadastro.</p>
@@ -132,7 +136,7 @@ try {
       <span class="badge livetimer idle" id="liveTimer" hidden>00:00</span>
       <button id="openOptions" data-i18n="options">Opções</button>
       <button class="chatBtn"><span data-i18n="chat">Chat</span> <span class="unread" hidden>0</span></button>
-      <button id="closeRoom" class="ibtn stop slowtip" data-tipkey="closeRoom"><svg viewBox="0 0 2048 2048" aria-hidden="true"><path fill="currentColor" d="m2011 960l-446 445l-90-90l291-291H768V896h998l-291-291l90-90zm-859 320h128v640H0V0h1280v640h-128V128H128v1664h1024z"/></svg></button>
+      <button id="closeRoom" class="ibtn stop slowtip" data-tipkey="closeRoom"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none"><defs><mask id="SVGiqf3ndfa"><path fill="#fff" d="M0 0h26v26H0z"/><g fill="#000" fill-rule="evenodd" clip-rule="evenodd"><path d="M18.347 10.116a.5.5 0 0 1 .704.064l2.083 2.5a.5.5 0 0 1-.768.64l-2.084-2.5a.5.5 0 0 1 .064-.704"/><path d="M18.347 15.884a.5.5 0 0 1-.065-.704l2.084-2.5a.5.5 0 1 1 .768.64l-2.083 2.5a.5.5 0 0 1-.704.064"/><path d="M20.5 13a.5.5 0 0 1-.5.5h-7.5a.5.5 0 0 1 0-1H20a.5.5 0 0 1 .5.5m-14-7a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1H7a.5.5 0 0 1-.5-.5m0 14a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1H7a.5.5 0 0 1-.5-.5"/><path d="M16 5.5a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m0 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 1 .5-.5m-9-10a.5.5 0 0 1 .5.5v14a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5"/></g></mask></defs><circle cx="13" cy="13" r="13" fill="currentColor" mask="url(#SVGiqf3ndfa)"/></g></svg></button>
     </div>
     <div class="stage" id="hostStage">
       <div class="tiles" id="hostGrid"></div>
@@ -140,7 +144,7 @@ try {
     </div>
     <div class="bar">
       <span class="hostname" id="hostSelfName"></span>
-      <button class="ibtn" id="scrHostBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 10 3-3 3 3"/><path d="M12 13V7"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></button>
+      <button class="ibtn" id="scrHostBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M14 21h2m-2 0a1.5 1.5 0 0 1-1.5-1.5V17H12m2 4h-4m0 0H8m2 0a1.5 1.5 0 0 0 1.5-1.5V17h.5m0 0v4m4-18H8c-2.828 0-4.243 0-5.121.879C2 4.757 2 6.172 2 9v2c0 2.828 0 4.243.879 5.121C3.757 17 5.172 17 8 17h8c2.828 0 4.243 0 5.121-.879C22 15.243 22 13.828 22 11V9c0-2.828 0-4.243-.879-5.121C20.243 3 18.828 3 16 3"/><path d="M13.5 12S16 10.159 16 9.5S13.5 7 13.5 7m2 2.5h-3c-1.405 0-2.107 0-2.611.337a2 2 0 0 0-.552.552C9 10.893 9 11.596 9 13"/></g></svg></button>
       <button class="ibtn" id="camHostBarBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
       <button class="ibtn" id="ytBtnHost" data-tipkey="tipYt"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M10.5 9.908v4.184a.41.41 0 0 0 .412.408a.42.42 0 0 0 .228-.068l3.175-2.074a.405.405 0 0 0 .003-.678l-3.175-2.11a.415.415 0 0 0-.573.11a.404.404 0 0 0-.07.228"/><path d="M2 12c0-3.3 0-4.95 1.464-5.975C4.93 5 7.286 5 12 5c4.714 0 7.071 0 8.535 1.025C22 7.05 22 8.7 22 12s0 4.95-1.465 5.975C19.072 19 16.714 19 12 19s-7.071 0-8.536-1.025C2 16.95 2 15.3 2 12"/></g></svg></button>
       <button class="ibtn" id="pipHost" data-tipkey="tipPip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg></button>
@@ -227,7 +231,7 @@ try {
     </div>
     <div class="bar">
       <span class="hostname" id="hostName" hidden></span>
-      <button class="ibtn" id="scrViewBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 10 3-3 3 3"/><path d="M12 13V7"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></button>
+      <button class="ibtn" id="scrViewBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M14 21h2m-2 0a1.5 1.5 0 0 1-1.5-1.5V17H12m2 4h-4m0 0H8m2 0a1.5 1.5 0 0 0 1.5-1.5V17h.5m0 0v4m4-18H8c-2.828 0-4.243 0-5.121.879C2 4.757 2 6.172 2 9v2c0 2.828 0 4.243.879 5.121C3.757 17 5.172 17 8 17h8c2.828 0 4.243 0 5.121-.879C22 15.243 22 13.828 22 11V9c0-2.828 0-4.243-.879-5.121C20.243 3 18.828 3 16 3"/><path d="M13.5 12S16 10.159 16 9.5S13.5 7 13.5 7m2 2.5h-3c-1.405 0-2.107 0-2.611.337a2 2 0 0 0-.552.552C9 10.893 9 11.596 9 13"/></g></svg></button>
       <button class="ibtn" id="camViewBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
       <button class="ibtn" id="ytBtnView" data-tipkey="tipYt"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M10.5 9.908v4.184a.41.41 0 0 0 .412.408a.42.42 0 0 0 .228-.068l3.175-2.074a.405.405 0 0 0 .003-.678l-3.175-2.11a.415.415 0 0 0-.573.11a.404.404 0 0 0-.07.228"/><path d="M2 12c0-3.3 0-4.95 1.464-5.975C4.93 5 7.286 5 12 5c4.714 0 7.071 0 8.535 1.025C22 7.05 22 8.7 22 12s0 4.95-1.465 5.975C19.072 19 16.714 19 12 19s-7.071 0-8.536-1.025C2 16.95 2 15.3 2 12"/></g></svg></button>
       <button class="ibtn" id="pipView" data-tipkey="tipPip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg></button>
@@ -627,21 +631,22 @@ try {
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
-<script src="app-bridge.js?v=26"></script>
-<script src="i18n.js?v=18"></script>
-<script src="core.js?v=31"></script>
+<script src="app-bridge.js?v=27"></script>
+<script src="i18n.js?v=19"></script>
+<script src="core.js?v=32"></script>
 <script src="state.js?v=3"></script>
 <script src="room.js?v=7"></script>
 <script src="chat.js?v=5"></script>
-<script src="ui.js?v=4"></script>
+<script src="ui.js?v=5"></script>
 <script src="hist.js?v=1"></script>
 <script src="watch.js?v=1"></script>
 <script src="capture.js?v=2"></script>
 <script src="host.js?v=6"></script>
-<script src="viewer.js?v=24"></script>
+<script src="viewer.js?v=25"></script>
 <script src="conn.js?v=2"></script>
 <script src="wake.js?v=1"></script>
 <script src="youtube.js?v=7"></script>
+<script src="dock.js?v=1"></script>
 <script src="events.js?v=9"></script>
 <script src="punish.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>

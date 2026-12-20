@@ -59,6 +59,7 @@ function fillQuality() {
 function applyLang() {
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   document.title = t("title");
+  if (typeof dockLabels === "function") dockLabels();
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const vars = el.dataset.vars ? JSON.parse(el.dataset.vars) : null;
     el.textContent = t(el.dataset.i18n, vars);
