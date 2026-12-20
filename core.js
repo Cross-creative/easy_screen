@@ -43,7 +43,7 @@ const DOWN_WAIT = 8000;
 const UP_WAIT = 60000;
 const CFG_KEY = "settings";
 const UPD_MS = 5 * 60 * 1000;
-const VER = "2026-12-19-15";
+const VER = "2026-12-19-16";
 let updReady = false;
 let updHide = false;
 let updLast = 0;
@@ -219,6 +219,48 @@ function applyTheme() {
     root.style.setProperty("--accent", cfg.accent);
     root.style.setProperty("--accent-text", inkFor(cfg.accent));
   }
+}
+
+function themeMode() {
+  const t = document.documentElement.dataset.theme;
+  if (t === "light" || t === "dark") return t;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function themeModeNext() {
+  if (cfg.theme === "custom") return lum(cfg.colors.bg) > 0.5 ? "light" : "dark";
+  if (cfg.theme === "light" || cfg.theme === "dark") return cfg.theme;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function themeFxOk() {
+  if (typeof document.startViewTransition !== "function") return false;
+  if (document.documentElement.dataset.anim === "off") return false;
+  return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+function applyThemeFx(origin) {
+  if (!themeFxOk() || themeMode() === themeModeNext()) {
+    applyTheme();
+    return;
+  }
+  const r = origin && origin.getBoundingClientRect ? origin.getBoundingClientRect() : null;
+  const x = r && r.width ? r.left + r.width / 2 : window.innerWidth / 2;
+  const y = r && r.height ? r.top + r.height / 2 : window.innerHeight / 2;
+  const rad = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  let tr;
+  try {
+    tr = document.startViewTransition(() => applyTheme());
+  } catch (e) {
+    applyTheme();
+    return;
+  }
+  tr.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"] },
+      { duration: 650, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
+    );
+  }).catch(() => {});
 }
 
 function syncNotif() {

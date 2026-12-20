@@ -609,7 +609,7 @@ $("updateDismiss").addEventListener("click", () => {
 $("setTheme").addEventListener("change", (e) => {
   cfg.theme = e.target.value;
   saveCfg();
-  applyTheme();
+  applyThemeFx(e.target);
   drawCfg();
 });
 $("setAutoReduce").addEventListener("change", (e) => {
@@ -832,7 +832,7 @@ $("themeImport").addEventListener("click", () => {
     cfg.colors = fixColors(obj);
     cfg.theme = "custom";
     saveCfg();
-    applyTheme();
+    applyThemeFx($("themeImport"));
     drawCfg();
     thMsg("themeImported");
   } catch (e) {
@@ -845,7 +845,7 @@ $("themeReset").addEventListener("click", () => {
   cfg.accent = "";
   cfg.colors = { ...TH_DEF };
   saveCfg();
-  applyTheme();
+  applyThemeFx($("themeReset"));
   drawCfg();
   thMsg("themeResetDone");
 });
