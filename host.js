@@ -441,7 +441,7 @@ function hostCount() {
   const n = viewers.size;
   setT($("count"), "viewersMany", { n: n });
   if (!stream && !camStream) {
-    setSt($("hostStatus"), "hostPausedStatus");
+    setSt($("hostStatus"), "");
   } else if (n) {
     setSt($("hostStatus"), "hostUpload", false, { m: (upKbps() / 1000).toFixed(1) });
   } else {
