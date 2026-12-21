@@ -13,8 +13,12 @@ function copyFb(text, done) {
 
 function copyTxt(text, el) {
   const done = () => {
-    el.textContent = t("copied");
-    setTimeout(() => { el.textContent = t(el.dataset.i18n); }, 1500);
+    el.textContent = "✓ " + t("copied");
+    el.classList.add("copied-ok");
+    setTimeout(() => {
+      el.textContent = t(el.dataset.i18n);
+      el.classList.remove("copied-ok");
+    }, 1500);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => copyFb(text, done));

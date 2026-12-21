@@ -154,7 +154,7 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".apop")) closeAudioPops();
 });
 $("visHintClose").addEventListener("click", () => {
-  $("visHint").hidden = true;
+  anHide($("visHint"));
 });
 $("copyCode").addEventListener("click", (e) => copyTxt(roomCode, e.currentTarget));
 function roomUrl() {

@@ -106,9 +106,11 @@ function refreshOv() {
 function toggleBig(el) {
   if (!gridEl) return;
   const was = el.classList.contains("big");
+  const from = el.getBoundingClientRect();
   gridEl.querySelectorAll(".tile.big").forEach((x) => x.classList.remove("big"));
   if (!was) el.classList.add("big");
   relayout();
+  anGrow(el, from);
 }
 
 function newTile(owner, local) {
@@ -248,7 +250,7 @@ function delSrc(owner, cam) {
     t.video.srcObject = null;
   }
   if (!t.cam && !t.screen) {
-    t.el.remove();
+    anRemove(t.el);
     tiles.delete(owner);
   } else {
     fixTile(t);
