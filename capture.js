@@ -212,6 +212,7 @@ function askVis() {
     if (visRes) visRes(null);
     visRes = res;
     document.querySelector('input[name="vis"][value="public"]').checked = true;
+    $("visPass").value = "";
     $("visBackdrop").hidden = false;
     $("visDialog").hidden = false;
     $("visConfirm").focus();

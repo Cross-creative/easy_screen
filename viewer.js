@@ -306,12 +306,13 @@ function openNickDialog(retryAsk) {
 function closeNickDialog() {
   $("nickDialog").hidden = true;
   $("nickBackdrop").hidden = true;
+  closePassDialog();
 }
 
 function armNoVideo(p) {
   clearTimeout(vTimer);
   vTimer = setTimeout(() => {
-    if (peer !== p || !$("nickDialog").hidden) return;
+    if (peer !== p || !$("nickDialog").hidden || !$("passDialog").hidden) return;
     if (!tiles.size && $("viewOverlay").dataset.i18n === "connecting") {
       viewerEnded("noVideo");
     }
@@ -456,6 +457,20 @@ function connectToRoom(code) {
       conn.on("data", (d) => {
         if (peer !== p || vConn !== conn || !d || typeof d !== "object") return;
         if (ytViewerMsg(d) || punViewerMsg(d)) return;
+        if (Number.isInteger(d.react)) {
+          showReact(d.react, d.nick);
+          return;
+        }
+        if (d.askPass === true) {
+          viewerAskPass(d.retry === true);
+          return;
+        }
+        if (d.passLocked === true || d.passTimeout === true) {
+          vPass = "";
+          leaveRoom();
+          setSt($("homeStatus"), d.passLocked ? "passLocked" : "passTimeout", true);
+          return;
+        }
         if (typeof d.hostNick === "string") {
           setT($("hostName"), "hostLabel", { name: cleanNick(d.hostNick) });
           $("hostName").hidden = false;
@@ -496,6 +511,7 @@ function connectToRoom(code) {
         if (d.succState && typeof d.succState === "object") {
           succState = {
             priv: d.succState.priv === true,
+            pass: cleanPass(d.succState.pass),
             multi: d.succState.multi === true,
             gifs: d.succState.gifs !== false,
             allowed: strArr(d.succState.allowed),

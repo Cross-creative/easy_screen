@@ -1,4 +1,5 @@
 function syncVisUI() {
+  $("roomPass").value = roomPass;
   setT($("roomType"), isPriv ? "roomPrivateBadge" : "roomPublicBadge");
 }
 
@@ -26,6 +27,7 @@ async function hostStart(share, withCam) {
   autoMsgSt = null;
   const vis = await askVis();
   if (!vis) return;
+  const pass = cleanPass($("visPass").value);
   let s = null;
   if (share) {
     s = await grabScr(quality, $("audio").checked);
@@ -45,6 +47,7 @@ async function hostStart(share, withCam) {
   stopRes(true);
   if (hosting) closeRoom();
   isPriv = vis === "private";
+  roomPass = pass;
   isMulti = !share;
   gifsOn = true;
   $("gifsToggle").checked = true;
@@ -156,6 +159,7 @@ function closeRoom() {
   nickHist.clear();
   grants.clear();
   camGrants.clear();
+  clearPass();
   approvals.forEach((a) => {
     clearTimeout(a.timer);
     if (a.conn.open) a.conn.send({ closed: true });
@@ -538,6 +542,7 @@ function saveHS(closing) {
       code: roomCode,
       gen: hGen,
       priv: isPriv,
+      pass: roomPass,
       multi: isMulti,
       gifs: gifsOn,
       nick: myNick,
@@ -564,6 +569,7 @@ function syncSucc() {
   });
   const st = {
     priv: isPriv,
+    pass: roomPass,
     multi: isMulti,
     gifs: gifsOn,
     allowed: [...allowed],
@@ -729,6 +735,11 @@ function admitNow(conn, ctx) {
   hostCount();
 }
 
+function enterRoom(conn, ctx) {
+  if (!ctx.nick || nickUsed(ctx.nick)) return askNick(conn, ctx, 0);
+  admit(conn, ctx);
+}
+
 function peerHost(attempt, fixed, gen) {
   roomCode = fixed || rndCode();
   hGen = gen || 0;
@@ -779,10 +790,11 @@ if (pun && pun.ban) return bounce(conn, { banned: punInfo(pun) });
     }
     if (viewers.size >= MAX_VIEW) return bounce(conn, { full: true });
     const ctx = { vid, tab, ip, nick, deadline: 0, pun };
-    if (!nick || nickUsed(nick)) return askNick(conn, ctx, 0);
-    admit(conn, ctx);
+    if (needPass(ctx)) return askPass(conn, ctx);
+    enterRoom(conn, ctx);
   });
   conn.on("data", (d) => {
+    if (onPass(conn, d)) return;
     const p = pending.get(conn.peer);
     if (p) {
       if (!d || typeof d !== "object" || typeof d.nick !== "string") return;
@@ -795,6 +807,7 @@ if (pun && pun.ban) return bounce(conn, { banned: punInfo(pun) });
     const v = viewers.get(conn.peer);
     if (!v || !d || typeof d !== "object") return;
     if (ytHostMsg(conn.peer, v, d)) return;
+    if ("react" in d) return hostReact(v, d.react);
     if (d.reqShare === true) return onShareRequest(v);
     if (d.shareStart === true) return onShareStart(conn.peer, v);
     if (d.shareStop === true) return onShareStop(conn.peer, v);
@@ -817,12 +830,14 @@ if (pun && pun.ban) return bounce(conn, { banned: punInfo(pun) });
     if (text) broadcastChat(v.nick, text);
   });
   conn.on("close", () => {
+    dropPass(conn.peer);
     dropPend(conn.peer);
     dropApproval(conn.peer);
     dropQueued(conn.peer);
     dropView(conn.peer);
   });
   conn.on("error", () => {
+    dropPass(conn.peer);
     dropPend(conn.peer);
     dropApproval(conn.peer);
     dropQueued(conn.peer);
@@ -860,6 +875,7 @@ function takeHost(code, priv, allowedList, grantList, noteKey, gen, extra, camGr
   grace = Date.now() + GRACE;
   isPriv = priv;
   if (extra) isMulti = extra.multi === true;
+  if (extra) roomPass = cleanPass(extra.pass);
   if (extra) gifsOn = extra.gifs !== false;
   $("gifsToggle").checked = gifsOn;
   tkMode = noteKey === "nowHost";
@@ -955,6 +971,7 @@ function resumeNow() {
   const g = Number(sess.gen);
   isMulti = sess.multi === true;
   gifsOn = sess.gifs !== false;
+  roomPass = cleanPass(sess.pass);
   takeHost(sess.code, sess.priv === true, strArr(sess.allowed), strArr(sess.grants), "resumedHost", g >= 0 && g < GENS ? g : 0, null, strArr(sess.camGrants));
 }
 

@@ -398,6 +398,8 @@ function banLeft(key) {
 function fixChatIn() {
   $("chatInput").disabled = chatMute;
   $("chatSend").disabled = chatMute;
+  $("reactViewBtn").disabled = chatMute;
+  if (chatMute) $("reactPopView").hidden = true;
   $("chatInput").placeholder = t(chatMute ? "chatMutedPh" : "chatPlaceholder");
 }
 
