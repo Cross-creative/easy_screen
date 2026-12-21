@@ -172,6 +172,30 @@ label.check { display: inline-flex; align-items: center; gap: 8px; cursor: point
   font-size: 0.9rem;
   font-weight: 600;
 }
+.badge.vis { position: relative; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; line-height: inherit; box-shadow: none; }
+.badge.vis svg { width: 18px; height: 18px; flex: none; }
+.badge.vis:hover, .badge.vis:focus-visible { color: var(--text); z-index: 16; }
+.badge.vis[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0.15s;
+  pointer-events: none;
+  z-index: 16;
+}
+.badge.vis[data-tip]:hover::after { opacity: 1; visibility: visible; transition-delay: 0.5s; }
 .eyewrap { position: relative; display: inline-block; }
 .badge.eye { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
 .badge.eye::after {

@@ -83,7 +83,7 @@ $("qrCopy").addEventListener("click", async (e) => {
   setTimeout(() => { btn.textContent = t("qrCopy"); }, 1500);
 });
 
-$("liveVis").addEventListener("change", (e) => setRoomPriv(e.target.value === "private"));
+$("visBtn").addEventListener("click", () => setRoomPriv(!isPriv));
 
 const params = new URLSearchParams(location.search);
 const roomParam = params.get("sala");

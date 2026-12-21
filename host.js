@@ -1,6 +1,5 @@
 function syncVisUI() {
   setT($("roomType"), isPriv ? "roomPrivateBadge" : "roomPublicBadge");
-  $("liveVis").value = isPriv ? "private" : "public";
 }
 
 function setRoomPriv(p) {
