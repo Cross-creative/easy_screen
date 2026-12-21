@@ -207,23 +207,3 @@ function needIp() {
   });
 }
 
-function askVis() {
-  return new Promise((res) => {
-    if (visRes) visRes(null);
-    visRes = res;
-    document.querySelector('input[name="vis"][value="public"]').checked = true;
-    $("visPass").value = "";
-    $("visBackdrop").hidden = false;
-    $("visDialog").hidden = false;
-    $("visConfirm").focus();
-  });
-}
-
-function closeVis(val) {
-  $("visDialog").hidden = true;
-  $("visBackdrop").hidden = true;
-  const r = visRes;
-  visRes = null;
-  if (r) r(val);
-}
-

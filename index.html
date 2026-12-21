@@ -70,7 +70,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
 <main>
@@ -153,6 +153,10 @@ try {
       <button class="chatBtn"><span data-i18n="chat">Chat</span> <span class="unread" hidden>0</span></button>
       <button id="closeRoom" class="ibtn stop slowtip" data-tipkey="closeRoom"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none"><defs><mask id="SVGiqf3ndfa"><path fill="#fff" d="M0 0h26v26H0z"/><g fill="#000" fill-rule="evenodd" clip-rule="evenodd"><path d="M18.347 10.116a.5.5 0 0 1 .704.064l2.083 2.5a.5.5 0 0 1-.768.64l-2.084-2.5a.5.5 0 0 1 .064-.704"/><path d="M18.347 15.884a.5.5 0 0 1-.065-.704l2.084-2.5a.5.5 0 1 1 .768.64l-2.083 2.5a.5.5 0 0 1-.704.064"/><path d="M20.5 13a.5.5 0 0 1-.5.5h-7.5a.5.5 0 0 1 0-1H20a.5.5 0 0 1 .5.5m-14-7a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1H7a.5.5 0 0 1-.5-.5m0 14a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1H7a.5.5 0 0 1-.5-.5"/><path d="M16 5.5a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m0 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 1 .5-.5m-9-10a.5.5 0 0 1 .5.5v14a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5"/></g></mask></defs><circle cx="13" cy="13" r="13" fill="currentColor" mask="url(#SVGiqf3ndfa)"/></g></svg></button>
     </div>
+    <div class="vishint" id="visHint" role="status" hidden>
+      <span data-i18n="visHint">A sala começa pública. Para torná-la privada, use o botão Pública/Privada. A senha fica em Opções.</span>
+      <button type="button" id="visHintClose">✕</button>
+    </div>
     <div class="stage" id="hostStage">
       <div class="tiles" id="hostGrid"></div>
       <div class="overlay" id="hostOverlay" data-i18n="nobodySharing">Ninguém está compartilhando.</div>
@@ -164,8 +168,6 @@ try {
       <button class="ibtn" id="ytBtnHost" data-tipkey="tipYt"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M10.5 9.908v4.184a.41.41 0 0 0 .412.408a.42.42 0 0 0 .228-.068l3.175-2.074a.405.405 0 0 0 .003-.678l-3.175-2.11a.415.415 0 0 0-.573.11a.404.404 0 0 0-.07.228"/><path d="M2 12c0-3.3 0-4.95 1.464-5.975C4.93 5 7.286 5 12 5c4.714 0 7.071 0 8.535 1.025C22 7.05 22 8.7 22 12s0 4.95-1.465 5.975C19.072 19 16.714 19 12 19s-7.071 0-8.536-1.025C2 16.95 2 15.3 2 12"/></g></svg></button>
       <button class="ibtn" id="pipHost" data-tipkey="tipPip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg></button>
       <button class="ibtn" id="hostFs" data-tipkey="tipFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
-      <button class="ibtn" id="reactHostBtn" data-tipkey="tipReact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2s4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></button>
-      <div class="apop reactpop" id="reactPopHost" hidden></div>
       <button class="ibtn edge" id="audioBtnHost" data-tipkey="tipAudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><g class="wave"><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></g><g class="mslash"><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></g></svg></button>
       <div class="apop" id="audioPopHost" hidden>
         <button id="hostMute" data-i18n="muteAudio" disabled>Desativar áudio</button>
@@ -250,8 +252,6 @@ try {
       <button class="ibtn" id="ytBtnView" data-tipkey="tipYt"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M10.5 9.908v4.184a.41.41 0 0 0 .412.408a.42.42 0 0 0 .228-.068l3.175-2.074a.405.405 0 0 0 .003-.678l-3.175-2.11a.415.415 0 0 0-.573.11a.404.404 0 0 0-.07.228"/><path d="M2 12c0-3.3 0-4.95 1.464-5.975C4.93 5 7.286 5 12 5c4.714 0 7.071 0 8.535 1.025C22 7.05 22 8.7 22 12s0 4.95-1.465 5.975C19.072 19 16.714 19 12 19s-7.071 0-8.536-1.025C2 16.95 2 15.3 2 12"/></g></svg></button>
       <button class="ibtn" id="pipView" data-tipkey="tipPip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg></button>
       <button class="ibtn" id="viewFs" data-tipkey="tipFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
-      <button class="ibtn" id="reactViewBtn" data-tipkey="tipReact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2s4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></button>
-      <div class="apop reactpop" id="reactPopView" hidden></div>
       <button class="ibtn edge" id="audioBtnView" data-tipkey="tipAudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><g class="wave"><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></g><g class="mslash"><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></g></svg></button>
       <div class="apop" id="audioPopView" hidden>
         <label class="field"><span data-i18n="volume">Volume</span>
@@ -511,20 +511,6 @@ try {
     </div>
   </div>
 
-  <div class="backdrop" id="visBackdrop" hidden></div>
-  <div class="dialog" id="visDialog" role="dialog" aria-modal="true" aria-labelledby="visTitle" hidden>
-    <h2 id="visTitle" data-i18n="visTitle">Tipo de sala</h2>
-    <label class="check"><input type="radio" name="vis" value="public" checked> <span data-i18n="visPublic">Pública: qualquer pessoa com o link ou código entra</span></label>
-    <label class="check"><input type="radio" name="vis" value="private"> <span data-i18n="visPrivate">Privada: você aceita ou recusa cada pessoa</span></label>
-    <label class="field"><span data-i18n="passOptional">Senha (opcional)</span>
-      <input type="password" id="visPass" maxlength="32" autocomplete="new-password">
-    </label>
-    <div class="row">
-      <button id="visConfirm" class="primary" data-i18n="createRoomBtn">Criar sala</button>
-      <button id="visCancel" data-i18n="cancel">Cancelar</button>
-    </div>
-  </div>
-
   <div class="backdrop" id="pipBackdrop" hidden></div>
   <div class="dialog" id="pipDialog" role="dialog" aria-modal="true" aria-labelledby="pipTitle" hidden>
     <h2 id="pipTitle" data-i18n="pipPick">Escolha a tela para o Modo Retrato</h2>
@@ -691,24 +677,23 @@ try {
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
 <script src="app-bridge.js?v=31"></script>
-<script src="i18n.js?v=23"></script>
-<script src="core.js?v=38"></script>
-<script src="state.js?v=3"></script>
-<script src="room.js?v=8"></script>
+<script src="i18n.js?v=24"></script>
+<script src="core.js?v=39"></script>
+<script src="state.js?v=4"></script>
+<script src="room.js?v=9"></script>
 <script src="chat.js?v=5"></script>
-<script src="ui.js?v=6"></script>
+<script src="ui.js?v=7"></script>
 <script src="hist.js?v=1"></script>
 <script src="watch.js?v=1"></script>
-<script src="capture.js?v=3"></script>
-<script src="host.js?v=9"></script>
-<script src="viewer.js?v=30"></script>
+<script src="capture.js?v=4"></script>
+<script src="host.js?v=10"></script>
+<script src="viewer.js?v=31"></script>
 <script src="conn.js?v=2"></script>
 <script src="wake.js?v=1"></script>
 <script src="youtube.js?v=7"></script>
 <script src="dock.js?v=1"></script>
-<script src="events.js?v=9"></script>
+<script src="events.js?v=10"></script>
 <script src="pass.js?v=1"></script>
-<script src="react.js?v=1"></script>
 <script src="punish.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
 <script src="boot.js?v=6"></script>

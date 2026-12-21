@@ -81,7 +81,6 @@ const approvals = new Map();
 const allowed = new Set();
 const audPrefs = new Map();
 let audSig = "";
-let visRes = null;
 let infoRes = null;
 let ipMem = false;
 const ADM_GAP = 5000;

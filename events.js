@@ -16,7 +16,6 @@ document.addEventListener("keydown", (e) => {
   closeAudioPops();
   closePipDialog();
   closeWatch();
-  if (visRes) closeVis(null);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Tab") return;
@@ -154,6 +153,9 @@ $("audioBtnView").addEventListener("click", (e) => {
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".apop")) closeAudioPops();
 });
+$("visHintClose").addEventListener("click", () => {
+  $("visHint").hidden = true;
+});
 $("copyCode").addEventListener("click", (e) => copyTxt(roomCode, e.currentTarget));
 function roomUrl() {
   const dd = window.easyScreenDesktop;
@@ -166,12 +168,6 @@ $("codeInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter") joinRoom($("codeInput").value);
 });
 $("leave").addEventListener("click", leaveRoom);
-$("visConfirm").addEventListener("click", () => {
-  const sel = document.querySelector('input[name="vis"]:checked');
-  closeVis(sel ? sel.value : "public");
-});
-$("visCancel").addEventListener("click", () => closeVis(null));
-$("visBackdrop").addEventListener("click", () => closeVis(null));
 $("nick").addEventListener("input", () => saveNick(cleanNick($("nick").value)));
 $("nick").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && $("codeInput").value.trim().length === 6) joinRoom($("codeInput").value);

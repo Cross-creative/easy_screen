@@ -102,8 +102,6 @@ function setLang(l) {
 function closeAudioPops() {
   $("audioPopHost").hidden = true;
   $("audioPopView").hidden = true;
-  $("reactPopHost").hidden = true;
-  $("reactPopView").hidden = true;
 }
 
 function toggleAudioPop(id) {

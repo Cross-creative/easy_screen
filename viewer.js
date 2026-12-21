@@ -457,10 +457,6 @@ function connectToRoom(code) {
       conn.on("data", (d) => {
         if (peer !== p || vConn !== conn || !d || typeof d !== "object") return;
         if (ytViewerMsg(d) || punViewerMsg(d)) return;
-        if (Number.isInteger(d.react)) {
-          showReact(d.react, d.nick);
-          return;
-        }
         if (d.askPass === true) {
           viewerAskPass(d.retry === true);
           return;

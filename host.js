@@ -25,9 +25,6 @@ async function hostStart(share, withCam) {
   lastAuto = 0;
   lastLim = 0;
   autoMsgSt = null;
-  const vis = await askVis();
-  if (!vis) return;
-  const pass = cleanPass($("visPass").value);
   let s = null;
   if (share) {
     s = await grabScr(quality, $("audio").checked);
@@ -46,8 +43,8 @@ async function hostStart(share, withCam) {
   }
   stopRes(true);
   if (hosting) closeRoom();
-  isPriv = vis === "private";
-  roomPass = pass;
+  isPriv = false;
+  roomPass = "";
   isMulti = !share;
   gifsOn = true;
   $("gifsToggle").checked = true;
@@ -56,6 +53,7 @@ async function hostStart(share, withCam) {
   hosting = true;
   gridEl = $("hostGrid");
   show(hostView);
+  $("visHint").hidden = false;
   $("people").hidden = false;
   $("liveQuality").value = qKey;
   $("viewQuality").value = qKey;
@@ -175,6 +173,7 @@ function closeRoom() {
   succSig = "";
   clearHS();
   $("hostNote").hidden = true;
+  $("visHint").hidden = true;
   $("joinRequests").innerHTML = "";
   clearChat();
   monStop();
@@ -807,7 +806,6 @@ if (pun && pun.ban) return bounce(conn, { banned: punInfo(pun) });
     const v = viewers.get(conn.peer);
     if (!v || !d || typeof d !== "object") return;
     if (ytHostMsg(conn.peer, v, d)) return;
-    if ("react" in d) return hostReact(v, d.react);
     if (d.reqShare === true) return onShareRequest(v);
     if (d.shareStart === true) return onShareStart(conn.peer, v);
     if (d.shareStop === true) return onShareStop(conn.peer, v);
@@ -911,6 +909,7 @@ function takeHost(code, priv, allowedList, grantList, noteKey, gen, extra, camGr
   gridEl = $("hostGrid");
   wipeTiles();
   show(hostView);
+  $("visHint").hidden = true;
   if (extra) {
     extra.chat.forEach((m) => addChat(m, true));
     unreadN = 0;
