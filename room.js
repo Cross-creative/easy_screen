@@ -390,12 +390,16 @@ function banLeft(key) {
 function fixChatIn() {
   $("chatInput").disabled = chatMute;
   $("chatSend").disabled = chatMute;
+  updateMediaBtn();
   $("chatInput").placeholder = t(chatMute ? "chatMutedPh" : "chatPlaceholder");
 }
 
 function rmMsg(id) {
   const row = $("chatList").querySelector('[data-id="' + id + '"]');
-  if (row) row.remove();
+  if (!row) return;
+  const box = row.querySelector(".mediawrap");
+  if (box) mediaForget(box.dataset.mid);
+  row.remove();
 }
 
 function dropMsg(id) {

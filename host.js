@@ -51,6 +51,7 @@ async function hostStart(share, withCam) {
   roomPass = "";
   isMulti = !share;
   gifsOn = true;
+  mediaOn = true;
   $("gifsToggle").checked = true;
   syncVisUI();
   setT($("hostSelfName"), "hostLabel", { name: myNick });
@@ -174,6 +175,7 @@ function closeRoom() {
   isPriv = false;
   isMulti = false;
   gifsOn = true;
+  mediaOn = true;
   succSig = "";
   clearHS();
   $("hostNote").hidden = true;
@@ -534,6 +536,8 @@ function histArr(a) {
       const o = { id: m.id, nick: cleanNick(m.nick), text: m.text.slice(0, MSG_MAX) };
       const g = validGif(m.gif);
       if (g) o.gif = g;
+      const md = validMedia(m.media);
+      if (md) o.media = md;
       return o;
     });
 }
@@ -548,6 +552,7 @@ function saveHS(closing) {
       pass: roomPass,
       multi: isMulti,
       gifs: gifsOn,
+      media: mediaOn,
       nick: myNick,
       q: qKey,
       fps: fpsValue,
@@ -575,6 +580,7 @@ function syncSucc() {
     pass: roomPass,
     multi: isMulti,
     gifs: gifsOn,
+    media: mediaOn,
     allowed: [...allowed],
     grants: [...grants],
     camGrants: [...camGrants],
@@ -722,6 +728,7 @@ function admitNow(conn, ctx) {
     canCam: v.canCam,
     multi: isMulti,
     gifs: gifsOn,
+    media: mediaOn,
     away: away ? Math.max(0, away.deadline - Date.now()) : null
   });
   ytSendTo(conn);
@@ -810,6 +817,7 @@ if (pun && pun.ban) return bounce(conn, { banned: punInfo(pun) });
     const v = viewers.get(conn.peer);
     if (!v || !d || typeof d !== "object") return;
     if (ytHostMsg(conn.peer, v, d)) return;
+    if (mediaHostMsg(conn.peer, v, d)) return;
     if (d.reqShare === true) return onShareRequest(v);
     if (d.shareStart === true) return onShareStart(conn.peer, v);
     if (d.shareStop === true) return onShareStop(conn.peer, v);
@@ -880,6 +888,8 @@ function takeHost(code, priv, allowedList, grantList, noteKey, gen, extra, camGr
   if (extra) roomPass = cleanPass(extra.pass);
   if (extra) gifsOn = extra.gifs !== false;
   $("gifsToggle").checked = gifsOn;
+  if (extra) mediaOn = extra.media !== false;
+  $("mediaToggle").checked = mediaOn;
   tkMode = noteKey === "nowHost";
   allowed.clear();
   allowedList.forEach((x) => allowed.add(x));
@@ -974,6 +984,7 @@ function resumeNow() {
   const g = Number(sess.gen);
   isMulti = sess.multi === true;
   gifsOn = sess.gifs !== false;
+  mediaOn = sess.media !== false;
   roomPass = cleanPass(sess.pass);
   takeHost(sess.code, sess.priv === true, strArr(sess.allowed), strArr(sess.grants), "resumedHost", g >= 0 && g < GENS ? g : 0, null, strArr(sess.camGrants));
 }

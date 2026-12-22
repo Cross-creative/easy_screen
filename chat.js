@@ -31,6 +31,7 @@ function openChat() {
   closeViewPanel();
   closeCfg();
   updateGifBtn();
+  updateMediaBtn();
   $("chatPanel").classList.add("open");
   $("chatPanel").setAttribute("aria-hidden", "false");
   unreadN = 0;
@@ -55,6 +56,7 @@ function toggleChat() {
 function clearChat() {
   closeChat();
   closeGifBox();
+  mediaClear();
   roomWho = [];
   $("chatList").innerHTML = "";
   $("people").hidden = true;
@@ -88,6 +90,10 @@ function addChat(m, mod) {
   const gifUrl = validGif(m.gif);
   if (gifUrl) {
     row.appendChild(gifNode(gifUrl));
+  }
+  const media = validMedia(m.media);
+  if (media) {
+    row.appendChild(mediaNode(media));
   }
   list.appendChild(row);
   while (list.children.length > 200) list.removeChild(list.firstChild);
@@ -166,9 +172,10 @@ function gifSync(wrap) {
   }
 }
 
-function broadcastChat(nick, text, gif) {
+function broadcastChat(nick, text, gif, media) {
   const m = { id: ++msgSeq, nick: nick, text: text };
   if (gif) m.gif = gif;
+  if (media) m.media = media;
   chatBuf.push(m);
   if (chatBuf.length > 50) chatBuf.shift();
   addChat(m, true);

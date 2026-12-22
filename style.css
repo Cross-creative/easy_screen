@@ -1721,3 +1721,11 @@ html[data-anim="off"] .ytcard.yt-exiting {
   html:not([data-anim="off"]) .iccog .cog { transform-origin: 18px 6px; transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
   html:not([data-anim="off"]) .screenbtn:hover .cog { transform: rotate(180deg); }
 }
+
+.mediawrap { display: block; margin-top: 4px; }
+.mediamsg { display: block; max-width: 100%; max-height: 220px; border-radius: 8px; }
+img.mediamsg { cursor: zoom-in; }
+.mediawrap.big img.mediamsg { max-height: none; cursor: zoom-out; }
+.medianote { margin: 0 14px; }
+#chatInput { min-width: 0; }
+.medianote:empty { display: none; }

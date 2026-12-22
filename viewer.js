@@ -459,7 +459,7 @@ function connectToRoom(code) {
     const wireConn = (conn, g) => {
       conn.on("data", (d) => {
         if (peer !== p || vConn !== conn || !d || typeof d !== "object") return;
-        if (ytViewerMsg(d) || punViewerMsg(d)) return;
+        if (ytViewerMsg(d) || punViewerMsg(d) || mediaViewerMsg(d)) return;
         if (d.askPass === true) {
           viewerAskPass(d.retry === true);
           return;
@@ -513,6 +513,7 @@ function connectToRoom(code) {
             pass: cleanPass(d.succState.pass),
             multi: d.succState.multi === true,
             gifs: d.succState.gifs !== false,
+            media: d.succState.media !== false,
             allowed: strArr(d.succState.allowed),
             grants: strArr(d.succState.grants),
             camGrants: strArr(d.succState.camGrants),
