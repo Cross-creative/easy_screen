@@ -1,21 +1,29 @@
 {
-  "version": "2026-12-20-5",
+  "version": "2026-12-22-5",
   "files": [
+    {
+      "path": "anim.css",
+      "sha256": "dce964b9c043bbc64cfdd859a1e8cd10c50da6499c5397d2ba3f10f7b9cf5769"
+    },
+    {
+      "path": "anim.js",
+      "sha256": "85fecb5520191e81b3ab5b0cc7ba8689934d3c186787b6f4e43269e9fa27c814"
+    },
     {
       "path": "app-bridge.js",
       "sha256": "28f91042e0a0e3315857bfb052e4b1413c8f306afad53696f6e114d97937a9a3"
     },
     {
       "path": "boot.js",
-      "sha256": "207b9659b69d907d236ffe4c7fb5fb05d915e4d22da178e7482467cdf195bd59"
+      "sha256": "4dacd26d7d32d42ba267b108c68b7a20686056433fa2423f07e03d00508806a4"
     },
     {
       "path": "capture.js",
-      "sha256": "ac9d8d212e0a9d0da5ea46afc1133ff374c38c46cb23e89fec0fb274206ec04c"
+      "sha256": "48ec6e23a14be04fdced59f34023ebf82415412c10a379c3b241be89d5a66b0b"
     },
     {
       "path": "chat.js",
-      "sha256": "4235d92740a7408c960823117853c6842f729cb9a5e667b7e577a6c6777df2fc"
+      "sha256": "98856e28e488f77dd695d2f5ed5b17bae8d40e617a1481fcbe9606972e29092d"
     },
     {
       "path": "conn.js",
@@ -23,7 +31,7 @@
     },
     {
       "path": "core.js",
-      "sha256": "3ecf37ed1bfa4d818759440fdb458b8cb930ecdac15939869c2c8f1ee7ca0e83"
+      "sha256": "7aa350f53ea233aeec884b2741593fb2ca1ab3cce4c1059d8143ce12c184c8bd"
     },
     {
       "path": "dock.js",
@@ -31,7 +39,7 @@
     },
     {
       "path": "events.js",
-      "sha256": "ffc0d130f5d21d471b997ba6a7611b3db85cd403cb3ae4471a0d95a26984e753"
+      "sha256": "2feeb21d8ff20eed45e01d51bf06f27396ec87c22718c82a8f4da26283dce3f8"
     },
     {
       "path": "hist.js",
@@ -39,11 +47,11 @@
     },
     {
       "path": "host.js",
-      "sha256": "a50eacb9c7a9a83d9e4545d5ffed962c96e24ffc1ae581b0155b143e9a1366f8"
+      "sha256": "748032c48b25b6b8282b6e35d480c62539a14f55e8246ca29c6e79c91c0d918f"
     },
     {
       "path": "i18n.js",
-      "sha256": "1e0b22f14442f5a6870048f524e0bca442f19fc40260e60365096863d4c492d7"
+      "sha256": "6154d128b9b29fa6e4d6831afab5caf23cf942cfb19ee50da781b9472b12b5a8"
     },
     {
       "path": "icone.png",
@@ -51,7 +59,15 @@
     },
     {
       "path": "index.html",
-      "sha256": "faa48adde5832b71a28f699464aa4bbbadb996abe5acc1aaf20681bf9dd44f25"
+      "sha256": "59dca61d19961db098d06e7fda0079d0bd57d6d0fad26a2e4590811a862ceb94"
+    },
+    {
+      "path": "media.js",
+      "sha256": "39959cecd375a45c66b24df0adcf68f0912b2bae5784123060170a6dc99ec611"
+    },
+    {
+      "path": "pass.js",
+      "sha256": "1ecd6a73186c17a7bdb2f29b3983013fd2ce71bc6c964b9bf104bfc51ffc13f2"
     },
     {
       "path": "punish.js",
@@ -63,23 +79,27 @@
     },
     {
       "path": "room.js",
-      "sha256": "f29102619998e62395153a2dce5360f7d22148a9d02c64c85366049dcad8f116"
+      "sha256": "24e7f6a58f10d8f3f610afee3affbf581b0c8994dcd0a4122dfc636ad0ae57c3"
+    },
+    {
+      "path": "screen.js",
+      "sha256": "7300b2082f16ad7c74b27de1343af12a5be9ec2dc17337aa898f644c36e462eb"
     },
     {
       "path": "state.js",
-      "sha256": "f38c21f15100b0a3f2ac83a2a061a3971f7590635a1849371cd9222dcba6fd58"
+      "sha256": "036ec81385cb7e5c4fe7a94dca1ea3067f4d311cfbcece98ae9fc9518f89753c"
     },
     {
       "path": "style.css",
-      "sha256": "14b4606b42c8ae48d9be2d1fecdb9121592bd84199eaa93cebaaf7356c0d8042"
+      "sha256": "72759f0fffc3a03737de5ae1e5267675d87b38a7f4cfbdcdd50e2319c67f0cf5"
     },
     {
       "path": "ui.js",
-      "sha256": "7b109a7d57684879c12edc234dd88cbae1472c68c51d2c600bdace5b9042caf3"
+      "sha256": "5e2d6f8d322d37618da4e59a8b39dc5f47c2f0bd57df707b36db1c5b191b13f3"
     },
     {
       "path": "viewer.js",
-      "sha256": "a205edff7e352d3e1731793425bd088cf5aa12409db152aa3fbc69f34b767b8b"
+      "sha256": "9139b1e6c94937cd983e9c38f2c0d93c7118ab0e60d3d89516b6bd2937c9a205"
     },
     {
       "path": "wake.js",
