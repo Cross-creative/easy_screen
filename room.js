@@ -345,18 +345,8 @@ function setRoster(list) {
   refreshOv();
 }
 
-function openViewPanel() {
-  closeChat();
-  closeCfg();
-  $("viewPanel").classList.add("open");
-  $("viewPanel").setAttribute("aria-hidden", "false");
-  $("viewBackdrop").hidden = false;
-}
-
 function closeViewPanel() {
-  $("viewPanel").classList.remove("open");
-  $("viewPanel").setAttribute("aria-hidden", "true");
-  $("viewBackdrop").hidden = true;
+  closeScreenPop();
 }
 
 function eqNick(a, b) {

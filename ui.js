@@ -250,6 +250,7 @@ function openOpts() {
 }
 
 function closeOpts() {
+  closeScreenPop();
   $("panel").classList.remove("open");
   $("panel").setAttribute("aria-hidden", "true");
   $("backdrop").hidden = true;

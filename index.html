@@ -70,7 +70,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="icon" type="image/png" href="icone.png">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 <link rel="stylesheet" href="anim.css?v=3">
 </head>
 <body>
@@ -159,9 +159,28 @@ try {
       <button type="button" id="visHintNever" data-i18n="visHintNever">Não mostrar novamente</button>
       <button type="button" id="visHintClose">✕</button>
     </div>
+    <div class="stagewrap">
     <div class="stage" id="hostStage">
       <div class="tiles" id="hostGrid"></div>
       <div class="overlay" id="hostOverlay" data-i18n="nobodySharing">Ninguém está compartilhando.</div>
+    </div>
+    <button type="button" class="ibtn edge screenbtn" id="screenBtnHost" data-tipkey="tipScreen" aria-expanded="false"><svg class="iccog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4"/><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><path d="M8 21h8"/><g class="cog"><path d="m14.305 7.53.923-.382"/><path d="m15.228 4.852-.923-.383"/><path d="m16.852 3.228-.383-.924"/><path d="m16.852 8.772-.383.923"/><path d="m19.148 3.228.383-.924"/><path d="m19.53 9.696-.382-.924"/><path d="m20.772 4.852.924-.383"/><path d="m20.772 7.148.924.383"/><circle cx="18" cy="6" r="3"/></g></svg></button>
+    <div class="screenpop" id="screenPopHost" hidden>
+      <div class="screenlist" id="screenListHost"></div>
+        <label class="field"><span data-i18n="resolution">Resolução</span>
+          <select id="liveQuality"></select>
+        </label>
+        <label class="field"><span data-i18n="fpsLabel">FPS</span>
+          <input type="number" id="liveFps" min="5" max="60" step="1" value="30" inputmode="numeric">
+        </label>
+        <button id="shareBtn" data-i18n="switchSurface">Trocar aba ou janela</button>
+        <div class="shareopts" id="camHostBox" hidden>
+          <hr>
+          <label class="field"><span data-i18n="camQuality">Qualidade da câmera</span>
+            <select id="liveCamQuality"></select>
+          </label>
+        </div>
+    </div>
     </div>
     <div class="bar">
       <span class="hostname" id="hostSelfName"></span>
@@ -195,19 +214,6 @@ try {
         <button id="closeOptions" data-i18n="close">Fechar</button>
       </div>
       <div class="panel-body">
-        <label class="field"><span data-i18n="resolution">Resolução</span>
-          <select id="liveQuality"></select>
-        </label>
-        <label class="field"><span data-i18n="fpsLabel">FPS</span>
-          <input type="number" id="liveFps" min="5" max="60" step="1" value="30" inputmode="numeric">
-        </label>
-        <button id="shareBtn" data-i18n="switchSurface">Trocar aba ou janela</button>
-        <div class="shareopts" id="camHostBox" hidden>
-          <hr>
-          <label class="field"><span data-i18n="camQuality">Qualidade da câmera</span>
-            <select id="liveCamQuality"></select>
-          </label>
-        </div>
         <label class="field"><span data-i18n="passOptional">Senha (opcional)</span>
           <input type="password" id="roomPass" maxlength="32" autocomplete="new-password">
         </label>
@@ -228,7 +234,6 @@ try {
 <div class="row back">
   <button id="leave" data-i18n="leave">Sair</button>
   <button class="chatBtn"><span data-i18n="chat">Chat</span> <span class="unread" hidden>0</span></button>
-  <button id="openViewOptions" data-i18n="options">Opções</button>
   <span class="backbadges">
     <span class="eyewrap" id="eyeView" hidden><span class="badge eye" id="viewCount" role="button" tabindex="0" aria-haspopup="true"></span><div class="eyepop" hidden></div></span>
     <span class="connwrap" id="connWrap">
@@ -243,9 +248,30 @@ try {
   <button id="blackReconnect" type="button" class="primary" data-i18n="blackReconnect">Reconectar</button>
   <button id="blackIgnore" type="button" data-i18n="blackIgnore">Ignorar</button>
 </div>
+    <div class="stagewrap">
     <div class="stage" id="viewStage">
       <div class="tiles" id="viewGrid"></div>
       <div class="overlay" id="viewOverlay" data-i18n="connecting" aria-live="polite">Conectando...</div>
+    </div>
+    <button type="button" class="ibtn edge screenbtn" id="screenBtnView" data-tipkey="tipScreen" aria-expanded="false"><svg class="iccog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4"/><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><path d="M8 21h8"/><g class="cog"><path d="m14.305 7.53.923-.382"/><path d="m15.228 4.852-.923-.383"/><path d="m16.852 3.228-.383-.924"/><path d="m16.852 8.772-.383.923"/><path d="m19.148 3.228.383-.924"/><path d="m19.53 9.696-.382-.924"/><path d="m20.772 4.852.924-.383"/><path d="m20.772 7.148.924.383"/><circle cx="18" cy="6" r="3"/></g></svg></button>
+    <div class="screenpop" id="screenPopView" hidden>
+      <div class="screenlist" id="screenListView"></div>
+    <div class="shareopts" id="viewShareOpts">
+      <label class="field"><span data-i18n="resolution">Resolução</span>
+        <select id="viewQuality"></select>
+      </label>
+      <label class="field"><span data-i18n="fpsLabel">FPS</span>
+        <input type="number" id="viewFps" min="5" max="60" step="1" value="30" inputmode="numeric">
+      </label>
+      <label class="check"><input type="checkbox" id="viewAudio" checked> <span data-i18n="shareAudio">Compartilhar áudio</span></label>
+      <button id="viewSwitch" data-i18n="switchSurface" hidden>Trocar aba ou janela</button>
+    </div>
+    <div class="shareopts" id="viewCamOpts" hidden>
+      <label class="field"><span data-i18n="camQuality">Qualidade da câmera</span>
+        <select id="viewCamQuality"></select>
+      </label>
+    </div>
+    </div>
     </div>
     <div class="bar">
       <span class="hostname" id="hostName" hidden></span>
@@ -267,30 +293,6 @@ try {
       </div>
     </div>
     <div class="statuswrap"><div class="status" id="viewStatus" aria-live="polite"></div><button class="xclose" id="viewStatusX" type="button" hidden>✕</button></div>
-    <div class="backdrop" id="viewBackdrop" hidden></div>
-<aside class="panel" id="viewPanel" aria-hidden="true">
-  <div class="panel-head">
-    <h2 data-i18n="options">Opções</h2>
-    <button id="closeViewOptions" data-i18n="close">Fechar</button>
-  </div>
-  <div class="panel-body">
-    <div class="shareopts" id="viewShareOpts">
-      <label class="field"><span data-i18n="resolution">Resolução</span>
-        <select id="viewQuality"></select>
-      </label>
-      <label class="field"><span data-i18n="fpsLabel">FPS</span>
-        <input type="number" id="viewFps" min="5" max="60" step="1" value="30" inputmode="numeric">
-      </label>
-      <label class="check"><input type="checkbox" id="viewAudio" checked> <span data-i18n="shareAudio">Compartilhar áudio</span></label>
-      <button id="viewSwitch" data-i18n="switchSurface" hidden>Trocar aba ou janela</button>
-    </div>
-    <div class="shareopts" id="viewCamOpts" hidden>
-      <label class="field"><span data-i18n="camQuality">Qualidade da câmera</span>
-        <select id="viewCamQuality"></select>
-      </label>
-    </div>
-  </div>
-</aside>
   </section>
 
   <aside class="panel" id="chatPanel" aria-hidden="true">
@@ -679,25 +681,26 @@ try {
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" crossorigin="anonymous"></script>
 <script src="app-bridge.js?v=31"></script>
-<script src="i18n.js?v=26"></script>
-<script src="core.js?v=45"></script>
+<script src="i18n.js?v=27"></script>
+<script src="core.js?v=46"></script>
 <script src="state.js?v=4"></script>
-<script src="room.js?v=10"></script>
+<script src="room.js?v=11"></script>
 <script src="chat.js?v=5"></script>
-<script src="ui.js?v=7"></script>
+<script src="ui.js?v=8"></script>
 <script src="hist.js?v=1"></script>
 <script src="watch.js?v=1"></script>
 <script src="capture.js?v=4"></script>
 <script src="host.js?v=11"></script>
-<script src="viewer.js?v=34"></script>
+<script src="viewer.js?v=35"></script>
 <script src="conn.js?v=2"></script>
 <script src="wake.js?v=1"></script>
 <script src="youtube.js?v=7"></script>
 <script src="dock.js?v=1"></script>
-<script src="events.js?v=12"></script>
+<script src="events.js?v=13"></script>
 <script src="pass.js?v=1"></script>
 <script src="punish.js?v=1"></script>
 <script src="qrcode.js?v=1"></script>
+<script src="screen.js?v=1"></script>
 <script src="anim.js?v=2"></script>
 <script src="boot.js?v=6"></script>
 </body>

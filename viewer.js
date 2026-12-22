@@ -78,7 +78,6 @@ function viewUp() {
 function viewShareUI() {
   $("viewShareOpts").hidden = !canCapture || !inMulti;
   $("viewCamOpts").hidden = !canCam || !inMulti;
-  $("openViewOptions").hidden = !inMulti || (!canCapture && !canCam);
   refreshBtns();
   $("viewSwitch").hidden = scrState !== "sharing";
   viewUp();

@@ -1,7 +1,4 @@
 document.querySelectorAll(".chatBtn").forEach((b) => b.addEventListener("click", toggleChat));
-$("openViewOptions").addEventListener("click", openViewPanel);
-$("closeViewOptions").addEventListener("click", closeViewPanel);
-$("viewBackdrop").addEventListener("click", closeViewPanel);
 setupEye("eyeHost");
 setupEye("eyeView");
 document.addEventListener("click", (e) => {
