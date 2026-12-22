@@ -136,8 +136,31 @@ function videoPlayer(url, mime) {
     else if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
     else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
   });
-  root.addEventListener("pointermove", wake);
-  root.addEventListener("pointerdown", wake);
+  let away = 0;
+  const show = () => {
+    clearTimeout(away);
+    root.classList.remove("away");
+  };
+  const hide = () => {
+    clearTimeout(away);
+    away = setTimeout(() => {
+      if (root.matches(":active")) return hide();
+      root.classList.add("away");
+    }, 500);
+  };
+  if (matchMedia("(hover: hover)").matches) root.classList.add("away");
+  root.addEventListener("pointerenter", show);
+  root.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse") hide();
+  });
+  root.addEventListener("pointermove", () => {
+    show();
+    wake();
+  });
+  root.addEventListener("pointerdown", () => {
+    show();
+    wake();
+  });
   root.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || (e.target !== root && (e.key === " " || e.key === "Enter"))) return;
     if (e.key === " " || e.key === "k") toggle();
@@ -148,6 +171,8 @@ function videoPlayer(url, mime) {
     else return;
     e.preventDefault();
     wake();
+    show();
+    if (!root.matches(":hover")) hide();
   });
   paint();
   sound();
