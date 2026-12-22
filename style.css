@@ -1754,3 +1754,7 @@ img.mediamsg { cursor: zoom-in; }
 .vplayer:fullscreen { display: flex; align-items: center; border-radius: 0; }
 .vplayer:fullscreen video { height: 100%; max-height: 100%; }
 @media (pointer: coarse) { .vplayer .vvol { display: none; } }
+.tile { touch-action: pan-x pan-y; }
+.tile.zoomed { touch-action: none; cursor: grab; }
+.tile.zoomed:active { cursor: grabbing; }
+.zoomchip { position: absolute; top: 8px; left: 8px; z-index: 3; min-height: 0; padding: 4px 10px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 0.8rem; }

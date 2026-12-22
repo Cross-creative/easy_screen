@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22-8",
+  "version": "2026-12-22-9",
   "files": [
     {
       "path": "anim.css",
@@ -31,7 +31,7 @@
     },
     {
       "path": "core.js",
-      "sha256": "91b2e823bd0c089677349da306cfcc140f84b6c65a08d5e6bd33cbd1bd4a4724"
+      "sha256": "dd270e0fa1d3df0b169662d694e37db563d263972bbf8650ded2f662df886f45"
     },
     {
       "path": "dock.js",
@@ -59,7 +59,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "93d0aba462c239cd7e37d393a0f2c738e2e4ed9508c0698e335d7ed5a4bee057"
+      "sha256": "c8568f0e337a81f4e284345cbaa4d54dc2fcc0088fafcb3bad7111fa55653537"
     },
     {
       "path": "media.js",
@@ -87,7 +87,7 @@
     },
     {
       "path": "screen.js",
-      "sha256": "7300b2082f16ad7c74b27de1343af12a5be9ec2dc17337aa898f644c36e462eb"
+      "sha256": "9c455bcf732a252a85a5f19f247b1cc5f61b52208fb56c9299a14dee1804398d"
     },
     {
       "path": "state.js",
@@ -95,7 +95,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "a64b63e8bc31d9d3efcbb0bf753bf7b15af6fd78210b99497b200b806fdfd38d"
+      "sha256": "903656826bb48f3d746524f5f23906f713634ee27f4adcfa64a824797bb04f70"
     },
     {
       "path": "ui.js",
@@ -116,6 +116,10 @@
     {
       "path": "youtube.js",
       "sha256": "aad918d6200ecba3cfcb55ff65fa466332250cf17a36c8df7b8f7548188d0b5b"
+    },
+    {
+      "path": "zoom.js",
+      "sha256": "7d588008e7289c2a1762da6303361a6e418e8b28d6ea82e759ad853af95e84dc"
     }
   ]
 }

@@ -3,28 +3,14 @@ const POPS = [
   { btn: "screenBtnView", pop: "screenPopView", list: "screenListView" }
 ];
 let screenTick = 0;
-const screenFrames = new WeakMap();
-
-function screenFps(video) {
-  if (!video.getVideoPlaybackQuality) return 0;
-  const now = performance.now();
-  const total = video.getVideoPlaybackQuality().totalVideoFrames;
-  const last = screenFrames.get(video);
-  if (last && now - last.at < 800) return last.fps;
-  const fps = last ? Math.round((total - last.total) * 1000 / (now - last.at)) : 0;
-  screenFrames.set(video, { at: now, total: total, fps: fps });
-  return fps;
-}
 
 function screenInfo(tile) {
   const track = tile.screen.getVideoTracks()[0];
   const set = track && track.getSettings ? track.getSettings() : {};
   const w = tile.local ? set.width : tile.video.videoWidth;
   const h = tile.local ? set.height : tile.video.videoHeight;
-  const fps = tile.local ? Math.round(set.frameRate || 0) : screenFps(tile.video);
   const parts = [];
   if (w && h) parts.push(w + "×" + h);
-  if (fps > 0) parts.push(fps + " FPS");
   parts.push(t(tile.screen.getAudioTracks().length ? "scrWithAudio" : "scrNoAudio"));
   return parts.join(" · ");
 }
