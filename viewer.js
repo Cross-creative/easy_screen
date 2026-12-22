@@ -549,7 +549,7 @@ function connectToRoom(code) {
         }
         if (Array.isArray(d.history)) {
           $("chatList").innerHTML = "";
-          d.history.forEach((m) => addChat(m));
+          d.history.forEach((m) => addChat(m, false, true));
           unreadN = 0;
           updateUnread();
           return;

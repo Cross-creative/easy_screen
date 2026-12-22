@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22-9",
+  "version": "2026-12-22-10",
   "files": [
     {
       "path": "anim.css",
@@ -23,7 +23,7 @@
     },
     {
       "path": "chat.js",
-      "sha256": "a4d90eba43f9d03f216eff7e742858d23f4a7aa144f9687adda51299b939d700"
+      "sha256": "e121ef831ae04b83a8ee59a6e0f71665eb288eb4276d837c4075a4dc32d63db7"
     },
     {
       "path": "conn.js",
@@ -31,7 +31,7 @@
     },
     {
       "path": "core.js",
-      "sha256": "dd270e0fa1d3df0b169662d694e37db563d263972bbf8650ded2f662df886f45"
+      "sha256": "f909a3fe42f982f1dc5ea3e0243c7f5e1b597397ebe081965394b0d6b079544d"
     },
     {
       "path": "dock.js",
@@ -47,11 +47,11 @@
     },
     {
       "path": "host.js",
-      "sha256": "748032c48b25b6b8282b6e35d480c62539a14f55e8246ca29c6e79c91c0d918f"
+      "sha256": "cc9635ac73dbd71b45e7ef2f279fdbb15adb04bb6fe4a4fdd7d227c3635ef2f3"
     },
     {
       "path": "i18n.js",
-      "sha256": "4800da4496f84f555a4d41304a99bf3f46a51d48dd0b0c912ad5d8802c633180"
+      "sha256": "b758e33b468d27af7788cebcac9f7d966cf92624291e782caecff316d9023410"
     },
     {
       "path": "icone.png",
@@ -59,11 +59,15 @@
     },
     {
       "path": "index.html",
-      "sha256": "c8568f0e337a81f4e284345cbaa4d54dc2fcc0088fafcb3bad7111fa55653537"
+      "sha256": "c22c1089114d31d1e04ae8db1eed02454538e5ca479a08853257abfc43518594"
     },
     {
       "path": "media.js",
       "sha256": "8f160c0f35aa749584f3483b5508aa2c41bce2b553084b93acee06586fc6d5ca"
+    },
+    {
+      "path": "mention.js",
+      "sha256": "2487c05b3772649874cc0f913ca54c310faea4e7ba25e811c533d344a61441b6"
     },
     {
       "path": "pass.js",
@@ -83,7 +87,7 @@
     },
     {
       "path": "room.js",
-      "sha256": "24e7f6a58f10d8f3f610afee3affbf581b0c8994dcd0a4122dfc636ad0ae57c3"
+      "sha256": "bbb78cf9438c967ace07e4c5cfff47a67fd484c09f88951de1c2cdb0cdcd0ea2"
     },
     {
       "path": "screen.js",
@@ -95,7 +99,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "903656826bb48f3d746524f5f23906f713634ee27f4adcfa64a824797bb04f70"
+      "sha256": "1fb65e8a90ce49f43ebb69db4d10611a452c7fc97e8b2b71191bb0fb344bccbe"
     },
     {
       "path": "ui.js",
@@ -103,7 +107,7 @@
     },
     {
       "path": "viewer.js",
-      "sha256": "9139b1e6c94937cd983e9c38f2c0d93c7118ab0e60d3d89516b6bd2937c9a205"
+      "sha256": "141f2c6ca89f923a468be6eb195315b76e6aa394b3fe495378b54a63410e7d6f"
     },
     {
       "path": "wake.js",

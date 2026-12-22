@@ -21,7 +21,8 @@ function requireNick() {
 
 function updateUnread() {
   document.querySelectorAll(".unread").forEach((el) => {
-    el.textContent = unreadN > 99 ? "99+" : String(unreadN);
+    if (!unreadN) pinged = false;
+    el.textContent = (pinged ? "@ " : "") + (unreadN > 99 ? "99+" : String(unreadN));
     el.hidden = unreadN === 0;
   });
 }
@@ -64,11 +65,13 @@ function clearChat() {
   $("people").innerHTML = "";
   chatMute = false;
   unreadN = 0;
+  replyClear();
+  atClose();
   fixChatIn();
   updateUnread();
 }
 
-function addChat(m, mod) {
+function addChat(m, mod, old) {
   if (!m || typeof m.nick !== "string" || typeof m.text !== "string") return;
   const list = $("chatList");
   const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
@@ -96,6 +99,7 @@ function addChat(m, mod) {
   if (media) {
     row.appendChild(mediaNode(media));
   }
+  replyDecorate(row, body, m, old);
   list.appendChild(row);
   while (list.children.length > 200) list.removeChild(list.firstChild);
   if (nearBottom) list.scrollTop = list.scrollHeight;
@@ -173,10 +177,11 @@ function gifSync(wrap) {
   }
 }
 
-function broadcastChat(nick, text, gif, media) {
+function broadcastChat(nick, text, gif, media, re) {
   const m = { id: ++msgSeq, nick: nick, text: text };
   if (gif) m.gif = gif;
   if (media) m.media = media;
+  if (re) m.re = re;
   chatBuf.push(m);
   if (chatBuf.length > 50) chatBuf.shift();
   addChat(m, true);
@@ -303,13 +308,15 @@ function sendChat() {
   const text = input.value.trim().slice(0, MSG_MAX);
   if (!text) return;
   if (hosting) {
-    broadcastChat(myNick, text);
+    broadcastChat(myNick, text, null, null, replyTo && quoteOf(replyTo.id));
   } else if (vConn && vConn.open) {
-    vConn.send({ msg: text });
+    vConn.send(replyTo ? { msg: text, re: replyTo.id } : { msg: text });
   } else {
     return;
   }
   input.value = "";
+  replyClear();
+  atClose();
 }
 
 function pipSupported() {

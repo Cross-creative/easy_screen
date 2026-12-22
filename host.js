@@ -538,6 +538,8 @@ function histArr(a) {
       if (g) o.gif = g;
       const md = validMedia(m.media);
       if (md) o.media = md;
+      const q = validQuote(m.re);
+      if (q) o.re = q;
       return o;
     });
 }
@@ -837,7 +839,7 @@ if (pun && pun.ban) return bounce(conn, { banned: punInfo(pun) });
     if (now - v.lastMsg < 700) return;
     v.lastMsg = now;
     const text = d.msg.trim().slice(0, MSG_MAX);
-    if (text) broadcastChat(v.nick, text);
+    if (text) broadcastChat(v.nick, text, null, null, quoteOf(d.re));
   });
   conn.on("close", () => {
     dropPass(conn.peer);
@@ -925,7 +927,7 @@ function takeHost(code, priv, allowedList, grantList, noteKey, gen, extra, camGr
   show(hostView);
   $("visHint").hidden = true;
   if (extra) {
-    extra.chat.forEach((m) => addChat(m, true));
+    extra.chat.forEach((m) => addChat(m, true, true));
     unreadN = 0;
     updateUnread();
   }

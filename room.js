@@ -395,6 +395,7 @@ function fixChatIn() {
 }
 
 function rmMsg(id) {
+  quoteGone(id);
   const row = $("chatList").querySelector('[data-id="' + id + '"]');
   if (!row) return;
   const box = row.querySelector(".mediawrap");
