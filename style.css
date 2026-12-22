@@ -1729,3 +1729,4 @@ img.mediamsg { cursor: zoom-in; }
 .medianote { margin: 0 14px; }
 #chatInput { min-width: 0; }
 .medianote:empty { display: none; }
+.reportmediahint { font-size: 0.7rem; margin-top: -4px; }

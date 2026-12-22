@@ -1,6 +1,6 @@
-const MEDIA_IMG_MAX = 5 * 1024 * 1024;
-const MEDIA_VID_MAX = 15 * 1024 * 1024;
-const MEDIA_STORE_MAX = 60 * 1024 * 1024;
+const MEDIA_MAX = 85 * 1024 * 1024;
+const MEDIA_AUTO_MAX = 5 * 1024 * 1024;
+const MEDIA_STORE_MAX = 3 * MEDIA_MAX;
 const MEDIA_CHUNK = 12000;
 const MEDIA_BUF = 256 * 1024;
 const MEDIA_WAIT = 4000;
@@ -12,13 +12,9 @@ let mediaOut = null;
 let mediaBusy = false;
 let mediaKey = 0;
 
-function mediaMax(mime) {
-  return mime.startsWith("video/") ? MEDIA_VID_MAX : MEDIA_IMG_MAX;
-}
-
 function validMedia(m) {
   if (!m || typeof m.mid !== "string" || !/^[a-z0-9]{8,24}$/.test(m.mid)) return null;
-  if (!MEDIA_TYPES.includes(m.mime) || !Number.isInteger(m.size) || m.size < 1 || m.size > mediaMax(m.mime)) return null;
+  if (!MEDIA_TYPES.includes(m.mime) || !Number.isInteger(m.size) || m.size < 1 || m.size > MEDIA_MAX) return null;
   return { mid: m.mid, mime: m.mime, size: m.size };
 }
 
@@ -52,7 +48,12 @@ function updateMediaBtn() {
   $("mediaBtn").disabled = mediaBusy || (!hosting && chatMute);
 }
 
-async function mediaPush(conn, key, blob) {
+function mediaProgress(p) {
+  setT($("mediaNote"), "mediaSending", { p: p });
+  $("mediaNote").hidden = false;
+}
+
+async function mediaPush(conn, key, blob, onProgress) {
   const buf = await blob.arrayBuffer();
   const n = Math.ceil(buf.byteLength / MEDIA_CHUNK);
   for (let i = 0; i < n; i++) {
@@ -61,6 +62,7 @@ async function mediaPush(conn, key, blob) {
     }
     if (!conn.open) return false;
     conn.send({ mChunk: { key: key, i: i, b: buf.slice(i * MEDIA_CHUNK, (i + 1) * MEDIA_CHUNK) } });
+    if (onProgress) onProgress(Math.floor(((i + 1) / n) * 100));
   }
   return true;
 }
@@ -115,7 +117,8 @@ async function sendMedia(file) {
   if (!file.type.startsWith("image/") && !MEDIA_TYPES.includes(file.type)) return mediaNote("mediaType", true);
   mediaBusy = true;
   updateMediaBtn();
-  mediaNote("mediaSending");
+  if (file.size > MEDIA_MAX) return mediaDone("mediaBig");
+  mediaProgress(0);
   let blob;
   try {
     blob = await mediaShrink(file);
@@ -123,7 +126,7 @@ async function sendMedia(file) {
     return mediaDone("mediaType");
   }
   if (!MEDIA_TYPES.includes(blob.type)) return mediaDone("mediaType");
-  if (blob.size > mediaMax(blob.type)) return mediaDone("mediaBig");
+  if (blob.size > MEDIA_MAX) return mediaDone("mediaBig");
   if (hosting) {
     broadcastChat(myNick, "", null, mediaPost(myNick, blob));
     return mediaDone();
@@ -133,7 +136,10 @@ async function sendMedia(file) {
   const up = "u" + ++mediaKey;
   mediaOut = { up: up, blob: blob };
   conn.send({ mUp: { up: up, mime: blob.type, size: blob.size } });
-  if (!(await mediaPush(conn, up, blob))) mediaDone("mediaFail");
+  const sent = await mediaPush(conn, up, blob, (p) => {
+    if (mediaOut && mediaOut.up === up) mediaProgress(p);
+  });
+  if (!sent && mediaOut && mediaOut.up === up) mediaDone("mediaFail");
 }
 
 function mediaHostMsg(peerId, v, d) {
@@ -142,7 +148,7 @@ function mediaHostMsg(peerId, v, d) {
     const now = Date.now();
     const ok = mediaOn && !v.muted && !v.up && now - (v.lastMedia || 0) >= MEDIA_WAIT &&
       typeof u.up === "string" && MEDIA_TYPES.includes(u.mime) &&
-      Number.isInteger(u.size) && u.size > 0 && u.size <= mediaMax(u.mime);
+      Number.isInteger(u.size) && u.size > 0 && u.size <= MEDIA_MAX;
     if (!ok) {
       if (v.conn.open) v.conn.send({ mFail: String(u.up).slice(0, 12) });
       return true;
@@ -301,7 +307,7 @@ function mediaNode(m) {
     load();
   });
   box.appendChild(btn);
-  if (mediaStore.has(m.mid) || (!video && !hosting)) setTimeout(load, 0);
+  if (mediaStore.has(m.mid) || (!video && !hosting && m.size <= MEDIA_AUTO_MAX)) setTimeout(load, 0);
   return box;
 }
 
@@ -322,6 +328,7 @@ function mediaClear() {
 }
 
 const REPORT_MEDIA_N = 6;
+const REPORT_MEDIA_ITEMS = 18;
 const REPORT_MEDIA_B64 = 850000;
 
 function reportMediaList() {
@@ -339,8 +346,8 @@ function reportMediaList() {
   return out.slice(-REPORT_MEDIA_N);
 }
 
-function mediaJpeg(src, w, h) {
-  const k = Math.min(1, 640 / Math.max(w, h));
+function mediaJpeg(src, w, h, max) {
+  const k = Math.min(1, max / Math.max(w, h));
   const cv = document.createElement("canvas");
   cv.width = Math.max(1, Math.round(w * k));
   cv.height = Math.max(1, Math.round(h * k));
@@ -359,10 +366,10 @@ function mediaWait(el, name) {
   });
 }
 
-async function mediaFrames(blob) {
+async function mediaFrames(blob, count) {
   if (!blob.type.startsWith("video/")) {
     const bmp = await createImageBitmap(blob);
-    return [mediaJpeg(bmp, bmp.width, bmp.height)];
+    return [mediaJpeg(bmp, bmp.width, bmp.height, 640)];
   }
   const url = URL.createObjectURL(blob);
   const v = document.createElement("video");
@@ -374,13 +381,14 @@ async function mediaFrames(blob) {
     await ready;
     const dur = Number.isFinite(v.duration) ? v.duration : 0;
     const out = [];
-    for (const at of dur ? [0.1, 0.5, 0.9] : [0]) {
+    const times = dur ? Array.from({ length: count }, (_, i) => (i + 0.5) / count) : [0];
+    for (const at of times) {
       if (at) {
         const seeked = mediaWait(v, "seeked");
         v.currentTime = dur * at;
         await seeked;
       }
-      out.push(mediaJpeg(v, v.videoWidth, v.videoHeight));
+      out.push(mediaJpeg(v, v.videoWidth, v.videoHeight, 480));
     }
     return out;
   } finally {
@@ -394,18 +402,23 @@ async function reportMediaBuild(list) {
   const names = [];
   let size = 0;
   for (const x of list.slice().reverse()) {
-    let frames;
-    try {
-      frames = await mediaFrames(x.blob);
-    } catch (e) {
-      continue;
-    }
-    const n = frames.reduce((s, f) => s + f.length, 0);
-    if (size + n > REPORT_MEDIA_B64) break;
-    size += n;
     const video = x.blob.type.startsWith("video/");
-    frames.forEach((f) => items.push(f));
-    frames.forEach(() => names.push(x.who + (video ? " (video)" : "")));
+    for (const count of video ? [12, 6, 3] : [1]) {
+      let frames;
+      try {
+        frames = await mediaFrames(x.blob, count);
+      } catch (e) {
+        break;
+      }
+      const n = frames.reduce((s, f) => s + f.length, 0);
+      if (size + n > REPORT_MEDIA_B64 || items.length + frames.length > REPORT_MEDIA_ITEMS) continue;
+      size += n;
+      frames.forEach((f) => {
+        items.push(f);
+        names.push(x.who + (video ? " (video)" : ""));
+      });
+      break;
+    }
   }
   return items.length ? { items: items, names: names } : null;
 }
