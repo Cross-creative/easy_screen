@@ -14,7 +14,6 @@
   html:not([data-anim="off"]) #home .card { animation: an-rise 0.4s ease backwards; }
   html:not([data-anim="off"]) #home .card:nth-child(2) { animation-delay: 0.09s; }
   html:not([data-anim="off"]) #home .card:nth-child(3) { animation-delay: 0.18s; }
-  html:not([data-anim="off"]) button.copied-ok { animation: an-bump 0.35s ease; }
 }
 @keyframes an-fade { from { opacity: 0; } }
 @keyframes an-pop { from { opacity: 0; scale: 0.92; } }
@@ -22,4 +21,3 @@
 @keyframes an-rise { from { opacity: 0; translate: 0 12px; } }
 @keyframes an-side { from { opacity: 0; translate: 40px 0; } }
 @keyframes an-shrink { to { opacity: 0; scale: 0.9; } }
-@keyframes an-bump { 50% { scale: 1.12; } }

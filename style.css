@@ -1702,4 +1702,4 @@ html[data-anim="off"] .ytcard.yt-exiting {
 #visHintNever { text-decoration: underline; white-space: nowrap; }
 .vishint button { flex: none; padding: 0 6px; border: 0; background: none; box-shadow: none; color: inherit; font-size: 0.8rem; }
 .copybtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.copybtn svg { width: 16px; height: 18px; flex: none; }
+.copybtn svg { width: 16px; height: 18px; flex: none; overflow: visible; }

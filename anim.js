@@ -39,6 +39,14 @@ function anGrow(el, from) {
   ], 300);
 }
 
+function anCopy(btn) {
+  const svg = btn.querySelector("svg");
+  if (!svg) return;
+  anPlay(svg, [{ scale: 1, rotate: "0deg" }, { scale: 0.75, rotate: "-12deg" }, { scale: 1.3, rotate: "8deg" }, { scale: 1, rotate: "0deg" }], 500);
+  anPlay(svg.querySelector("rect"), [{ translate: "0 0" }, { translate: "0 -4px" }, { translate: "0 1px" }, { translate: "0 0" }], 500);
+  anPlay(svg.querySelector("path"), [{ strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDasharray: "1 1", strokeDashoffset: 0 }], 500);
+}
+
 function anWatch(el, fn) {
   new MutationObserver(fn).observe(el, { childList: true, characterData: true, subtree: true });
 }

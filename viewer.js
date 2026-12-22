@@ -14,11 +14,10 @@ function copyFb(text, done) {
 function copyTxt(text, el) {
   const label = el.querySelector("span") || el;
   const done = () => {
-    label.textContent = "✓ " + t("copied");
-    el.classList.add("copied-ok");
+    label.textContent = t("copied");
+    anCopy(el);
     setTimeout(() => {
       label.textContent = t(label.dataset.i18n);
-      el.classList.remove("copied-ok");
     }, 1500);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
