@@ -43,6 +43,7 @@ function openChat() {
 function closeChat() {
   $("chatPanel").classList.remove("open");
   $("chatPanel").setAttribute("aria-hidden", "true");
+  $("chatList").querySelectorAll("video").forEach((v) => v.pause());
 }
 
 function toggleChat() {

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22-6",
+  "version": "2026-12-22-7",
   "files": [
     {
       "path": "anim.css",
@@ -23,7 +23,7 @@
     },
     {
       "path": "chat.js",
-      "sha256": "98856e28e488f77dd695d2f5ed5b17bae8d40e617a1481fcbe9606972e29092d"
+      "sha256": "a4d90eba43f9d03f216eff7e742858d23f4a7aa144f9687adda51299b939d700"
     },
     {
       "path": "conn.js",
@@ -31,7 +31,7 @@
     },
     {
       "path": "core.js",
-      "sha256": "76b6d2bbb724c04c14e64566274843da967f361556b60103b435fa9f0e5f9463"
+      "sha256": "bdba431c36ae30d903b4df08f28f4c048d996add0031da5c0c7bd778fdc32ad9"
     },
     {
       "path": "dock.js",
@@ -59,7 +59,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "a07713905a9b334f502c2489da9f6bb3ded1c280c881917b647372c031cca973"
+      "sha256": "fc68f98f41d68caab61d145aa940d94396a8ae62d3bb5fc066ebb85c88b1efb5"
     },
     {
       "path": "media.js",
