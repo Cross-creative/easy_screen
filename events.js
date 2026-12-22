@@ -156,6 +156,10 @@ document.addEventListener("click", (e) => {
 $("visHintClose").addEventListener("click", () => {
   anHide($("visHint"));
 });
+$("visHintNever").addEventListener("click", () => {
+  try { localStorage.setItem("visHintOff", "1"); } catch (e) {}
+  anHide($("visHint"));
+});
 $("copyCode").addEventListener("click", (e) => copyTxt(roomCode, e.currentTarget));
 function roomUrl() {
   const dd = window.easyScreenDesktop;

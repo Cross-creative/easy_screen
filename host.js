@@ -1,3 +1,7 @@
+function hintOff() {
+  try { return localStorage.getItem("visHintOff") === "1"; } catch (e) { return false; }
+}
+
 function syncVisUI() {
   $("roomPass").value = roomPass;
   setT($("roomType"), isPriv ? "roomPrivateBadge" : "roomPublicBadge");
@@ -53,7 +57,7 @@ async function hostStart(share, withCam) {
   hosting = true;
   gridEl = $("hostGrid");
   show(hostView);
-  $("visHint").hidden = false;
+  $("visHint").hidden = hintOff();
   $("people").hidden = false;
   $("liveQuality").value = qKey;
   $("viewQuality").value = qKey;
