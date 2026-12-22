@@ -250,18 +250,14 @@ function mediaShow(box, m, blob) {
     mediaUrls.set(m.mid, url);
   }
   const video = m.mime.startsWith("video/");
-  const el = document.createElement(video ? "video" : "img");
-  el.className = "mediamsg";
-  el.src = url;
-  if (video) {
-    el.controls = true;
-    el.playsInline = true;
-    el.preload = "metadata";
-  } else {
+  const el = video ? videoPlayer(url, m.mime) : document.createElement("img");
+  if (!video) {
+    el.className = "mediamsg";
+    el.src = url;
     el.alt = "";
     el.addEventListener("click", () => box.classList.toggle("big"));
   }
-  el.addEventListener(video ? "loadedmetadata" : "load", () => {
+  (video ? el.firstChild : el).addEventListener(video ? "loadedmetadata" : "load", () => {
     const list = $("chatList");
     if (list.scrollHeight - list.scrollTop - list.clientHeight < el.offsetHeight + 80) list.scrollTop = list.scrollHeight;
   });
