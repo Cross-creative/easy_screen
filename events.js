@@ -437,19 +437,34 @@ async function sendReport() {
         att = null;
       }
     }
+    const chatMedia = $("reportMedia").checked && !$("reportMedia").disabled ? reportMediaList() : [];
+    let shots = null;
+    if (chatMedia.length) {
+      try {
+        shots = await reportMediaBuild(chatMedia);
+      } catch (e) {
+        shots = null;
+      }
+    }
     const r = await post("reports?" + keyQ, f);
     if (!r.ok) throw new Error("http " + r.status);
     let mediaOk = true;
-    if (histKey) {
+    if (histKey || chatMedia.length) {
       mediaOk = false;
       try {
         const doc = await r.json();
         const id = String(doc.name || "").split("/").pop();
-        if (att && /^[A-Za-z0-9]{10,40}$/.test(id)) {
-          const body = { kind: att.kind, info: att.info };
-          body[att.kind] = att.data;
-          const m = await post("reportMedia?documentId=" + encodeURIComponent(id) + "&" + keyQ, body);
-          mediaOk = m.ok;
+        if (/^[A-Za-z0-9]{10,40}$/.test(id)) {
+          const q = "?documentId=" + encodeURIComponent(id) + "&" + keyQ;
+          let histOk = !histKey;
+          let chatOk = !chatMedia.length;
+          if (att) {
+            const body = { kind: att.kind, info: att.info };
+            body[att.kind] = att.data;
+            histOk = (await post("reportMedia" + q, body)).ok;
+          }
+          if (shots) chatOk = (await post("reportChatMedia" + q, shots)).ok;
+          mediaOk = histOk && chatOk;
         }
       } catch (e) {
         mediaOk = false;
@@ -457,7 +472,7 @@ async function sendReport() {
     }
     reportLastSent = Date.now();
     $("reportStatus").hidden = true;
-    setT($("reportDoneMsg"), histKey && !mediaOk ? "reportSentNoMedia" : "reportSent");
+    setT($("reportDoneMsg"), !mediaOk ? "reportSentNoMedia" : "reportSent");
     $("reportDoneMsg").hidden = false;
     $("reportDialog").classList.add("done");
     clearTimeout(reportDoneTimer);
@@ -521,6 +536,10 @@ function fillReportWho() {
   $("reportChat").disabled = !hasChat;
   $("reportChat").checked = false;
   $("reportChatWrap").classList.toggle("off", !hasChat);
+  const hasMedia = !!$("chatList").querySelector(".mediawrap");
+  $("reportMedia").disabled = !hasMedia;
+  $("reportMedia").checked = false;
+  $("reportMediaWrap").classList.toggle("off", !hasMedia);
 }
 function openReport() {
   const code = hosting ? roomCode : !viewerView.hidden ? joinCode : "";

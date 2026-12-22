@@ -321,6 +321,95 @@ function mediaClear() {
   mediaDone();
 }
 
+const REPORT_MEDIA_N = 6;
+const REPORT_MEDIA_B64 = 850000;
+
+function reportMediaList() {
+  const tg = reportTarget();
+  const names = (tg ? [tg.n].concat(tg.p) : [$("reportNick").value.trim()]).filter(Boolean).map((x) => x.toLowerCase() + ":");
+  const out = [];
+  $("chatList").querySelectorAll(".msg").forEach((row) => {
+    const box = row.querySelector(".mediawrap");
+    const blob = box && mediaStore.get(box.dataset.mid);
+    if (!blob) return;
+    const who = row.querySelector("strong").textContent;
+    if (names.length && !names.includes(who.toLowerCase())) return;
+    out.push({ who: who.slice(0, -1), blob: blob });
+  });
+  return out.slice(-REPORT_MEDIA_N);
+}
+
+function mediaJpeg(src, w, h) {
+  const k = Math.min(1, 640 / Math.max(w, h));
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w * k));
+  cv.height = Math.max(1, Math.round(h * k));
+  const cx = cv.getContext("2d");
+  cx.fillStyle = "#000";
+  cx.fillRect(0, 0, cv.width, cv.height);
+  cx.drawImage(src, 0, 0, cv.width, cv.height);
+  return cv.toDataURL("image/jpeg", 0.6);
+}
+
+function mediaWait(el, name) {
+  return new Promise((ok, no) => {
+    const timer = setTimeout(() => no(new Error("timeout")), 4000);
+    el.addEventListener(name, () => { clearTimeout(timer); ok(); }, { once: true });
+    el.addEventListener("error", () => { clearTimeout(timer); no(new Error("media")); }, { once: true });
+  });
+}
+
+async function mediaFrames(blob) {
+  if (!blob.type.startsWith("video/")) {
+    const bmp = await createImageBitmap(blob);
+    return [mediaJpeg(bmp, bmp.width, bmp.height)];
+  }
+  const url = URL.createObjectURL(blob);
+  const v = document.createElement("video");
+  v.muted = true;
+  v.preload = "auto";
+  try {
+    const ready = mediaWait(v, "loadeddata");
+    v.src = url;
+    await ready;
+    const dur = Number.isFinite(v.duration) ? v.duration : 0;
+    const out = [];
+    for (const at of dur ? [0.1, 0.5, 0.9] : [0]) {
+      if (at) {
+        const seeked = mediaWait(v, "seeked");
+        v.currentTime = dur * at;
+        await seeked;
+      }
+      out.push(mediaJpeg(v, v.videoWidth, v.videoHeight));
+    }
+    return out;
+  } finally {
+    v.removeAttribute("src");
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function reportMediaBuild(list) {
+  const items = [];
+  const names = [];
+  let size = 0;
+  for (const x of list.slice().reverse()) {
+    let frames;
+    try {
+      frames = await mediaFrames(x.blob);
+    } catch (e) {
+      continue;
+    }
+    const n = frames.reduce((s, f) => s + f.length, 0);
+    if (size + n > REPORT_MEDIA_B64) break;
+    size += n;
+    const video = x.blob.type.startsWith("video/");
+    frames.forEach((f) => items.push(f));
+    frames.forEach(() => names.push(x.who + (video ? " (video)" : "")));
+  }
+  return items.length ? { items: items, names: names } : null;
+}
+
 $("mediaBtn").addEventListener("click", () => $("mediaFile").click());
 $("mediaFile").addEventListener("change", (e) => {
   sendMedia(e.target.files[0]);
