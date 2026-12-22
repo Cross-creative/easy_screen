@@ -328,7 +328,6 @@ function mediaClear() {
 }
 
 const REPORT_MEDIA_N = 6;
-const REPORT_MEDIA_ITEMS = 18;
 const REPORT_MEDIA_B64 = 850000;
 
 function reportMediaList() {
@@ -346,7 +345,7 @@ function reportMediaList() {
   return out.slice(-REPORT_MEDIA_N);
 }
 
-function mediaJpeg(src, w, h, max) {
+function mediaCanvas(src, w, h, max) {
   const k = Math.min(1, max / Math.max(w, h));
   const cv = document.createElement("canvas");
   cv.width = Math.max(1, Math.round(w * k));
@@ -355,7 +354,7 @@ function mediaJpeg(src, w, h, max) {
   cx.fillStyle = "#000";
   cx.fillRect(0, 0, cv.width, cv.height);
   cx.drawImage(src, 0, 0, cv.width, cv.height);
-  return cv.toDataURL("image/jpeg", 0.6);
+  return cv;
 }
 
 function mediaWait(el, name) {
@@ -366,10 +365,10 @@ function mediaWait(el, name) {
   });
 }
 
-async function mediaFrames(blob, count) {
+async function mediaFrames(blob, count, width) {
   if (!blob.type.startsWith("video/")) {
     const bmp = await createImageBitmap(blob);
-    return [mediaJpeg(bmp, bmp.width, bmp.height, 640)];
+    return [mediaCanvas(bmp, bmp.width, bmp.height, 640)];
   }
   const url = URL.createObjectURL(blob);
   const v = document.createElement("video");
@@ -388,7 +387,7 @@ async function mediaFrames(blob, count) {
         v.currentTime = dur * at;
         await seeked;
       }
-      out.push(mediaJpeg(v, v.videoWidth, v.videoHeight, 480));
+      out.push(mediaCanvas(v, v.videoWidth, v.videoHeight, width));
     }
     return out;
   } finally {
@@ -397,26 +396,35 @@ async function mediaFrames(blob, count) {
   }
 }
 
+async function mediaShot(blob) {
+  const cv = (await mediaFrames(blob, 1))[0];
+  return cv.toDataURL("image/jpeg", 0.6);
+}
+
+async function mediaGif(blob, count, width) {
+  const frames = await mediaFrames(blob, count, width);
+  const imgs = frames.map((cv) => cv.getContext("2d").getImageData(0, 0, cv.width, cv.height));
+  return "data:image/gif;base64," + histB64(gifEncode(imgs, imgs.map(() => 50)));
+}
+
 async function reportMediaBuild(list) {
   const items = [];
   const names = [];
   let size = 0;
   for (const x of list.slice().reverse()) {
     const video = x.blob.type.startsWith("video/");
-    for (const count of video ? [12, 6, 3] : [1]) {
-      let frames;
+    const tries = video ? [[12, 240], [10, 200], [8, 160]] : [[1, 640]];
+    for (const [count, width] of tries) {
+      let data;
       try {
-        frames = await mediaFrames(x.blob, count);
+        data = video ? await mediaGif(x.blob, count, width) : await mediaShot(x.blob);
       } catch (e) {
         break;
       }
-      const n = frames.reduce((s, f) => s + f.length, 0);
-      if (size + n > REPORT_MEDIA_B64 || items.length + frames.length > REPORT_MEDIA_ITEMS) continue;
-      size += n;
-      frames.forEach((f) => {
-        items.push(f);
-        names.push(x.who + (video ? " (video)" : ""));
-      });
+      if (size + data.length > REPORT_MEDIA_B64) continue;
+      size += data.length;
+      items.push(data);
+      names.push(x.who + (video ? " (video)" : ""));
       break;
     }
   }
