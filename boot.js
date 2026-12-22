@@ -36,11 +36,42 @@ function closeQr() {
   $("qrBackdrop").hidden = true;
 }
 
-function openQr() {
-  const qr = qrcode(0, "M");
-  qr.addData(roomUrl());
+const qrIcon = new Image();
+qrIcon.src = "icone.png";
+
+function qrWithIcon(url) {
+  const qr = qrcode(0, "H");
+  qr.addData(url);
   qr.make();
-  $("qrImg").src = qr.createDataURL(8, 4);
+  const cell = 8;
+  const margin = cell * 4;
+  const count = qr.getModuleCount();
+  const size = count * cell + margin * 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "#000";
+  for (let r = 0; r < count; r++) {
+    for (let c = 0; c < count; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect(margin + c * cell, margin + r * cell, cell, cell);
+    }
+  }
+  if (qrIcon.complete && qrIcon.naturalWidth) {
+    const icon = Math.round(count * cell * 0.22);
+    const mid = size / 2;
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(mid, mid, icon / 2 + cell / 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.drawImage(qrIcon, mid - icon / 2, mid - icon / 2, icon, icon);
+  }
+  return canvas.toDataURL("image/png");
+}
+
+function openQr() {
+  $("qrImg").src = qrWithIcon(roomUrl());
   $("qrBackdrop").hidden = false;
   $("qrDialog").hidden = false;
   $("qrClose").focus();
