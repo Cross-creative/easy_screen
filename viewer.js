@@ -12,11 +12,12 @@ function copyFb(text, done) {
 }
 
 function copyTxt(text, el) {
+  const label = el.querySelector("span") || el;
   const done = () => {
-    el.textContent = "✓ " + t("copied");
+    label.textContent = "✓ " + t("copied");
     el.classList.add("copied-ok");
     setTimeout(() => {
-      el.textContent = t(el.dataset.i18n);
+      label.textContent = t(label.dataset.i18n);
       el.classList.remove("copied-ok");
     }, 1500);
   };

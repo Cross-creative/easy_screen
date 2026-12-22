@@ -1701,3 +1701,5 @@ html[data-anim="off"] .ytcard.yt-exiting {
 .vishint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin-bottom: 8px; padding: 4px 6px 4px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
 #visHintNever { text-decoration: underline; white-space: nowrap; }
 .vishint button { flex: none; padding: 0 6px; border: 0; background: none; box-shadow: none; color: inherit; font-size: 0.8rem; }
+.copybtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.copybtn svg { width: 16px; height: 18px; flex: none; }
