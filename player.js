@@ -73,6 +73,29 @@ function videoPlayer(url, mime) {
   bar.append(seek, row);
   root.append(video, big, bar);
 
+  const fail = () => {
+    if (root.classList.contains("noimage")) return;
+    root.classList.add("noimage");
+    const box = make("div", "vfail");
+    const text = document.createElement("span");
+    text.dataset.t = t("videoNoImage");
+    const link = make("a", "vfailsave");
+    link.href = url;
+    link.download = "video." + (mime === "video/webm" ? "webm" : "mp4");
+    link.dataset.t = t("playerSave");
+    link.setAttribute("aria-label", t("playerSave"));
+    box.append(text, link);
+    root.insertBefore(box, bar);
+  };
+  video.addEventListener("error", fail);
+  video.addEventListener("loadedmetadata", () => {
+    if (!video.videoWidth) fail();
+  });
+  video.addEventListener("timeupdate", () => {
+    if (video.paused || video.currentTime < 1.5 || document.hidden || !video.getVideoPlaybackQuality) return;
+    if (!video.getVideoPlaybackQuality().totalVideoFrames && root.getClientRects().length) fail();
+  });
+
   let idle = 0;
   const wake = () => {
     root.classList.remove("idle");

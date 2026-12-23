@@ -100,6 +100,33 @@ function mediaPost(nick, blob) {
   return { mid: mid, mime: blob.type, size: blob.size };
 }
 
+let hevcDone = null;
+
+async function mediaHevc(blob) {
+  const u = new Uint8Array(await blob.arrayBuffer());
+  for (let i = u.indexOf(0x73); i >= 0 && i + 20 <= u.length; i = u.indexOf(0x73, i + 1)) {
+    if (u[i + 1] !== 0x74 || u[i + 2] !== 0x73 || u[i + 3] !== 0x64) continue;
+    const codec = String.fromCharCode(u[i + 16], u[i + 17], u[i + 18], u[i + 19]);
+    if (["hvc1", "hev1", "dvh1", "dvhe"].includes(codec)) return true;
+  }
+  return false;
+}
+
+function hevcAnswer(ok) {
+  const done = hevcDone;
+  hevcDone = null;
+  $("hevcDialog").hidden = true;
+  $("hevcBackdrop").hidden = true;
+  if (done) done(ok);
+}
+
+function hevcAsk() {
+  $("hevcBackdrop").hidden = false;
+  $("hevcDialog").hidden = false;
+  $("hevcNo").focus();
+  return new Promise((ok) => (hevcDone = ok));
+}
+
 async function mediaShrink(file) {
   if (file.type === "image/gif" || !file.type.startsWith("image/")) return file;
   const bmp = await createImageBitmap(file);
@@ -127,6 +154,11 @@ async function sendMedia(file) {
   }
   if (!MEDIA_TYPES.includes(blob.type)) return mediaDone("mediaType");
   if (blob.size > MEDIA_MAX) return mediaDone("mediaBig");
+  if (blob.type === "video/mp4" && (await mediaHevc(blob))) {
+    $("mediaNote").hidden = true;
+    if (!(await hevcAsk())) return mediaDone();
+    mediaProgress(0);
+  }
   if (hosting) {
     broadcastChat(myNick, "", null, mediaPost(myNick, blob));
     return mediaDone();
@@ -316,6 +348,7 @@ function mediaForget(mid) {
 }
 
 function mediaClear() {
+  hevcAnswer(false);
   mediaUrls.forEach((u) => URL.revokeObjectURL(u));
   mediaUrls.clear();
   mediaStore.clear();
@@ -427,6 +460,12 @@ async function reportMediaBuild(list) {
   return items.length ? { items: items, names: names } : null;
 }
 
+$("hevcNo").addEventListener("click", () => hevcAnswer(false));
+$("hevcBackdrop").addEventListener("click", () => hevcAnswer(false));
+$("hevcYes").addEventListener("click", () => hevcAnswer(true));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && hevcDone) hevcAnswer(false);
+});
 $("mediaBtn").addEventListener("click", () => $("mediaFile").click());
 $("mediaFile").addEventListener("change", (e) => {
   sendMedia(e.target.files[0]);

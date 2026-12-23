@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22-11",
+  "version": "2026-12-22-12",
   "files": [
     {
       "path": "anim.css",
@@ -31,7 +31,7 @@
     },
     {
       "path": "core.js",
-      "sha256": "41924a6d09403e9a76479c46d5fccf55df9e94b0a5e9067011bd6fbc5f461ffe"
+      "sha256": "54a6c33e89d362571475d4b867404028eb17f0a8bd90b66d131b4398952b6a78"
     },
     {
       "path": "dock.js",
@@ -51,7 +51,7 @@
     },
     {
       "path": "i18n.js",
-      "sha256": "41ba09cd9a0b292d8a26646d7c791d41341bdf2d3c2369384b4c5690abd6e0a7"
+      "sha256": "f7a2c9c81de39bdd37fe5e10ad31eb81791f51177e2f8222e0ce24ef04b51e48"
     },
     {
       "path": "icone.png",
@@ -59,7 +59,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "0ba5eb7d046de64ff1bfc276ba37e0a637d5bc7f720bba32269bc10552c9a340"
+      "sha256": "91d7eb583ebde2334de6721579b3e5281757f4a56009063e0ec1d74fa9ab1601"
     },
     {
       "path": "links.js",
@@ -67,7 +67,7 @@
     },
     {
       "path": "media.js",
-      "sha256": "8f160c0f35aa749584f3483b5508aa2c41bce2b553084b93acee06586fc6d5ca"
+      "sha256": "a92f0cc021bc21d4185541c017f7de9baee333b0a07f744fedefcc56f9b1e459"
     },
     {
       "path": "mention.js",
@@ -79,7 +79,7 @@
     },
     {
       "path": "player.js",
-      "sha256": "443d4e2276dc07c377ef9fcb0b0a28a60455ac9f9353cb919f44f9632b57ffad"
+      "sha256": "c47208bd9a0f579f1dfb1926a1b14c6d7e97ffabba99e528a861909a09b10a6c"
     },
     {
       "path": "punish.js",
@@ -103,7 +103,7 @@
     },
     {
       "path": "style.css",
-      "sha256": "cc6e5fa3fd28efcbe16a665da6c2174facc0d7f98777b1d6e11e6840cf02a7e5"
+      "sha256": "cb1102c6f6fefb81e522d3325cad63412912986e4371ea04b35bb2c00588c882"
     },
     {
       "path": "ui.js",
