@@ -48,8 +48,10 @@ function mentionFill(body, text) {
   const low = text.toLowerCase();
   let hit = false;
   let last = 0;
+  const urls = linkRanges(text);
   body.textContent = "";
   for (let i = low.indexOf("@"); i >= 0; i = low.indexOf("@", i + 1)) {
+    if (urls.some((u) => i >= u.start && i < u.end)) continue;
     if (i < last || (i > 0 && /[\p{L}\p{N}_]/u.test(text[i - 1]))) continue;
     const n = names.find((x) => low.startsWith(x.toLowerCase(), i + 1) && !/[\p{L}\p{N}_]/u.test(text[i + 1 + x.length] || ""));
     if (!n) continue;
@@ -61,6 +63,7 @@ function mentionFill(body, text) {
     last = i + 1 + n.length;
   }
   body.append(text.slice(last));
+  linkFill(body);
   return hit;
 }
 
